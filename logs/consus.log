@@ -1,0 +1,123 @@
+2026-05-06 17:30:22,185 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:30:36,807 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:30:36,813 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-06 17:30:36,814 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:30:36,814 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:30:38,399 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:30:38,408 [INFO] stockear-ai: Fetching stock products from API
+2026-05-06 17:30:38,482 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-06 17:30:38,483 [INFO] stockear-ai: Fetched 3 products
+2026-05-06 17:30:41,076 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:30:41,081 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:30:41,081 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:30:41,081 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:30:41,081 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:30:42,803 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:30:42,810 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:32:15,606 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:32:22,550 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:32:22,560 [INFO] consus-ai: [supervisor] assistant → listame todo mi stock
+2026-05-06 17:32:22,561 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:32:22,561 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:32:23,541 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:32:23,543 [INFO] stockear-ai: Fetching stock products from API
+2026-05-06 17:32:23,620 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-06 17:32:23,621 [INFO] stockear-ai: Fetched 3 products
+2026-05-06 17:32:25,522 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:32:25,524 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:32:25,524 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:32:25,524 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:32:25,524 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:32:26,852 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] assistant → listame todo mi stock
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:32:26,859 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 17:41:38,282 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:41:42,585 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:41:42,590 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo?
+2026-05-06 17:41:42,590 [INFO] consus-ai: [supervisor] tool_result supervisor → No tengo la información necesaria para responder a tu pregunta. Si necesitas consultar sobre el stock de productos, por favor proporciona más detalles.
+2026-05-06 17:41:53,152 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:41:53,156 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo?
+2026-05-06 17:41:53,156 [INFO] consus-ai: [supervisor] tool_result supervisor → No tengo la información necesaria para responder a tu pregunta. Si necesitas consultar sobre el stock de productos, por favor proporciona más detalles.
+2026-05-06 17:41:53,156 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo en mi stock?
+2026-05-06 17:41:53,156 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:41:53,156 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:41:54,843 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:41:54,853 [INFO] stockear-ai: Fetching stock products from API
+2026-05-06 17:41:54,933 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-06 17:41:54,933 [INFO] stockear-ai: Fetched 3 products
+2026-05-06 17:41:56,407 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:41:56,408 [INFO] consus-ai: [stockear] tool_result stockear → Tienes 1 unidad de "Agua Mineral Natural VILLA DEL SUR 2.25 L" y 4 unidades de "Agua Mineral Natural VILLA DEL SUR 600 Ml" en tu stock.
+2026-05-06 17:41:56,408 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:41:56,408 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:41:56,409 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:41:57,611 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo?
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result supervisor → No tengo la información necesaria para responder a tu pregunta. Si necesitas consultar sobre el stock de productos, por favor proporciona más detalles.
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo en mi stock?
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de "Agua Mineral Natural VILLA DEL SUR 2.25 L" y 4 unidades de "Agua Mineral Natural VILLA DEL SUR 600 Ml" en tu stock.
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:41:57,620 [INFO] consus-ai: [supervisor] tool_result supervisor → En tu stock tienes 1 unidad de "Agua Mineral Natural VILLA DEL SUR 2.25 L" y 4 unidades de "Agua Mineral Natural VILLA DEL SUR 600 Ml".
+2026-05-06 17:43:00,563 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:43:04,044 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:43:04,051 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo?
+2026-05-06 17:43:04,051 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:43:04,051 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:43:04,728 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:43:04,735 [INFO] stockear-ai: Fetching stock products from API
+2026-05-06 17:43:04,809 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-06 17:43:04,809 [INFO] stockear-ai: Fetched 3 products
+2026-05-06 17:43:05,917 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:43:05,925 [INFO] consus-ai: [stockear] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-06 17:43:05,925 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:43:05,925 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:43:05,925 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:43:06,871 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 17:43:06,878 [INFO] consus-ai: [supervisor] assistant → cuanta agua tengo?
+2026-05-06 17:43:06,878 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 17:43:06,878 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 17:43:06,878 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-06 17:43:06,878 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
