@@ -2,8 +2,9 @@ import io
 import logging
 import re
 from difflib import SequenceMatcher
-from typing import Callable, Literal, Optional
+from typing import Any, Callable, Literal, Optional
 
+import numpy as np
 import sounddevice as sd
 import speech_recognition as sr
 from openai import OpenAI
@@ -16,11 +17,12 @@ logger = logging.getLogger("consus-ai")
 
 
 class SpeechToText:
-    """Captures audio with sounddevice and transcribes it via OpenAI Whisper API."""
+    """Captures audio with sounddevice and transcribes via OpenAI Whisper API or local Whisper."""
 
     def __init__(self, language: str = "es"):
         self.language = language
         self._client: Optional[OpenAI] = None
+        self._local_model: Optional[Any] = None
         self.silence_threshold: int = 500
 
         self.list_microphones()
@@ -37,6 +39,16 @@ class SpeechToText:
         logger.info("adjusting for ambient noise...")
         self.silence_threshold = calibrate_threshold(1.0)
         logger.info("ambient noise adjustment complete (threshold=%d)", self.silence_threshold)
+
+    def preload_local_model(self) -> None:
+        """Eagerly load the local Whisper model (otherwise first call pays the cost)."""
+        if self._local_model is not None:
+            return
+        import whisper as _whisper
+        model_name = config.stt.get("local_model", "tiny")
+        logger.info("loading local whisper model: %s ...", model_name)
+        self._local_model = _whisper.load_model(model_name)
+        logger.info("local whisper model ready")
 
     def list_microphones(self) -> dict:
         devices = sd.query_devices()
@@ -85,25 +97,16 @@ class SpeechToText:
             logger.error("error setting speaker: %s", e)
             return False
 
-    def listen(self) -> Optional[str]:
-        """Block until a phrase is captured, then transcribe it. Returns None on no audio / error."""
+    def capture(self) -> Optional[sr.AudioData]:
+        """Block until a phrase is captured, then return the raw audio (no transcription)."""
         logger.info("listening for speech...")
         try:
-            audio = record_phrase(self.silence_threshold)
+            return record_phrase(self.silence_threshold)
         except Exception as e:
             logger.error("microphone error: %s", e)
             return None
 
-        if audio is None:
-            return None
-
-        try:
-            return self._transcribe(audio)
-        except Exception as e:
-            logger.error("STT error: %s", e)
-            return None
-
-    def _transcribe(self, audio: sr.AudioData) -> str:
+    def transcribe_api(self, audio: sr.AudioData) -> str:
         buf = io.BytesIO(audio.get_wav_data())
         buf.name = "audio.wav"
         response = self._client_lazy().audio.transcriptions.create(
@@ -112,8 +115,32 @@ class SpeechToText:
             language=self.language,
         )
         text = (response.text or "").strip()
-        logger.info("recognized: %s", text)
+        logger.info("api transcribed: %s", text)
         return text
+
+    def transcribe_local(self, audio: sr.AudioData) -> str:
+        self.preload_local_model()
+        pcm_int16 = np.frombuffer(audio.get_raw_data(), dtype=np.int16)
+        pcm_float32 = pcm_int16.astype(np.float32) / 32768.0
+        result = self._local_model.transcribe(
+            pcm_float32,
+            language=self.language,
+            fp16=False,
+        )
+        text = (result.get("text") or "").strip()
+        logger.info("local transcribed: %s", text)
+        return text
+
+    def listen(self) -> Optional[str]:
+        """Capture + transcribe via the API. Kept for backward compat / direct use."""
+        audio = self.capture()
+        if audio is None:
+            return None
+        try:
+            return self.transcribe_api(audio)
+        except Exception as e:
+            logger.error("STT error: %s", e)
+            return None
 
 
 class TextToSpeech:
@@ -168,12 +195,41 @@ class WakeWordDetector:
         self.wake_word = wake_word.lower()
         self.threshold = threshold
         if variants is not None:
-            self.variants = tuple(v.lower() for v in variants)
+            resolved = tuple(v.lower() for v in variants)
+            source = "argument"
+        elif config.wake_word_variants:
+            resolved = config.wake_word_variants
+            source = "env (WAKE_WORD_VARIANTS)"
         elif self.wake_word in self.BUILTIN_VARIANTS:
-            self.variants = self.BUILTIN_VARIANTS[self.wake_word]
+            resolved = self.BUILTIN_VARIANTS[self.wake_word]
+            source = "built-in"
         else:
-            self.variants = (self.wake_word,)
+            resolved = (self.wake_word,)
+            source = "wake-word only"
+
+        if self.wake_word not in resolved:
+            resolved = (self.wake_word,) + resolved
+        self.variants = resolved
+        logger.info("wake word variants (%s): %s", source, self.variants)
         self.stt = SpeechToText()
+
+        command_provider = config.stt.get("provider", "openai").lower()
+        self.full_local = command_provider == "local"
+        self.local_filter = (
+            self.full_local
+            or config.stt.get("wake_word_provider", "openai").lower() == "local"
+        )
+
+        if self.full_local:
+            logger.info("STT mode: full local (wake-word + command)")
+        elif self.local_filter:
+            logger.info("STT mode: local whisper (filter) + API (command)")
+        else:
+            logger.info("STT mode: API only")
+
+        if self.local_filter:
+            self.stt.preload_local_model()
+
         self._running = False
         self._callback: Optional[Callable[[str], None]] = None
 
@@ -189,10 +245,32 @@ class WakeWordDetector:
     def listen_once(self) -> Optional[str]:
         if not self._running:
             return None
-        text = self.stt.listen()
-        if not text:
+
+        audio = self.stt.capture()
+        if audio is None:
             return None
 
+        local_text: Optional[str] = None
+        if self.local_filter:
+            try:
+                local_text = self.stt.transcribe_local(audio)
+            except Exception as e:
+                logger.error("local STT error: %s", e)
+                return None
+            if not local_text or self._extract_command(local_text) is None:
+                return None  # wake word not present — discard
+
+        if self.full_local:
+            text = local_text or ""
+        else:
+            try:
+                text = self.stt.transcribe_api(audio)
+            except Exception as e:
+                logger.error("API STT error: %s", e)
+                return None
+
+        if not text:
+            return None
         command = self._extract_command(text)
         if command is None:
             return None

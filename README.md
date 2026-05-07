@@ -63,8 +63,100 @@ copy .env.example .env
 # then edit .env and set OPENAI_API_KEY
 ```
 
-## Run the example
+## Run modes
+
+There are four entry points. Pick the one you need.
+
+### Text REPL — supervisor (orchestrates all sub-agents)
 
 ```powershell
-python examples/simple_agent.py
+py src/supervisor/agent.py
+```
+
+Interactive prompt. Type `salir` / `exit` / `quit` or Ctrl+C to leave.
+
+### Text REPL — stockear agent only (isolated testing)
+
+```powershell
+py src/stockear/agent.py
+```
+
+### Voice mode (wake word + supervisor + TTS)
+
+```powershell
+py src/voice/main.py
+```
+
+Listens continuously. Say the wake word (default `consus`) followed by your question. Ctrl+C to leave.
+
+Relevant `.env` variables:
+
+```dotenv
+ASSISTANT_NAME=consus               # wake word
+WAKE_WORD_VARIANTS=                 # optional CSV of fuzzy variants (overrides built-ins)
+TTS_PROVIDER=ai                     # "ai" (OpenAI) | "pyttsx3" (local, default)
+TTS_VOICE=alloy                     # OpenAI voice when TTS_PROVIDER=ai
+STT_PROVIDER=openai                 # "openai" (default) | "local" (full local Whisper)
+WAKE_WORD_PROVIDER=openai           # "openai" (default) | "local" (filter only)
+WHISPER_LOCAL_MODEL=tiny            # tiny | base | small (when local STT is on)
+```
+
+### REST API (FastAPI)
+
+```powershell
+py src/api/main.py
+```
+
+Default bind: `127.0.0.1:8000`. Open `http://localhost:8000/docs` for Swagger UI.
+
+Required `.env`:
+
+```dotenv
+API_KEY=tu-clave-secreta            # required — without it the server rejects requests
+API_HOST=127.0.0.1                  # optional, default 127.0.0.1
+API_PORT=8000                       # optional, default 8000
+```
+
+CORS is open to all origins (dev mode). Authentication is via the `X-API-Key` header.
+
+**Endpoints:**
+
+| Method | Path | Body (multipart/form-data) | Response |
+|---|---|---|---|
+| `GET` | `/health` | — | `{"status":"ok"}` (no auth) |
+| `POST` | `/chat` | `text` *or* `audio`, `session_id?` | JSON `{response, session_id}` (markdown) |
+| `POST` | `/chat/stream` | same | `text/markdown` chunked stream |
+
+`session_id` maps to the supervisor's checkpointer thread, so subsequent calls with the same id share conversational memory.
+
+**Examples:**
+
+Text, blocking:
+```bash
+curl -X POST http://localhost:8000/chat \
+  -H "X-API-Key: tu-clave-secreta" \
+  -F "text=¿Cuántos cafés tengo?" \
+  -F "session_id=demo"
+```
+
+Text, streamed:
+```bash
+curl -N -X POST http://localhost:8000/chat/stream \
+  -H "X-API-Key: tu-clave-secreta" \
+  -F "text=Listame todos los productos"
+```
+
+Audio (any format Whisper accepts — wav, mp3, m4a, etc.):
+```bash
+curl -X POST http://localhost:8000/chat \
+  -H "X-API-Key: tu-clave-secreta" \
+  -F "audio=@grabacion.wav"
+```
+
+## Logs
+
+All run modes append reasoning, tool calls, tool results, and STT transcripts to `logs/consus.log`. Tail it live:
+
+```powershell
+Get-Content logs\consus.log -Wait -Tail 30
 ```
