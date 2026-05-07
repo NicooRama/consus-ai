@@ -4,6 +4,7 @@ import os
 load_dotenv()
 
 class Config:
+    assistant_name: str = os.getenv("ASSISTANT_NAME", "consus")
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     openai_model: str = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     stockear = {

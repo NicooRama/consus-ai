@@ -121,3 +121,780 @@
 2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
 2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
 2026-05-06 17:43:06,879 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
+2026-05-06 17:51:50,307 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:57:10,959 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:57:12,053 [INFO] consus-ai: silence threshold = 200
+2026-05-06 17:57:17,106 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:24,159 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:29,812 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:42,196 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:48,059 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:55,662 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:57:56,927 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:58:56,467 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 17:58:56,479 [INFO] consus-ai: active microphone: [1] Headset Microphone (Zone Vibe 1 (host=MME, channels=1, default_sr=44100)
+2026-05-06 17:58:56,479 [INFO] consus-ai: available input devices (8):
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-06 17:58:56,480 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-06 17:58:57,559 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-06 17:59:05,650 [INFO] consus-ai: phrase captured: 63 chunks, peak energy=1374
+2026-05-06 17:59:05,650 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:59:20,044 [INFO] consus-ai: phrase captured: 29 chunks, peak energy=728
+2026-05-06 17:59:20,044 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:59:22,187 [INFO] consus-ai: phrase captured: 26 chunks, peak energy=804
+2026-05-06 17:59:22,187 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:59:25,990 [INFO] consus-ai: phrase captured: 23 chunks, peak energy=241
+2026-05-06 17:59:25,990 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 17:59:41,033 [INFO] consus-ai: no phrase detected (peak energy=186, threshold=200)
+2026-05-06 17:59:56,077 [INFO] consus-ai: no phrase detected (peak energy=3, threshold=200)
+2026-05-06 18:00:11,120 [INFO] consus-ai: no phrase detected (peak energy=74, threshold=200)
+2026-05-06 18:00:14,643 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 18:00:14,656 [INFO] consus-ai: active microphone: [1] Headset Microphone (Zone Vibe 1 (host=MME, channels=1, default_sr=44100)
+2026-05-06 18:00:14,656 [INFO] consus-ai: available input devices (8):
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-06 18:00:14,656 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:00:15,735 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-06 18:00:20,527 [INFO] consus-ai: phrase captured: 39 chunks, peak energy=2133
+2026-05-06 18:00:20,527 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 18:00:24,980 [INFO] consus-ai: phrase captured: 30 chunks, peak energy=558
+2026-05-06 18:00:24,980 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 18:00:40,024 [INFO] consus-ai: no phrase detected (peak energy=8, threshold=200)
+2026-05-06 18:00:47,268 [INFO] consus-ai: phrase captured: 48 chunks, peak energy=920
+2026-05-06 18:00:47,269 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 18:01:02,311 [INFO] consus-ai: no phrase detected (peak energy=157, threshold=200)
+2026-05-06 18:01:06,190 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=212
+2026-05-06 18:01:06,190 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 18:01:21,233 [INFO] consus-ai: no phrase detected (peak energy=186, threshold=200)
+2026-05-06 18:01:36,276 [INFO] consus-ai: no phrase detected (peak energy=117, threshold=200)
+2026-05-06 18:01:49,029 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=214
+2026-05-06 18:01:49,030 [WARNING] consus-ai: STT error: 'Config' object has no attribute 'stt_provider'
+2026-05-06 18:02:06,587 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-06 18:02:06,601 [INFO] consus-ai: active microphone: [1] Headset Microphone (Zone Vibe 1 (host=MME, channels=1, default_sr=44100)
+2026-05-06 18:02:06,601 [INFO] consus-ai: available input devices (8):
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-06 18:02:06,601 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-06 18:02:07,680 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-06 18:02:12,082 [INFO] consus-ai: phrase captured: 53 chunks, peak energy=1313
+2026-05-06 18:02:14,185 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-06 18:02:14,187 [INFO] consus-ai: heard: Con SUS, ¿cuánto stock tengo?
+2026-05-06 18:02:14,188 [INFO] consus-ai: wake word matched: token='con' ~ 'consus' (score=0.67)
+2026-05-06 18:02:16,125 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 18:02:16,131 [INFO] consus-ai: [supervisor] assistant → sus cuánto stock tengo
+2026-05-06 18:02:16,131 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 18:02:16,131 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 18:02:18,445 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 18:02:18,451 [INFO] stockear-ai: Fetching stock products from API
+2026-05-06 18:02:18,526 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-06 18:02:18,527 [INFO] stockear-ai: Fetched 3 products
+2026-05-06 18:02:20,839 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 18:02:20,841 [INFO] consus-ai: [stockear] tool_result stockear → Actualmente tienes el siguiente stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 18:02:20,841 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-06 18:02:20,841 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-06 18:02:20,841 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 18:02:22,590 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] assistant → sus cuánto stock tengo
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_result stockear → Actualmente tienes el siguiente stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-06 18:02:22,592 [INFO] consus-ai: [supervisor] tool_result supervisor → Actualmente tienes el siguiente stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-06 18:02:22,594 [WARNING] consus-ai: TTS error: 'Config' object has no attribute 'tts_provider'
+2026-05-06 18:02:37,638 [INFO] consus-ai: no phrase detected (peak energy=56, threshold=200)
+2026-05-06 18:02:52,681 [INFO] consus-ai: no phrase detected (peak energy=39, threshold=200)
+2026-05-06 18:02:59,144 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=291
+2026-05-06 18:03:00,681 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-06 18:03:00,682 [INFO] consus-ai: heard: ¡Gracias!
+2026-05-06 18:03:00,682 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top candidates: 'gracias'~'consultas'=0.38
+2026-05-07 09:12:17,039 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:12:17,124 [INFO] comtypes.client._code_cache: Could not import comtypes.gen, trying to create it.
+2026-05-07 09:12:17,125 [INFO] comtypes.client._code_cache: Created comtypes.gen directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:12:17,125 [INFO] comtypes.client._code_cache: Writing __init__.py file: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen\__init__.py'
+2026-05-07 09:12:17,131 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:12:17,136 [INFO] comtypes.client._generate: Could not import comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4: No module named 'comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4'
+2026-05-07 09:12:17,139 [INFO] comtypes.client._generate: # Generating comtypes.gen._C866CA3A_32F7_11D2_9602_00C04F8EE628_0_5_4
+2026-05-07 09:12:17,178 [INFO] comtypes.client._generate: # Generating comtypes.gen.SpeechLib
+2026-05-07 09:12:17,182 [INFO] comtypes.client._generate: Could not import comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0: No module named 'comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0'
+2026-05-07 09:12:17,182 [INFO] comtypes.client._generate: # Generating comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0
+2026-05-07 09:12:17,185 [INFO] comtypes.client._generate: # Generating comtypes.gen.stdole
+2026-05-07 09:12:17,461 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:12:17,461 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:12:17,463 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:12:17,464 [INFO] consus-ai: available microphones:
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:12:17,464 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:12:17,464 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:12:18,544 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:12:18,544 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:12:18,546 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:12:18,546 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:12:18,546 [INFO] consus-ai: voice assistant started
+2026-05-07 09:12:18,546 [INFO] consus-ai: listening for speech...
+2026-05-07 09:12:24,147 [INFO] consus-ai: phrase captured: 52 chunks, peak energy=1256
+2026-05-07 09:12:25,895 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:12:25,896 [INFO] consus-ai: recognized: Jarvis, ¿cuánto stock tengo?
+2026-05-07 09:12:25,896 [INFO] consus-ai: wake word matched: token='jarvis' ~ 'jarvis' (score=1.00)
+2026-05-07 09:12:25,896 [INFO] consus-ai: wake word detected. Command: 'cuánto stock tengo'
+2026-05-07 09:12:25,897 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:12:28,378 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:12:28,390 [INFO] consus-ai: [supervisor] assistant → cuánto stock tengo
+2026-05-07 09:12:28,390 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:12:28,390 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:12:29,996 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:12:30,003 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:12:30,288 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:12:30,289 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:12:34,106 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:12:34,114 [INFO] consus-ai: [stockear] tool_result stockear → Tienes los siguientes productos en stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:12:34,114 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:12:34,114 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:12:34,114 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:12:39,778 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] assistant → cuánto stock tengo
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes los siguientes productos en stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:12:39,783 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes los siguientes productos en stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:12:39,784 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:12:39,785 [INFO] consus-ai: traditional TTS speaking: Tienes los siguientes productos en stock:
+
+1. **Ag...
+2026-05-07 09:13:03,484 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:13:05,527 [INFO] consus-ai: listening for speech...
+2026-05-07 09:13:08,972 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:13:08,972 [INFO] consus-ai: status: Detenido
+2026-05-07 09:13:08,972 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:14:22,039 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:14:22,077 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:14:22,078 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:14:22,156 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:14:22,156 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:14:22,158 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:14:22,159 [INFO] consus-ai: available microphones:
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:14:22,159 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:22,159 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:14:23,237 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:14:23,238 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:14:23,239 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:14:23,239 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:14:23,240 [INFO] consus-ai: voice assistant started
+2026-05-07 09:14:23,240 [INFO] consus-ai: listening for speech...
+2026-05-07 09:14:27,981 [INFO] consus-ai: phrase captured: 61 chunks, peak energy=1578
+2026-05-07 09:14:29,846 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:14:29,848 [INFO] consus-ai: recognized: Charoís, ¿cuánta agua tengo?
+2026-05-07 09:14:29,848 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'charoís'~'jarvis'=0.46, 'agua'~'jarvis'=0.20, 'cuánta'~'jarvis'=0.17
+2026-05-07 09:14:29,848 [INFO] consus-ai: listening for speech...
+2026-05-07 09:14:42,812 [INFO] consus-ai: phrase captured: 52 chunks, peak energy=1571
+2026-05-07 09:14:45,112 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:14:45,112 [INFO] consus-ai: recognized: Charlys, ¿cuánta agua tengo?
+2026-05-07 09:14:45,112 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'charlys'~'jarvis'=0.46, 'agua'~'jarvis'=0.20, 'cuánta'~'jarvis'=0.17
+2026-05-07 09:14:45,112 [INFO] consus-ai: listening for speech...
+2026-05-07 09:14:53,856 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:14:53,857 [INFO] consus-ai: status: Detenido
+2026-05-07 09:14:53,857 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:14:56,769 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:14:56,806 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:14:56,806 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:14:56,871 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:14:56,871 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:14:56,873 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:14:56,873 [INFO] consus-ai: available microphones:
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:14:56,873 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:14:56,873 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:14:57,951 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:14:57,952 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:14:57,953 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:14:57,953 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:14:57,954 [INFO] consus-ai: voice assistant started
+2026-05-07 09:14:57,954 [INFO] consus-ai: listening for speech...
+2026-05-07 09:15:02,535 [INFO] consus-ai: phrase captured: 60 chunks, peak energy=1807
+2026-05-07 09:15:04,992 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:15:04,993 [INFO] consus-ai: recognized: ¿Sabes cuánta agua tengo?
+2026-05-07 09:15:04,994 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'agua'~'jarvis'=0.20, 'sabes'~'jarvis'=0.18, 'cuánta'~'jarvis'=0.17
+2026-05-07 09:15:04,994 [INFO] consus-ai: listening for speech...
+2026-05-07 09:15:14,497 [INFO] consus-ai: phrase captured: 60 chunks, peak energy=938
+2026-05-07 09:15:16,311 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:15:16,312 [INFO] consus-ai: recognized: Arviz, ¿cuánta agua tengo?
+2026-05-07 09:15:16,312 [INFO] consus-ai: wake word matched: token='arviz' ~ 'jarvis' (score=0.73)
+2026-05-07 09:15:16,312 [INFO] consus-ai: wake word detected. Command: 'cuánta agua tengo'
+2026-05-07 09:15:16,312 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:15:19,487 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:15:19,496 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:15:19,496 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:15:19,496 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:15:20,661 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:15:20,668 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:15:20,743 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:15:20,744 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:15:22,065 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:15:22,067 [INFO] consus-ai: [stockear] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:15:22,067 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:15:22,067 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:15:22,067 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:15:23,665 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:15:23,669 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:15:23,670 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
+2026-05-07 09:15:23,671 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:15:23,671 [INFO] consus-ai: traditional TTS speaking: Tienes 1 unidad de Agua Mineral Natural VILLA DEL ...
+2026-05-07 09:15:32,491 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:15:34,419 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:15:34,419 [INFO] consus-ai: status: Detenido
+2026-05-07 09:15:34,420 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:16:32,484 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:16:32,521 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:16:32,522 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:16:32,586 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:16:32,586 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:16:32,588 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:16:32,588 [INFO] consus-ai: available microphones:
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:16:32,588 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:16:32,589 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:16:32,589 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:16:32,589 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:16:33,670 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:16:33,670 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:16:33,671 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:16:33,671 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:16:33,672 [INFO] consus-ai: voice assistant started
+2026-05-07 09:16:33,672 [INFO] consus-ai: listening for speech...
+2026-05-07 09:16:37,373 [INFO] consus-ai: phrase captured: 50 chunks, peak energy=1253
+2026-05-07 09:16:38,261 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:16:38,263 [INFO] consus-ai: recognized: Luis, ¿cuánta agua tengo?
+2026-05-07 09:16:38,263 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'luis'~'yarvis'=0.40, 'agua'~'yarvis'=0.20, 'cuánta'~'yarvis'=0.17
+2026-05-07 09:16:38,263 [INFO] consus-ai: listening for speech...
+2026-05-07 09:16:49,347 [INFO] consus-ai: phrase captured: 49 chunks, peak energy=1367
+2026-05-07 09:16:50,707 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:16:50,707 [INFO] consus-ai: recognized: Jarvis, ¿cuánta agua tengo?
+2026-05-07 09:16:50,707 [INFO] consus-ai: wake word matched: token='jarvis' ~ 'yarvis' (score=0.83)
+2026-05-07 09:16:50,707 [INFO] consus-ai: wake word detected. Command: 'cuánta agua tengo'
+2026-05-07 09:16:50,708 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:16:50,708 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-07 09:16:53,431 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:16:53,444 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:16:53,444 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:16:53,444 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:16:54,385 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:16:54,391 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:16:54,466 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:16:54,467 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:16:55,338 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:16:55,347 [INFO] consus-ai: [stockear] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:16:55,347 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:16:55,347 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:16:55,348 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:16:56,198 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:16:56,206 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
+2026-05-07 09:16:56,207 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:16:56,207 [INFO] consus-ai: traditional TTS speaking: Tienes 1 unidad de Agua Mineral Natural VILLA DEL ...
+2026-05-07 09:17:05,026 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:17:07,057 [INFO] consus-ai: listening for speech...
+2026-05-07 09:17:22,101 [INFO] consus-ai: no phrase detected (peak energy=48, threshold=200)
+2026-05-07 09:17:22,101 [INFO] consus-ai: listening for speech...
+2026-05-07 09:17:37,144 [INFO] consus-ai: no phrase detected (peak energy=172, threshold=200)
+2026-05-07 09:17:37,144 [INFO] consus-ai: listening for speech...
+2026-05-07 09:17:38,587 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=210
+2026-05-07 09:17:39,575 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:17:39,575 [INFO] consus-ai: recognized: Subtítulos por la comunidad de Amara.org
+2026-05-07 09:17:39,575 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'amara'~'yarvis'=0.36, 'la'~'yarvis'=0.25, 'subtítulos'~'sharvis'=0.24
+2026-05-07 09:17:39,575 [INFO] consus-ai: listening for speech...
+2026-05-07 09:17:49,079 [INFO] consus-ai: phrase captured: 50 chunks, peak energy=1380
+2026-05-07 09:17:52,822 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:17:52,823 [INFO] consus-ai: recognized: Harbis, listame mi stock.
+2026-05-07 09:17:52,823 [INFO] consus-ai: wake word matched: token='harbis' ~ 'sharvis' (score=0.77)
+2026-05-07 09:17:52,823 [INFO] consus-ai: wake word detected. Command: 'listame mi stock'
+2026-05-07 09:17:52,823 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:17:52,824 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-07 09:17:55,633 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:17:55,644 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:17:56,291 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:17:56,293 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:17:56,367 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:17:56,367 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:17:58,057 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:17:58,064 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:17:58,064 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:17:58,064 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:17:58,064 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:17:59,680 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] assistant → cuánta agua tengo
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR 600 Ml.
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Agua Mineral Natural VILLA DEL SUR de 2.25 L y 4 unidades de Agua Mineral Natural VILLA DEL SUR de 600 ml.
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:17:59,686 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:17:59,688 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:17:59,688 [INFO] consus-ai: traditional TTS speaking: Tu stock actual es el siguiente:
+
+1. **Agua Minera...
+2026-05-07 09:18:22,869 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:18:24,912 [INFO] consus-ai: listening for speech...
+2026-05-07 09:18:39,956 [INFO] consus-ai: no phrase detected (peak energy=6, threshold=200)
+2026-05-07 09:18:39,956 [INFO] consus-ai: listening for speech...
+2026-05-07 09:18:55,000 [INFO] consus-ai: no phrase detected (peak energy=14, threshold=200)
+2026-05-07 09:18:55,000 [INFO] consus-ai: listening for speech...
+2026-05-07 09:18:56,003 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:18:56,004 [INFO] consus-ai: status: Detenido
+2026-05-07 09:18:56,004 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:24:50,956 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:24:50,992 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:24:50,993 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:24:51,058 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:24:51,059 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:24:51,060 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:24:51,061 [INFO] consus-ai: available microphones:
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:24:51,061 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:24:51,061 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:24:52,139 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:24:52,139 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:24:52,141 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:24:52,141 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:24:52,142 [INFO] consus-ai: voice assistant started
+2026-05-07 09:24:52,142 [INFO] consus-ai: listening for speech...
+2026-05-07 09:25:07,186 [INFO] consus-ai: no phrase detected (peak energy=40, threshold=200)
+2026-05-07 09:25:07,186 [INFO] consus-ai: listening for speech...
+2026-05-07 09:25:15,339 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:25:15,339 [INFO] consus-ai: status: Detenido
+2026-05-07 09:25:15,340 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:25:18,457 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:25:18,495 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:25:18,495 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:25:18,560 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:25:18,560 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:25:18,562 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:25:18,562 [INFO] consus-ai: available microphones:
+2026-05-07 09:25:18,562 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:25:18,562 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:25:18,563 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:18,563 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:25:19,640 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:25:19,640 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:25:19,642 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:25:19,642 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:25:19,642 [INFO] consus-ai: voice assistant started
+2026-05-07 09:25:19,642 [INFO] consus-ai: listening for speech...
+2026-05-07 09:25:28,385 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:25:28,385 [INFO] consus-ai: status: Detenido
+2026-05-07 09:25:28,385 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:25:32,108 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:25:32,147 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:25:32,148 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:25:32,214 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:25:32,214 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:25:32,217 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:25:32,217 [INFO] consus-ai: available microphones:
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:25:32,217 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:25:32,217 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:25:33,294 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:25:33,294 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:25:33,296 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:25:33,296 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:25:33,296 [INFO] consus-ai: voice assistant started
+2026-05-07 09:25:33,296 [INFO] consus-ai: listening for speech...
+2026-05-07 09:25:38,527 [INFO] consus-ai: phrase captured: 59 chunks, peak energy=1430
+2026-05-07 09:25:41,167 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:25:41,169 [INFO] consus-ai: recognized: Jarvis, listame mi stock.
+2026-05-07 09:25:41,169 [INFO] consus-ai: wake word matched: token='jarvis' ~ 'jarvis' (score=1.00)
+2026-05-07 09:25:41,169 [INFO] consus-ai: wake word detected. Command: 'listame mi stock'
+2026-05-07 09:25:41,169 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:25:41,170 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-07 09:25:44,365 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:25:44,372 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:25:44,372 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:25:44,373 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:25:45,143 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:25:45,154 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:25:45,229 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:25:45,230 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:25:46,683 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:25:46,687 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:25:46,687 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:25:46,687 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:25:46,687 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:25:48,507 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:25:48,511 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente:
+
+1. Agua Mineral Natural VILLA DEL SUR 2.25 L: 1 unidad
+2. Amargo TERMA Pomelo Botella 1.35 L: 1 unidad
+3. Agua Mineral Natural VILLA DEL SUR 600 Ml: 4 unidades
+2026-05-07 09:25:48,513 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:25:48,513 [INFO] consus-ai: traditional TTS speaking: Tu stock actual es el siguiente:
+
+1. Agua Mineral ...
+2026-05-07 09:26:05,837 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:26:06,871 [INFO] consus-ai: listening for speech...
+2026-05-07 09:26:21,915 [INFO] consus-ai: no phrase detected (peak energy=170, threshold=200)
+2026-05-07 09:26:21,915 [INFO] consus-ai: listening for speech...
+2026-05-07 09:26:23,958 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=246
+2026-05-07 09:26:25,345 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:26:25,345 [INFO] consus-ai: recognized: ¡Gracias por ver el vídeo!
+2026-05-07 09:26:25,346 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'gracias'~'jarvis'=0.46, 'por'~'jarbi'=0.25, 'ver'~'jarbi'=0.25
+2026-05-07 09:26:25,346 [INFO] consus-ai: listening for speech...
+2026-05-07 09:26:38,100 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=242
+2026-05-07 09:26:40,391 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:26:40,391 [INFO] consus-ai: recognized: chau
+2026-05-07 09:26:40,391 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'chau'~'charvis'=0.55
+2026-05-07 09:26:40,391 [INFO] consus-ai: listening for speech...
+2026-05-07 09:26:44,975 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=271
+2026-05-07 09:26:46,150 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:26:46,151 [INFO] consus-ai: recognized: ¡Gracias!
+2026-05-07 09:26:46,151 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'gracias'~'jarvis'=0.46
+2026-05-07 09:26:46,151 [INFO] consus-ai: listening for speech...
+2026-05-07 09:26:55,445 [INFO] consus-ai: phrase captured: 41 chunks, peak energy=272
+2026-05-07 09:26:58,658 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:26:58,658 [INFO] consus-ai: recognized: Subtítulos por la comunidad de Amara.org
+2026-05-07 09:26:58,659 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'amara'~'jarbi'=0.40, 'la'~'jarbi'=0.29, 'subtítulos'~'yarbí'=0.27
+2026-05-07 09:26:58,659 [INFO] consus-ai: listening for speech...
+2026-05-07 09:27:13,703 [INFO] consus-ai: no phrase detected (peak energy=184, threshold=200)
+2026-05-07 09:27:13,703 [INFO] consus-ai: listening for speech...
+2026-05-07 09:27:15,559 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=315
+2026-05-07 09:27:17,064 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:27:17,064 [INFO] consus-ai: recognized: Subtítulos realizados por la comunidad de Amara.org
+2026-05-07 09:27:17,065 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'amara'~'jarbi'=0.40, 'realizados'~'jarvis'=0.38, 'la'~'jarbi'=0.29
+2026-05-07 09:27:17,065 [INFO] consus-ai: listening for speech...
+2026-05-07 09:27:20,819 [INFO] consus-ai: phrase captured: 21 chunks, peak energy=261
+2026-05-07 09:27:21,285 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:27:21,285 [INFO] consus-ai: recognized: ¡Adiós!
+2026-05-07 09:27:21,286 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'adiós'~'jarvis'=0.55
+2026-05-07 09:27:21,286 [INFO] consus-ai: listening for speech...
+2026-05-07 09:27:36,329 [INFO] consus-ai: no phrase detected (peak energy=177, threshold=200)
+2026-05-07 09:27:36,330 [INFO] consus-ai: listening for speech...
+2026-05-07 09:27:49,883 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:27:49,883 [INFO] consus-ai: status: Detenido
+2026-05-07 09:27:49,884 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:27:53,448 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:27:53,486 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:27:53,486 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:27:53,551 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:27:53,551 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:27:53,553 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:27:53,553 [INFO] consus-ai: available microphones:
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:27:53,553 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:27:53,553 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:27:54,632 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:27:54,632 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:27:54,633 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:27:54,633 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:27:54,634 [INFO] consus-ai: voice assistant started
+2026-05-07 09:27:54,634 [INFO] consus-ai: listening for speech...
+2026-05-07 09:28:00,126 [INFO] consus-ai: phrase captured: 52 chunks, peak energy=1695
+2026-05-07 09:28:02,145 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:28:02,146 [INFO] consus-ai: recognized: Jarvis, listame mi stock.
+2026-05-07 09:28:02,147 [INFO] consus-ai: wake word matched: token='jarvis' ~ 'jarvis' (score=1.00)
+2026-05-07 09:28:02,147 [INFO] consus-ai: wake word detected. Command: 'listame mi stock'
+2026-05-07 09:28:02,147 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:28:02,148 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-07 09:28:05,643 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:28:05,649 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:28:05,649 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:28:05,649 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:28:07,072 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:28:07,078 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:28:07,152 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:28:07,153 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:28:10,177 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:28:10,185 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:28:10,185 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:28:10,185 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:28:10,185 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:28:12,177 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:28:12,179 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente: tienes una unidad de agua mineral villa del sur de dos punto veinticinco litros, una unidad de amargo terma pomelo de un punto treinta y cinco litros y cuatro unidades de agua mineral villa del sur de seiscientos mililitros.
+2026-05-07 09:28:12,180 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:28:12,181 [INFO] consus-ai: traditional TTS speaking: Tu stock actual es el siguiente: tienes una unidad...
+2026-05-07 09:28:25,934 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:28:26,938 [INFO] consus-ai: listening for speech...
+2026-05-07 09:28:41,983 [INFO] consus-ai: no phrase detected (peak energy=22, threshold=200)
+2026-05-07 09:28:41,983 [INFO] consus-ai: listening for speech...
+2026-05-07 09:28:57,026 [INFO] consus-ai: no phrase detected (peak energy=33, threshold=200)
+2026-05-07 09:28:57,027 [INFO] consus-ai: listening for speech...
+2026-05-07 09:29:08,041 [INFO] consus-ai: phrase captured: 24 chunks, peak energy=301
+2026-05-07 09:29:09,244 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:29:09,245 [INFO] consus-ai: recognized: Subtítulos realizados por la comunidad de Amara.org
+2026-05-07 09:29:09,245 [INFO] consus-ai: wake word NOT matched (threshold=0.65). top: 'amara'~'jarbi'=0.40, 'realizados'~'jarvis'=0.38, 'la'~'jarbi'=0.29
+2026-05-07 09:29:09,245 [INFO] consus-ai: listening for speech...
+2026-05-07 09:29:19,609 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:29:19,609 [INFO] consus-ai: status: Detenido
+2026-05-07 09:29:19,609 [INFO] consus-ai: voice assistant stopped
+2026-05-07 09:32:01,125 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 09:32:01,161 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-07 09:32:01,161 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-07 09:32:01,226 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-07 09:32:01,226 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-07 09:32:01,229 [INFO] consus-ai: TTS engine: traditional
+2026-05-07 09:32:01,229 [INFO] consus-ai: available microphones:
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-07 09:32:01,229 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-07 09:32:01,229 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-07 09:32:02,312 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-07 09:32:02,312 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-07 09:32:02,314 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-07 09:32:02,314 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:32:02,314 [INFO] consus-ai: voice assistant started
+2026-05-07 09:32:02,314 [INFO] consus-ai: listening for speech...
+2026-05-07 09:32:06,065 [INFO] consus-ai: phrase captured: 43 chunks, peak energy=1476
+2026-05-07 09:32:07,112 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/audio/transcriptions "HTTP/1.1 200 OK"
+2026-05-07 09:32:07,113 [INFO] consus-ai: recognized: Charlys, ¿cuánta terma tengo?
+2026-05-07 09:32:07,114 [INFO] consus-ai: wake word matched: token='charlys' ~ 'charvis' (score=0.71)
+2026-05-07 09:32:07,114 [INFO] consus-ai: wake word detected. Command: 'cuánta terma tengo'
+2026-05-07 09:32:07,114 [INFO] consus-ai: status: Procesando...
+2026-05-07 09:32:07,115 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-07 09:32:16,580 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:32:16,588 [INFO] consus-ai: [supervisor] assistant → cuánta terma tengo
+2026-05-07 09:32:16,588 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:32:16,588 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:32:17,614 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:32:17,623 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 09:32:17,697 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 09:32:17,698 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 09:32:19,434 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:32:19,441 [INFO] consus-ai: [stockear] tool_result stockear → Tienes 1 unidad de Amargo TERMA Pomelo en stock.
+2026-05-07 09:32:19,441 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:32:19,441 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:32:19,441 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:32:26,964 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] assistant → cuánta terma tengo
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_result stockear → Tienes 1 unidad de Amargo TERMA Pomelo en stock.
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 09:32:26,971 [INFO] consus-ai: [supervisor] tool_result supervisor → Tienes 1 unidad de Amargo TERMA Pomelo en stock.
+2026-05-07 09:32:26,972 [INFO] consus-ai: status: Hablando...
+2026-05-07 09:32:26,972 [INFO] consus-ai: traditional TTS speaking: Tienes 1 unidad de Amargo TERMA Pomelo en stock....
+2026-05-07 09:32:30,347 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-07 09:32:31,358 [INFO] consus-ai: listening for speech...
+2026-05-07 09:32:46,403 [INFO] consus-ai: no phrase detected (peak energy=30, threshold=200)
+2026-05-07 09:32:46,403 [INFO] consus-ai: listening for speech...
+2026-05-07 09:33:01,447 [INFO] consus-ai: no phrase detected (peak energy=17, threshold=200)
+2026-05-07 09:33:01,447 [INFO] consus-ai: listening for speech...
+2026-05-07 09:33:16,491 [INFO] consus-ai: no phrase detected (peak energy=99, threshold=200)
+2026-05-07 09:33:16,491 [INFO] consus-ai: listening for speech...
+2026-05-07 09:33:31,534 [INFO] consus-ai: no phrase detected (peak energy=30, threshold=200)
+2026-05-07 09:33:31,534 [INFO] consus-ai: listening for speech...
+2026-05-07 09:33:46,577 [INFO] consus-ai: no phrase detected (peak energy=27, threshold=200)
+2026-05-07 09:33:46,577 [INFO] consus-ai: listening for speech...
+2026-05-07 09:34:01,620 [INFO] consus-ai: no phrase detected (peak energy=13, threshold=200)
+2026-05-07 09:34:01,620 [INFO] consus-ai: listening for speech...
+2026-05-07 09:34:16,664 [INFO] consus-ai: no phrase detected (peak energy=20, threshold=200)
+2026-05-07 09:34:16,664 [INFO] consus-ai: listening for speech...
+2026-05-07 09:34:31,708 [INFO] consus-ai: no phrase detected (peak energy=35, threshold=200)
+2026-05-07 09:34:31,708 [INFO] consus-ai: listening for speech...
+2026-05-07 09:34:46,752 [INFO] consus-ai: no phrase detected (peak energy=31, threshold=200)
+2026-05-07 09:34:46,752 [INFO] consus-ai: listening for speech...
+2026-05-07 09:35:01,795 [INFO] consus-ai: no phrase detected (peak energy=23, threshold=200)
+2026-05-07 09:35:01,795 [INFO] consus-ai: listening for speech...
+2026-05-07 09:35:16,839 [INFO] consus-ai: no phrase detected (peak energy=29, threshold=200)
+2026-05-07 09:35:16,839 [INFO] consus-ai: listening for speech...
+2026-05-07 09:35:31,883 [INFO] consus-ai: no phrase detected (peak energy=31, threshold=200)
+2026-05-07 09:35:31,883 [INFO] consus-ai: listening for speech...
+2026-05-07 09:35:46,926 [INFO] consus-ai: no phrase detected (peak energy=26, threshold=200)
+2026-05-07 09:35:46,926 [INFO] consus-ai: listening for speech...
+2026-05-07 09:36:01,968 [INFO] consus-ai: no phrase detected (peak energy=31, threshold=200)
+2026-05-07 09:36:01,968 [INFO] consus-ai: listening for speech...
+2026-05-07 09:36:17,012 [INFO] consus-ai: no phrase detected (peak energy=97, threshold=200)
+2026-05-07 09:36:17,012 [INFO] consus-ai: listening for speech...
+2026-05-07 09:36:32,055 [INFO] consus-ai: no phrase detected (peak energy=37, threshold=200)
+2026-05-07 09:36:32,055 [INFO] consus-ai: listening for speech...
+2026-05-07 09:36:47,099 [INFO] consus-ai: no phrase detected (peak energy=65, threshold=200)
+2026-05-07 09:36:47,099 [INFO] consus-ai: listening for speech...
+2026-05-07 09:37:02,142 [INFO] consus-ai: no phrase detected (peak energy=199, threshold=200)
+2026-05-07 09:37:02,143 [INFO] consus-ai: listening for speech...
+2026-05-07 09:37:17,185 [INFO] consus-ai: no phrase detected (peak energy=186, threshold=200)
+2026-05-07 09:37:17,186 [INFO] consus-ai: listening for speech...
+2026-05-07 09:37:32,229 [INFO] consus-ai: no phrase detected (peak energy=18, threshold=200)
+2026-05-07 09:37:32,229 [INFO] consus-ai: listening for speech...
+2026-05-07 09:37:47,273 [INFO] consus-ai: no phrase detected (peak energy=12, threshold=200)
+2026-05-07 09:37:47,273 [INFO] consus-ai: listening for speech...
+2026-05-07 09:38:02,317 [INFO] consus-ai: no phrase detected (peak energy=18, threshold=200)
+2026-05-07 09:38:02,317 [INFO] consus-ai: listening for speech...
+2026-05-07 09:38:17,360 [INFO] consus-ai: no phrase detected (peak energy=28, threshold=200)
+2026-05-07 09:38:17,361 [INFO] consus-ai: listening for speech...
+2026-05-07 09:38:32,403 [INFO] consus-ai: no phrase detected (peak energy=16, threshold=200)
+2026-05-07 09:38:32,403 [INFO] consus-ai: listening for speech...
+2026-05-07 09:38:47,447 [INFO] consus-ai: no phrase detected (peak energy=30, threshold=200)
+2026-05-07 09:38:47,447 [INFO] consus-ai: listening for speech...
+2026-05-07 09:39:02,491 [INFO] consus-ai: no phrase detected (peak energy=92, threshold=200)
+2026-05-07 09:39:02,491 [INFO] consus-ai: listening for speech...
+2026-05-07 09:39:17,534 [INFO] consus-ai: no phrase detected (peak energy=70, threshold=200)
+2026-05-07 09:39:17,535 [INFO] consus-ai: listening for speech...
+2026-05-07 09:39:25,192 [INFO] consus-ai: wake word detector stopped
+2026-05-07 09:39:25,192 [INFO] consus-ai: status: Detenido
+2026-05-07 09:39:25,193 [INFO] consus-ai: voice assistant stopped

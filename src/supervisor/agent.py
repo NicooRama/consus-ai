@@ -17,7 +17,16 @@ logger = logging.getLogger("consus-ai")
 console = Console()
 
 
-async def supervisor_agent():
+modes = {
+    "markdown": "Responde usando markdown",
+    "voice": """
+Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
+"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+"""
+}
+
+async def supervisor_agent(response_mode="markdown"):
     llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0)
 
     sub_agents = [
@@ -26,21 +35,25 @@ async def supervisor_agent():
         # await compras_agent(),
     ]
 
+    prompt = f"""Eres el supervisor de un equipo de agentes especializados.
+Cada solicitud del usuario debe enrutarse al agente más adecuado.
+
+AGENTES DISPONIBLES
+- stockear: gestiona el stock de productos (consultar, agregar, remover cantidades).
+    - Si un usuario te pregunta acerca de cantidades de productos (como agua, cafe, servilletas, etc.), delega a este agente.
+
+REGLAS
+- Delega siempre que la solicitud caiga dentro del dominio de un agente.
+- No menciones a los agentes ni la delegación al usuario.
+- Responde tú mismo solo si ningún agente aplica.
+
+{modes[response_mode]}
+"""
+    
     workflow = create_supervisor(
         agents=sub_agents,
         model=llm,
-        prompt="""Eres el supervisor de un equipo de agentes especializados.
-            Cada solicitud del usuario debe enrutarse al agente más adecuado.
-
-            AGENTES DISPONIBLES
-            - stockear: gestiona el stock de productos (consultar, agregar, remover cantidades).
-                - Si un usuario te pregunta acerca de cantidades de productos (como agua, cafe, servilletas, etc.), delega a este agente.
-
-            REGLAS
-            - Delega siempre que la solicitud caiga dentro del dominio de un agente.
-            - No menciones a los agentes ni la delegación al usuario.
-            - Responde tú mismo solo si ningún agente aplica.
-        """,
+        prompt=prompt,
         name="supervisor",
     )
 
@@ -83,7 +96,7 @@ async def main():
         handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
     )
 
-    agent = await supervisor_agent()
+    agent = await supervisor_agent(response_mode="markdown")
     run_config = {"configurable": {"thread_id": "1"}}
 
     console.print("[bold cyan]Consus AI listo.[/bold cyan]")

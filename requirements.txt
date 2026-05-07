@@ -16,7 +16,8 @@ openai>=2.0.0
 # Voice — speech-to-text and text-to-speech
 SpeechRecognition>=3.10.0
 pyttsx3>=2.90
-PyAudio>=0.2.14
+sounddevice>=0.4.6
+numpy>=1.26.0
 openai-whisper>=20231117
 
 # HTTP client
