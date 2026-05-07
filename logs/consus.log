@@ -1081,3 +1081,224 @@
 2026-05-07 16:01:45,612 [INFO] consus-ai: wake word detector stopped
 2026-05-07 16:01:45,612 [INFO] consus-ai: status: Detenido
 2026-05-07 16:01:45,613 [INFO] consus-ai: voice assistant stopped
+2026-05-07 18:11:03,024 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:11:03,692 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:11:03,706 [INFO] consus-ai: API ready
+2026-05-07 18:15:04,578 [INFO] consus-ai: API shutting down
+2026-05-07 18:15:07,317 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:15:07,913 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:15:07,926 [INFO] consus-ai: API ready
+2026-05-07 18:15:26,319 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:16:17,744 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:16:27,753 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:20:44,099 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:20:59,191 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:21:01,597 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:21:01,606 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:21:01,714 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:21:01,715 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:21:06,741 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:21:07,821 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:22:12,900 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:22:13,492 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:22:13,505 [INFO] consus-ai: API ready
+2026-05-07 18:22:19,678 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:22:51,433 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:22:59,490 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:22:59,494 [INFO] consus-ai: [supervisor] assistant → listame los productos en mi stock
+2026-05-07 18:22:59,495 [INFO] consus-ai: [supervisor] tool_result supervisor → No puedo ayudarte con eso. Te recomiendo que consultes a quien se encarga de la gestión del stock.
+2026-05-07 18:25:57,226 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:26:09,426 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:26:09,433 [INFO] consus-ai: [supervisor] assistant → listame los productos de mi stock
+2026-05-07 18:26:09,433 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:26:09,433 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:26:10,295 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:26:10,297 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:26:10,372 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:26:10,372 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:26:12,618 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:26:12,631 [INFO] consus-ai: [stockear] tool_result stockear → Estos son los productos en tu stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L** - Cantidad: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L** - Cantidad: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml** - Cantidad: 4 unidades
+2026-05-07 18:26:12,631 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:26:12,631 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:26:12,631 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:26:13,487 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] assistant → listame los productos de mi stock
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_result stockear → Estos son los productos en tu stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L** - Cantidad: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L** - Cantidad: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml** - Cantidad: 4 unidades
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:26:13,533 [INFO] consus-ai: [supervisor] tool_result supervisor → He listado los productos de tu stock. Si necesitas algo más, no dudes en decírmelo.
+2026-05-07 18:27:04,104 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:27:10,391 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:27:10,398 [INFO] consus-ai: [supervisor] assistant → listame los productos en mi stock
+2026-05-07 18:27:10,398 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:27:10,398 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:27:11,248 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:27:11,323 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:27:11,497 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:27:11,497 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:27:13,371 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:27:13,384 [INFO] consus-ai: [stockear] tool_result stockear → Estos son los productos en tu stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L** - Cantidad: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L** - Cantidad: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml** - Cantidad: 4 unidades
+2026-05-07 18:27:13,384 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:27:13,384 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:27:13,384 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:27:14,608 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] assistant → listame los productos en mi stock
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_result stockear → Estos son los productos en tu stock:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L** - Cantidad: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L** - Cantidad: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml** - Cantidad: 4 unidades
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:27:14,620 [INFO] consus-ai: [supervisor] tool_result supervisor → He listado los productos en tu stock. Si necesitas algo más, no dudes en decírmelo.
+2026-05-07 18:31:02,589 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:31:04,522 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:04,529 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 18:31:04,529 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:31:04,529 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:31:05,981 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:05,989 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:31:06,063 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:31:06,064 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:31:08,177 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:08,186 [INFO] consus-ai: [stockear] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 18:31:08,186 [INFO] consus-ai: [stockear] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:31:08,186 [INFO] consus-ai: [stockear] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:31:08,186 [INFO] consus-ai: [stockear] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:31:09,825 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] assistant → listame mi stock
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_call → transfer_to_stockear({})
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_result transfer_to_stockear → Successfully transferred to stockear
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_result stockear → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_result stockear → Transferring back to supervisor
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-07 18:31:09,829 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu stock actual es el siguiente:
+
+1. **Agua Mineral Natural VILLA DEL SUR 2.25 L**: 1 unidad
+2. **Amargo TERMA Pomelo Botella 1.35 L**: 1 unidad
+3. **Agua Mineral Natural VILLA DEL SUR 600 Ml**: 4 unidades
+2026-05-07 18:31:16,895 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:17,585 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:17,596 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:31:17,670 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:31:17,671 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:31:23,256 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:24,111 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:35,114 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:31:35,701 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:31:35,715 [INFO] consus-ai: API ready
+2026-05-07 18:31:37,990 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:38,577 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:38,588 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:31:38,663 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:31:38,664 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:31:40,842 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:31:42,499 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:35:39,309 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:35:40,307 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:35:40,340 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:35:40,414 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:35:40,415 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:35:41,182 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:35:43,240 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:36:01,498 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:36:08,131 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:36:08,159 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:36:08,236 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:36:08,236 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:36:08,895 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:36:09,289 [INFO] stockear-ai: Updating stock for product 69bc9f5331d920c1ae85356b: {'quantity': 2}
+2026-05-07 18:36:09,630 [INFO] httpx: HTTP Request: PATCH http://localhost:8090/api/stock/products/69bc9f5331d920c1ae85356b "HTTP/1.1 200 OK"
+2026-05-07 18:36:09,631 [INFO] stockear-ai: Stock updated successfully for product 69bc9f5331d920c1ae85356b
+2026-05-07 18:36:10,116 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:36:11,371 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:41:28,580 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:41:29,450 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:41:29,478 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:41:29,553 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:41:29,553 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:41:30,001 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:41:32,437 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:42:38,096 [INFO] consus-ai: API shutting down
+2026-05-07 18:42:40,307 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:42:40,911 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:42:40,924 [INFO] consus-ai: API ready
+2026-05-07 18:42:48,576 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:42:49,335 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:42:49,387 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:42:49,464 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:42:49,466 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:42:51,524 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:42:54,758 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:44:31,930 [INFO] consus-ai: API starting — building supervisor agent...
+2026-05-07 18:44:32,526 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/health "HTTP/1.1 200 OK"
+2026-05-07 18:44:32,539 [INFO] consus-ai: API ready
+2026-05-07 18:44:48,409 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:44:49,200 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:44:49,224 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:44:49,298 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:44:49,299 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:44:49,773 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:44:52,364 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:37,062 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:37,872 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:38,947 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:59,069 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:59,700 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:46:59,761 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:46:59,837 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:46:59,837 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:47:00,405 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:02,125 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:17,826 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:18,512 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:18,540 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:47:18,616 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:47:18,616 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:47:19,213 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:20,899 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:29,584 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:30,134 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:30,163 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:47:30,237 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:47:30,238 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:47:31,100 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:31,510 [INFO] stockear-ai: Updating stock for product 69bf3e93f949ce5bb8d635be: {'quantity': 3}
+2026-05-07 18:47:31,647 [INFO] httpx: HTTP Request: PATCH http://localhost:8090/api/stock/products/69bf3e93f949ce5bb8d635be "HTTP/1.1 200 OK"
+2026-05-07 18:47:31,648 [INFO] stockear-ai: Stock updated successfully for product 69bf3e93f949ce5bb8d635be
+2026-05-07 18:47:32,673 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:33,709 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:39,334 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:40,050 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:40,087 [INFO] stockear-ai: Fetching stock products from API
+2026-05-07 18:47:40,164 [INFO] httpx: HTTP Request: GET http://localhost:8090/api/stock/products "HTTP/1.1 200 OK"
+2026-05-07 18:47:40,164 [INFO] stockear-ai: Fetched 3 products
+2026-05-07 18:47:40,675 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 18:47:45,009 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"

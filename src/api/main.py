@@ -5,11 +5,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fastapi import FastAPI
+from typing import Optional
+
+from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes import router as chat_router
 from core.config import config
+from stockear.service import StockearService
 from supervisor.agent import supervisor_agent
 
 logger = logging.getLogger("consus-ai")
@@ -50,8 +53,55 @@ app.include_router(chat_router)
 
 
 @app.get("/health")
-async def health() -> dict:
-    return {"status": "ok"}
+async def health(
+    request: Request,
+    x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
+) -> dict:
+    # Request API key (informational — /health does not require auth)
+    if not config.api["key"]:
+        request_api_key = "server_not_configured"
+    elif x_api_key is None:
+        request_api_key = "missing"
+    elif x_api_key == config.api["key"]:
+        request_api_key = "valid"
+    else:
+        request_api_key = "invalid"
+
+    # Stockear backend reachability
+    try:
+        service = StockearService(
+            base_url=config.stockear["base_url"],
+            api_key=config.stockear["api_key"],
+        )
+        stockear_alive = await service.health_check()
+    except Exception as e:
+        logger.warning("stockear health check failed: %s", e)
+        stockear_alive = False
+
+    openai_configured = bool(config.openai_api_key)
+    supervisor_loaded = (
+        hasattr(request.app.state, "supervisor")
+        and request.app.state.supervisor is not None
+    )
+    server_api_key_configured = bool(config.api["key"])
+
+    critical_ok = (
+        openai_configured
+        and supervisor_loaded
+        and stockear_alive
+        and server_api_key_configured
+    )
+
+    return {
+        "status": "ok" if critical_ok else "degraded",
+        "checks": {
+            "request_api_key": request_api_key,
+            "server_api_key_configured": server_api_key_configured,
+            "openai_api_key_configured": openai_configured,
+            "supervisor_loaded": supervisor_loaded,
+            "stockear_backend": "alive" if stockear_alive else "unreachable",
+        },
+    }
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ async def validate_service_status():
 
 async def stockear_agent():
     await validate_service_status()
-    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0)
+    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0, streaming=True, model_kwargs={"stream_options": {"include_usage": True}})
     agent = create_agent(
         model=llm, 
         tools=StockearToolkit().get_tools(), 
@@ -40,9 +40,9 @@ async def stockear_agent():
             - Las respuestas finales deberan ser cortas pero no omitas informacion relevante. No uses frases innecesarias para continuar la conversacion.
             - Cuando tenes que contestar sobre la cantidad actual de stock, responde siempre con unidades. No uses litros, kilos, etc.
             - Usa _id (no productId) para referirte al ID del stock de un producto en particular.
-            - En caso de que al tratar de modificar un stock, haya dos productos que coincidan con el input del usuario, preguntale a que producto se refiere.
+            - En caso de que al tratar de modificar un stock, haya dos productos que coincidan con el input del usuario, NO ASUMAS A CUAL HACE REFERENCIA, preguntale  explicitamente a que producto se refiere.
             - No le muestres IDs al usuario a menos que te lo pida explicitamente.
-            - Hazle preguntas al usuario solamente cuando sea necesario.
+            - Hazle preguntas al usuario solamente cuando sea necesario, pero no excluyas preguntas importantes.
         """,
         name="stockear",
         checkpointer=InMemorySaver()

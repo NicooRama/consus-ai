@@ -27,7 +27,7 @@ Por ejemplo, si tenes que listar los productos del stock del usuario, deberias c
 }
 
 async def supervisor_agent(response_mode="markdown"):
-    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0)
+    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0, streaming=True, model_kwargs={"stream_options": {"include_usage": True}})
 
     sub_agents = [
         await stockear_agent(),
@@ -39,13 +39,35 @@ async def supervisor_agent(response_mode="markdown"):
 Cada solicitud del usuario debe enrutarse al agente más adecuado.
 
 AGENTES DISPONIBLES
-- stockear: gestiona el stock de productos (consultar, agregar, remover cantidades).
-    - Si un usuario te pregunta acerca de cantidades de productos (como agua, cafe, servilletas, etc.), delega a este agente.
+- stockear: gestiona el stock de productos del usuario (listar, consultar, agregar, remover, modificar cantidades, inventario, almacén).
+    - DELEGA SIEMPRE cualquier consulta sobre stock, productos, inventario, cantidades, existencias o el almacén del usuario.
+    - Ejemplos que SIEMPRE van a stockear:
+        * "listame los productos / mi stock / el inventario"
+        * "qué tengo / qué productos hay / qué stock tengo"
+        * "cuánto café / cuántas aguas / cuántas unidades de X tengo"
+        * "agregame N de X" / "sumame N X" / "cargá N X"
+        * "quitame N X" / "saqué N X" / "restame N X"
+        * cualquier mención de productos concretos (agua, café, leche, servilletas, etc.) en contexto de stock.
 
 REGLAS
-- Delega siempre que la solicitud caiga dentro del dominio de un agente.
+- Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
+- Nunca digas frases como "no puedo ayudarte con eso" o "consultá con quien gestiona el stock". Si es sobre stock, lo manejás vos vía el agente stockear.
 - No menciones a los agentes ni la delegación al usuario.
-- Responde tú mismo solo si ningún agente aplica.
+- Responde tú mismo SOLO si ningún agente aplica (saludos, charla casual, preguntas generales no relacionadas).
+
+FORMATO DE LA RESPUESTA FINAL
+- La respuesta final al usuario debe contener LA INFORMACIÓN CONCRETA que el sub-agente trajo. NO describas lo que hiciste.
+- PROHIBIDO responder cosas como:
+    * "He listado los productos en tu stock"
+    * "Acabo de actualizar tu inventario"
+    * "He consultado tu stock, si necesitas algo más avísame"
+  Esas respuestas son INÚTILES porque el usuario no ve los productos ni los cambios.
+- En su lugar:
+    * Si el agente devolvió una lista → mostrá la lista (productos, cantidades, presentaciones).
+    * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" en vez de "actualicé el stock").
+    * Si el agente devolvió un número → mostrá el número con contexto.
+- Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
+- No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
 
 {modes[response_mode]}
 """

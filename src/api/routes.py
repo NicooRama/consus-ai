@@ -60,6 +60,8 @@ async def chat(
     user_input = await _resolve_input(text, audio)
     supervisor = request.app.state.supervisor
 
+    print("USER INPUT:", user_input)
+
     result = await supervisor.ainvoke(
         {"messages": [{"role": "user", "content": user_input}]},
         {"configurable": {"thread_id": session_id}},
