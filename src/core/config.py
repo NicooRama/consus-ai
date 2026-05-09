@@ -16,6 +16,10 @@ class Config:
         "base_url": os.getenv("STOCKEAR_API_BASE_URL", ""),
         "api_key": os.getenv("STOCKEAR_API_KEY", ""),
     }
+    poke_collection = {
+        "base_url": os.getenv("POKE_COLLECTION_API_BASE_URL", ""),
+        "api_key": os.getenv("POKE_COLLECTION_API_KEY", ""),
+    }
     langchain = {
         "tracing": os.getenv("LANGCHAIN_TRACING_V2", "false").lower() == "true",
         "api_key": os.getenv("LANGCHAIN_API_KEY", ""),
@@ -40,6 +44,18 @@ class Config:
         "key": os.getenv("API_KEY", ""),
         "host": os.getenv("API_HOST", "127.0.0.1"),
         "port": int(os.getenv("API_PORT", "8000")),
+    }
+
+    agent = {
+        "recursion_limit": int(os.getenv("AGENT_RECURSION_LIMIT", "10")),
+    }
+
+    redis = {
+        "url": os.getenv("REDIS_URL", ""),
+    }
+
+    poke_collection_cache = {
+        "ttl": int(os.getenv("POKE_COLLECTION_CACHE_TTL", "300")),
     }
 
 config = Config()

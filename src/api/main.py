@@ -11,6 +11,7 @@ from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes import router as chat_router
+from core.cache import check_redis
 from core.config import config
 from stockear.service import StockearService
 from supervisor.agent import supervisor_agent
@@ -31,7 +32,14 @@ def _setup_logging() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     _setup_logging()
-    logger.info("API starting — building supervisor agent...")
+    logger.info("API starting — checking Redis cache...")
+    redis_alive = await check_redis()
+    app.state.redis_alive = redis_alive
+    if redis_alive:
+        logger.info("Redis cache online")
+    elif config.redis["url"]:
+        logger.warning("Redis configured but unreachable — running without cache")
+    logger.info("Building supervisor agent...")
     app.state.supervisor = await supervisor_agent(response_mode="markdown")
     logger.info("API ready")
     yield
@@ -85,6 +93,12 @@ async def health(
     )
     server_api_key_configured = bool(config.api["key"])
 
+    # Redis is optional; report status but don't include in critical_ok.
+    if not config.redis["url"]:
+        redis_status = "disabled"
+    else:
+        redis_status = "alive" if await check_redis() else "unreachable"
+
     critical_ok = (
         openai_configured
         and supervisor_loaded
@@ -100,6 +114,7 @@ async def health(
             "openai_api_key_configured": openai_configured,
             "supervisor_loaded": supervisor_loaded,
             "stockear_backend": "alive" if stockear_alive else "unreachable",
+            "redis_cache": redis_status,
         },
     }
 

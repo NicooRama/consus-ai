@@ -10,8 +10,10 @@ from langgraph_supervisor import create_supervisor
 from rich.console import Console
 from rich.markdown import Markdown
 
+from core.cache import check_redis
 from core.config import config
 from stockear.agent import stockear_agent
+from poke_collection.agent import poke_collection_agent
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -23,6 +25,8 @@ modes = {
 Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
 Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
 "Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
+"Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
 """
 }
 
@@ -31,6 +35,7 @@ async def supervisor_agent(response_mode="markdown"):
 
     sub_agents = [
         await stockear_agent(),
+        await poke_collection_agent(),
         # await ventas_agent(),
         # await compras_agent(),
     ]
@@ -48,6 +53,20 @@ AGENTES DISPONIBLES
         * "agregame N de X" / "sumame N X" / "cargá N X"
         * "quitame N X" / "saqué N X" / "restame N X"
         * cualquier mención de productos concretos (agua, café, leche, servilletas, etc.) en contexto de stock.
+- poke_collection: gestiona la información de Pokémon y la colección del usuario, especialmente la relación entre Pokémon y las pokébolas con las que fueron capturados o se recomienda capturarlos. Maneja datos como pokemonId, género (male/female), variante (normal/shiny), forma (formName, ej: alolan, galarian, mega) y las pokébolas asociadas (pokeballKeys: pokeball, greatball, ultraball, masterball, premierball, etc.).
+    - DELEGA SIEMPRE cualquier consulta sobre:
+        * Pokémon en general (cualquier especie: pikachu, charmander, chespin, mewtwo, etc.).
+        * Pokébolas asociadas a un Pokémon (qué pokébola usar, cuál es la mejor, qué tiene el usuario en su colección).
+        * Variantes shiny vs normal, género (macho/hembra), formas regionales o alternativas (alolan, galarian, hisuian, mega, gigantamax).
+        * La colección de Pokémon del usuario (qué tiene capturado, con qué pokébola, en qué variante).
+    - Ejemplos que SIEMPRE van a poke_collection:
+        * "¿Qué pokébola es la mejor para charmander/chespin/pikachu/etc.?"
+        * "¿Con qué pokébola atrapaste a mi pikachu?" / "¿Qué pokébolas tengo para mewtwo?"
+        * "Listame mi colección / mis Pokémon / la colección"
+        * "¿Tengo a charizard shiny?" / "¿Tengo a pikachu hembra?"
+        * "Agregá un pikachu shiny con ultraball a mi colección"
+        * "¿Qué pokébolas usé para mis charmander?"
+        * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, etc.) o de pokébolas.
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
@@ -61,11 +80,14 @@ FORMATO DE LA RESPUESTA FINAL
     * "He listado los productos en tu stock"
     * "Acabo de actualizar tu inventario"
     * "He consultado tu stock, si necesitas algo más avísame"
-  Esas respuestas son INÚTILES porque el usuario no ve los productos ni los cambios.
+    * "He revisado tu colección de Pokémon"
+    * "Te recomendé una pokébola"
+  Esas respuestas son INÚTILES porque el usuario no ve los productos, los Pokémon ni los cambios.
 - En su lugar:
-    * Si el agente devolvió una lista → mostrá la lista (productos, cantidades, presentaciones).
-    * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" en vez de "actualicé el stock").
+    * Si el agente devolvió una lista → mostrá la lista (productos, cantidades, Pokémon, variantes, pokébolas).
+    * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" o "Tu pikachu shiny quedó asociado a una ultraball").
     * Si el agente devolvió un número → mostrá el número con contexto.
+    * Si el agente recomendó una pokébola → indicá EXACTAMENTE qué pokébola (ej: "Una ultraball" en vez de "te recomendé una pokébola") y la variante del Pokemon (normal o shiny).
 - Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
 - No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
 
@@ -118,8 +140,16 @@ async def main():
         handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
     )
 
+    console.print("Validando cache de Redis...")
+    if await check_redis():
+        console.print("[green]Redis cache is available[/green]")
+    elif config.redis["url"]:
+        console.print("[yellow]WARNING:[/yellow] Redis configured but unreachable — running without cache")
+    else:
+        console.print("[dim]Redis disabled (REDIS_URL not set)[/dim]")
+
     agent = await supervisor_agent(response_mode="markdown")
-    run_config = {"configurable": {"thread_id": "1"}}
+    run_config = {"configurable": {"thread_id": "1"}, "recursion_limit": config.agent["recursion_limit"]}
 
     console.print("[bold cyan]Consus AI listo.[/bold cyan]")
     console.print("Escribí tu consulta (o 'salir' para terminar).")

@@ -64,7 +64,7 @@ async def chat(
 
     result = await supervisor.ainvoke(
         {"messages": [{"role": "user", "content": user_input}]},
-        {"configurable": {"thread_id": session_id}},
+        {"configurable": {"thread_id": session_id}, "recursion_limit": config.agent["recursion_limit"]},
     )
     messages = result.get("messages", []) if isinstance(result, dict) else []
     final_text = getattr(messages[-1], "content", "") if messages else ""
@@ -85,7 +85,7 @@ async def chat_stream(
     async def generate():
         async for chunk, metadata in supervisor.astream(
             {"messages": [{"role": "user", "content": user_input}]},
-            {"configurable": {"thread_id": session_id}},
+            {"configurable": {"thread_id": session_id}, "recursion_limit": config.agent["recursion_limit"]},
             stream_mode="messages",
         ):
             node = (metadata or {}).get("langgraph_node", "")

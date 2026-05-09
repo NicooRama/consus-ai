@@ -23,9 +23,10 @@ pytestmark = pytest.mark.skipif(
 # ---------- helpers ----------
 
 async def _run(supervisor, text: str, thread_id: str):
+    from core.config import config
     result = await supervisor.ainvoke(
         {"messages": [{"role": "user", "content": text}]},
-        {"configurable": {"thread_id": thread_id}},
+        {"configurable": {"thread_id": thread_id}, "recursion_limit": config.agent["recursion_limit"]},
     )
     return result.get("messages", []) if isinstance(result, dict) else []
 

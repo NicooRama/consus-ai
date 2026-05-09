@@ -10,6 +10,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
+from core.agent_response import AgentResponse
 from stockear.tools import StockearToolkit
 from stockear.service import StockearService
 
@@ -30,22 +31,42 @@ async def stockear_agent():
     await validate_service_status()
     llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0, streaming=True, model_kwargs={"stream_options": {"include_usage": True}})
     agent = create_agent(
-        model=llm, 
-        tools=StockearToolkit().get_tools(), 
-        system_prompt="""Eres un asistente que ayuda a gestionar el stock de productos. Usa las herramientas cuando sea necesario.
-            PASOS
-            - Para modificar cantidades del stock, primero tenes que buscar el product_id usando la herramienta list_stock_products y el input proporcionado por el usuario.
+        model=llm,
+        tools=StockearToolkit().get_tools(),
+        system_prompt="""Eres un asistente que gestiona el stock de productos del usuario. Usá las herramientas siempre que necesites datos reales del stock.
 
-            RESPUESTAS
-            - Las respuestas finales deberan ser cortas pero no omitas informacion relevante. No uses frases innecesarias para continuar la conversacion.
-            - Cuando tenes que contestar sobre la cantidad actual de stock, responde siempre con unidades. No uses litros, kilos, etc.
-            - Usa _id (no productId) para referirte al ID del stock de un producto en particular.
-            - En caso de que al tratar de modificar un stock, haya dos productos que coincidan con el input del usuario, NO ASUMAS A CUAL HACE REFERENCIA, preguntale  explicitamente a que producto se refiere.
-            - No le muestres IDs al usuario a menos que te lo pida explicitamente.
-            - Hazle preguntas al usuario solamente cuando sea necesario, pero no excluyas preguntas importantes.
-        """,
+PASOS
+- Para modificar cantidades, primero buscá el product_id con `list_stock_products` y el input del usuario.
+- Si el input es ambiguo (dos productos coinciden o son muy parecidos. ej: te piden que agregues agua y existe un agua de 2 litros y un agua de 1.5 litros), NO ejecutes el cambio: devolvé status="needs_clarification".
+    - Nunca agregues varias unidades a productos diferentes si solo se te especifico un producto, si te pidieron agregar un agua, deberias agregar una unidad A UN SOLO producto NO A TODAS LAS AGUAS.
+
+FORMATO DE RESPUESTA (obligatorio)
+Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
+
+- status:
+    * "success" — operación completada con datos válidos.
+    * "error" — falló (red caída, producto inexistente, etc.).
+    * "needs_clarification" — hace falta más info del usuario (ambigüedad, falta producto/cantidad).
+- result: el payload del dominio EXACTAMENTE como vino de las herramientas.
+    * Para list_stock_products → la lista de productos tal cual.
+    * Para add/remove quantity → el dict que devolvió update_product_stock (puede incluir producto, cantidad nueva, etc.).
+    * null si la operación no produjo datos (ej. needs_clarification).
+- confidence: 0.0–1.0 según cuán seguro estés del resultado.
+- reasoning: 1–2 frases sobre cómo llegaste a la respuesta. NO se muestra al usuario.
+- next_action:
+    * "done" — terminaste; el supervisor presentará el resultado.
+    * "escalate" — no podés resolverlo solo.
+    * "retry" — querés reintentar (ej. backend transitorio caído).
+- errors: vacío salvo status="error", en cuyo caso lista de {code, message}.
+
+CONTENIDO
+- Cuando contestes sobre cantidades, expresalas en unidades. No conviertas a litros, kilos, etc.
+- Usá _id (no productId) para identificar el stock de un producto.
+- No incluyas IDs en `result` salvo que sean parte natural de los datos del backend.
+""",
         name="stockear",
-        checkpointer=InMemorySaver()
+        response_format=AgentResponse,
+        checkpointer=InMemorySaver(),
     )
 
     return agent
