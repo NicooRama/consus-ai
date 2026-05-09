@@ -4,12 +4,14 @@ import httpx
 
 from core.cache import cache_get, cache_set
 from core.config import config
-from poke_collection.models import PokemonForm, PokemonPokeballs
+from poke_collection.models import Pokeball, Pokemon, PokemonForm, PokemonPokeballs
 
 logger = logging.getLogger("poke-collection-ai")
 
 CACHE_KEY_POKEBALLS = "poke_collection:pokeballs:list"
 CACHE_KEY_FORMS = "poke_collection:forms:list"
+CACHE_KEY_POKEMONS = "poke_collection:pokemons:list"
+CACHE_KEY_POKEBALL_CATALOG = "poke_collection:pokeball_catalog:list"
 
 
 class PokeCollectionService:
@@ -73,3 +75,34 @@ class PokeCollectionService:
             items = [PokemonPokeballs(**item) for item in data]
             logger.info(f"Fetched {len(items)} pokemon pokeballs")
             return items
+
+    async def list_pokeballs(self) -> List[Pokeball]:
+        cached = await cache_get(CACHE_KEY_POKEBALL_CATALOG)
+        if cached is not None:
+            logger.info(f"Cache HIT {CACHE_KEY_POKEBALL_CATALOG} ({len(cached)} items)")
+            return [Pokeball(**item) for item in cached]
+        logger.info("Cache MISS — fetching pokeballs from API")
+        async with httpx.AsyncClient(verify=False) as client:
+            response = await client.get(f"{self.base_url}/api/pokeballs", headers=self.headers)
+            response.raise_for_status()
+            data = response.json()
+            await cache_set(CACHE_KEY_POKEBALL_CATALOG, data, self.cache_ttl)
+            items = [Pokeball(**item) for item in data]
+            logger.info(f"Fetched {len(items)} pokeballs")
+            return items
+
+    async def list_pokemons(self) -> List[Pokemon]:
+        cached = await cache_get(CACHE_KEY_POKEMONS)
+        if cached is not None:
+            logger.info(f"Cache HIT {CACHE_KEY_POKEMONS} ({len(cached)} items)")
+            return [Pokemon(**item) for item in cached]
+        logger.info("Cache MISS — fetching pokemons from API")
+        async with httpx.AsyncClient(verify=False) as client:
+            response = await client.get(f"{self.base_url}/api/pokes", headers=self.headers)
+            response.raise_for_status()
+            data = response.json()
+            await cache_set(CACHE_KEY_POKEMONS, data, self.cache_ttl)
+            items = [Pokemon(**item) for item in data]
+            logger.info(f"Fetched {len(items)} pokemons")
+            return items
+

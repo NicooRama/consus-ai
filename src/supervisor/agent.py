@@ -67,6 +67,8 @@ AGENTES DISPONIBLES
         * "Agregá un pikachu shiny con ultraball a mi colección"
         * "¿Qué pokébolas usé para mis charmander?"
         * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, etc.) o de pokébolas.
+    - PROHIBIDO
+        * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.    
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
@@ -165,8 +167,11 @@ async def main():
         if user_input.lower() in {"salir", "exit", "quit"}:
             break
 
-        response_message = await log_reasoning(agent, user_input, run_config)
-        print_response(response_message)
+        try:
+            response_message = await log_reasoning(agent, user_input, run_config)
+            print_response(response_message)
+        except Exception as e:
+            console.print(f"[red]Error: {e}[/red]")
 
 
 if __name__ == "__main__":
