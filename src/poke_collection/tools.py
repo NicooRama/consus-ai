@@ -2,7 +2,7 @@ import json
 import logging
 import time
 from collections import deque
-from typing import Any, List, Optional, Tuple
+from typing import Any, List, Literal, Optional, Tuple
 
 from langchain_core.tools import tool
 
@@ -12,7 +12,7 @@ from pydantic import BaseModel
 
 logger = logging.getLogger("poke-collection-ai")
 
-class PokemonPokeballsInfo(BaseModel):
+class PokemonPokeballsResponse(BaseModel):
     name: str
     number: int
     gender: Optional[Literal["male", "female"]] = None
@@ -28,9 +28,39 @@ class PokeCollectionToolkit:
     def __init__(self, service: PokeCollectionService):
         self.service = service
 
+    async def _build_pokemon_pokeballs_response(
+        self,
+        matches: List[PokemonPokeballs],
+        variant: str,
+    ) -> List[PokemonPokeballsResponse]:
+        if not matches:
+            return []
+        pokeball_catalog: List[Pokeball] = await self.service.list_pokeballs()
+        pokeball_by_key = {p.key: p for p in pokeball_catalog}
+        pokemons: List[Pokemon] = await self.service.list_pokemons()
+        pokemons_by_id = {p.id: p for p in pokemons}
+
+        result: List[PokemonPokeballsResponse] = []
+        for match in matches:
+            pokemon = pokemons_by_id.get(match.pokemonId)
+            if not pokemon:
+                continue
+            image = (pokemon.image.shiny if variant == "shiny" else pokemon.image.normal) or ""
+            resolved_pokeballs = [pokeball_by_key[k] for k in match.pokeballKeys if k in pokeball_by_key]
+            result.append(PokemonPokeballsResponse(
+                name=pokemon.name,
+                number=pokemon.number,
+                gender=match.gender,
+                variant=match.variant,
+                form=match.formName or "",
+                image=image,
+                pokeballs=resolved_pokeballs,
+            ))
+        return result
+
     def get_tools(self):
        @tool
-       async def search_best_pokeball_for_pokemon(pokemon_form_name: str, variant: str = "normal") -> List[PokemonPokeballs]:
+       async def search_best_pokeball_for_pokemon(pokemon_form_name: str, variant: str = "normal") -> List[PokemonPokeballsResponse]:
            """
            Busca las pokébolas recomendadas para un pokemon o forma de pokemon.
            Hace match case-insensitive por substring sobre formName y filtra por variante (normal | shiny).
@@ -40,13 +70,13 @@ class PokeCollectionToolkit:
            pokeballs_for_pokemon: List[PokemonPokeballs] = await self.service.list_pokemon_pokeballs()
            normalized = pokemon_form_name.lower().strip()
 
-           result = [
+           matches = [
                x for x in pokeballs_for_pokemon
                if x.variant == variant
                and x.formName
                and normalized in x.formName.lower()
            ]
-           print(result)
+           result = await self._build_pokemon_pokeballs_response(matches, variant)
            logger.info("[tool:search_best_pokeball_for_pokemon] returning %d match(es)", len(result))
            return result
 
@@ -107,7 +137,7 @@ class PokeCollectionToolkit:
            return result
 
        @tool
-       async def search_best_pokeballs_for_evolution_line(name: str, variant: str = "normal") -> List[PokemonPokeballs]:
+       async def search_best_pokeballs_for_evolution_line(name: str, variant: str = "normal") -> List[PokemonPokeballsResponse]:
            """
            Devuelve las mejores pokébolas para CADA Pokémon de la línea evolutiva del Pokémon nombrado, ordenadas por número de Pokédex.
            Combina internamente la búsqueda de la cadena evolutiva + las pokébolas recomendadas por forma.
@@ -125,16 +155,14 @@ class PokeCollectionToolkit:
                    return []
                all_pokemons_in_line = list(filter(lambda p: p.evolutionChainId == found.evolutionChainId, all_pokemons))
                pokemon_pokeballs = await self.service.list_pokemon_pokeballs()
-               result = []
+               matches: List[PokemonPokeballs] = []
                for pokemon in all_pokemons_in_line:
-                   pokemon_forms = pokemon.forms
-                   for form in pokemon_forms:
-                       form_name = form.name
-                       pokeball = next((pp for pp in pokemon_pokeballs if pp.formName == form_name and pp.variant == variant), None)
+                   for form in pokemon.forms:
+                       pokeball = next((pp for pp in pokemon_pokeballs if pp.formName == form.name and pp.variant == variant), None)
                        if pokeball:
-                           result.append(pokeball)
-                       
-               return result
+                           matches.append(pokeball)
+
+               return await self._build_pokemon_pokeballs_response(matches, variant)
            except Exception as e:
                logger.error("[tool:search_best_pokeballs_for_evolution_line] error: %s", e)
                return []

@@ -134,45 +134,48 @@ async def log_reasoning(agent, user_input, run_config):
     return final_message
 
 async def main():
-    log_path = Path(__file__).resolve().parents[2] / "logs" / "consus.log"
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-        handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
-    )
+    try:
+            log_path = Path(__file__).resolve().parents[2] / "logs" / "consus.log"
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            logging.basicConfig(
+                level=logging.INFO,
+                format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+                handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
+            )
 
-    console.print("Validando cache de Redis...")
-    if await check_redis():
-        console.print("[green]Redis cache is available[/green]")
-    elif config.redis["url"]:
-        console.print("[yellow]WARNING:[/yellow] Redis configured but unreachable — running without cache")
-    else:
-        console.print("[dim]Redis disabled (REDIS_URL not set)[/dim]")
+            console.print("Validando cache de Redis...")
+            if await check_redis():
+                console.print("[green]Redis cache is available[/green]")
+            elif config.redis["url"]:
+                console.print("[yellow]WARNING:[/yellow] Redis configured but unreachable — running without cache")
+            else:
+                console.print("[dim]Redis disabled (REDIS_URL not set)[/dim]")
 
-    agent = await supervisor_agent(response_mode="markdown")
-    run_config = {"configurable": {"thread_id": "1"}, "recursion_limit": config.agent["recursion_limit"]}
+            agent = await supervisor_agent(response_mode="markdown")
+            run_config = {"configurable": {"thread_id": "1"}, "recursion_limit": config.agent["recursion_limit"]}
 
-    console.print("[bold cyan]Consus AI listo.[/bold cyan]")
-    console.print("Escribí tu consulta (o 'salir' para terminar).")
+            console.print("[bold cyan]Consus AI listo.[/bold cyan]")
+            console.print("Escribí tu consulta (o 'salir' para terminar).")
 
-    while True:
-        try:
-            user_input = console.input("[bold magenta]> [/bold magenta]").strip()
-        except (EOFError, KeyboardInterrupt):
-            console.print()
-            break
-        if not user_input:
-            continue
-        if user_input.lower() in {"salir", "exit", "quit"}:
-            break
+            while True:
+                try:
+                    user_input = console.input("[bold magenta]> [/bold magenta]").strip()
+                except (EOFError, KeyboardInterrupt):
+                    console.print()
+                    break
+                if not user_input:
+                    continue
+                if user_input.lower() in {"salir", "exit", "quit"}:
+                    break
 
-        try:
-            response_message = await log_reasoning(agent, user_input, run_config)
-            print_response(response_message)
-        except Exception as e:
-            console.print(f"[red]Error: {e}[/red]")
-
+                try:
+                    response_message = await log_reasoning(agent, user_input, run_config)
+                    print_response(response_message)
+                except Exception as e:
+                    console.print(f"[red]Error: {e}[/red]")
+                    
+    except Exception as e:
+        console.print(f"[red]Error: {e}[/red]")
 
 if __name__ == "__main__":
     import asyncio

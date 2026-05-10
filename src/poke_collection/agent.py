@@ -4,7 +4,9 @@ from pathlib import Path
 
 from langchain_openai import ChatOpenAI
 from langchain.agents import create_agent
+from langchain.agents.middleware import AgentState, after_model, before_model
 from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.runtime import Runtime
 from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
@@ -15,6 +17,46 @@ from poke_collection.tools import PokeCollectionToolkit
 
 logger = logging.getLogger("poke-collection-ai")
 console = Console()
+
+
+def _summarize_message(msg) -> dict:
+    """Extract a compact, log-friendly view of a LangChain message."""
+    content = getattr(msg, "content", "")
+    if not isinstance(content, str):
+        content = str(content)
+    tool_calls = getattr(msg, "tool_calls", None) or []
+    return {
+        "type": type(msg).__name__,
+        "content_preview": content[:800],
+        "content_len": len(content),
+        "tool_calls": [
+            {"name": tc.get("name"), "args": tc.get("args")} for tc in tool_calls
+        ],
+        "tool_call_id": getattr(msg, "tool_call_id", None),
+        "name": getattr(msg, "name", None),
+    }
+
+
+@before_model
+def log_before_model(state: AgentState, runtime: Runtime) -> None:
+    messages = state.get("messages", [])
+    last = messages[-1] if messages else None
+    logger.info(
+        "[poke_agent:before_model] step msgs=%d last=%s",
+        len(messages),
+        _summarize_message(last) if last is not None else None,
+    )
+
+
+@after_model
+def log_after_model(state: AgentState, runtime: Runtime) -> None:
+    messages = state.get("messages", [])
+    last = messages[-1] if messages else None
+    logger.info(
+        "[poke_agent:after_model] step msgs=%d llm_output=%s",
+        len(messages),
+        _summarize_message(last) if last is not None else None,
+    )
 
 
 async def validate_service_status():
@@ -38,6 +80,7 @@ async def poke_collection_agent():
     agent = create_agent(
         model=llm,
         tools=PokeCollectionToolkit(PokeCollectionService(base_url=config.poke_collection['base_url'], api_key=config.poke_collection['api_key'])).get_tools(),
+        middleware=[log_before_model, log_after_model],
         system_prompt="""Eres un asistente que gestiona la información de Pokémon y la colección del usuario, especialmente la relación entre Pokémon y las pokébolas con las que se recomienda capturarlos. Usá las herramientas siempre que necesites datos reales: NUNCA inventes pokébolas ni adivines coincidencias.
 
 REGLAS CRÍTICAS — VIOLARLAS PRODUCE LOOPS Y CUELGA EL SISTEMA
