@@ -46,7 +46,12 @@ async def lifespan(app: FastAPI):
     logger.info("API shutting down")
 
 
-app = FastAPI(title="Consus AI", version="0.1.0", lifespan=lifespan)
+app = FastAPI(
+    title="Consus AI",
+    version="0.1.0",
+    lifespan=lifespan,
+    root_path=config.api["base_path"],
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -126,4 +131,5 @@ if __name__ == "__main__":
         app,
         host=config.api["host"],
         port=config.api["port"],
+        root_path=config.api["base_path"],
     )

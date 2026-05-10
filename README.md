@@ -115,9 +115,33 @@ Required `.env`:
 API_KEY=tu-clave-secreta            # required — without it the server rejects requests
 API_HOST=127.0.0.1                  # optional, default 127.0.0.1
 API_PORT=8000                       # optional, default 8000
+API_BASE_PATH=                      # optional — set to /consus/api when fronted by nginx
 ```
 
 CORS is open to all origins (dev mode). Authentication is via the `X-API-Key` header.
+
+#### Behind nginx at `/consus/api`
+
+In production the API is exposed under the `/consus/api` base path. nginx strips
+the prefix before proxying to the FastAPI upstream, and FastAPI is told about
+the prefix via `API_BASE_PATH=/consus/api` so Swagger / OpenAPI URLs render
+correctly.
+
+1. Set `API_BASE_PATH=/consus/api` in `.env` on the host running the API.
+2. Include `nginx/consus.conf` from your `server { ... }` block (adjust the
+   upstream port if you changed `API_PORT`):
+
+   ```nginx
+   server {
+       listen 80;
+       server_name your.host;
+       include /path/to/consus-ai/nginx/consus.conf;
+   }
+   ```
+
+3. Reload nginx (`nginx -t && nginx -s reload`). The API is now reachable at
+   `http://your.host/consus/api/health`, `http://your.host/consus/api/chat`,
+   and Swagger UI at `http://your.host/consus/api/docs`.
 
 **Endpoints:**
 

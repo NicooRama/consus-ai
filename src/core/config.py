@@ -3,6 +3,9 @@ from dotenv import load_dotenv
 import os
 load_dotenv()
 
+def divider():
+    print("="*100)
+
 class Config:
     assistant_name: str = os.getenv("ASSISTANT_NAME", "consus")
     wake_word_variants: tuple = tuple(
@@ -44,6 +47,9 @@ class Config:
         "key": os.getenv("API_KEY", ""),
         "host": os.getenv("API_HOST", "127.0.0.1"),
         "port": int(os.getenv("API_PORT", "8000")),
+        # Base path the API is mounted under when behind a reverse proxy
+        # (e.g. nginx routes `/consus/...` to this service). Empty for direct dev runs.
+        "base_path": os.getenv("API_BASE_PATH", "").rstrip("/"),
     }
 
     agent = {
@@ -60,6 +66,23 @@ class Config:
 
 config = Config()
 
-print("====================================")
-print(config.stockear)
-print("====================================")
+divider()
+print("Stockear config:", config.stockear["base_url"], "-", config.stockear["api_key"][:6] + "...")
+print("Poke-collection config:", config.poke_collection["base_url"], "-", config.poke_collection["api_key"][:6] + "...", "- cache TTL:", config.poke_collection_cache["ttl"])
+print("Redis URL:", config.redis["url"])
+divider()
+print("OpenAI config:", config.openai_api_key[:6] + "...")
+print("Assistant name:", config.assistant_name)
+print("Wake word variants:", config.wake_word_variants)
+print("OpenAI model:", config.openai_model)
+print("STT provider:", config.stt["provider"])
+print("Wake-word provider:", config.stt["wake_word_provider"])
+print("Local model:", config.stt["local_model"])
+print("TTS provider:", config.tts["provider"])
+print("TTS voice:", config.tts["voice"])
+print("API key:", config.api["key"][:6] + "...")
+print("API host:", config.api["host"])
+print("API port:", config.api["port"])
+print("API base path:", config.api["base_path"])
+print("Agent recursion limit:", config.agent["recursion_limit"])
+divider()

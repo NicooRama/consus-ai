@@ -4407,3 +4407,363 @@ image.shiny
 2026-05-09 13:21:56,248 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
 2026-05-09 13:21:56,248 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
 2026-05-09 13:21:56,248 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para Chespin en su forma shiny es una **Luxury Ball**.
+2026-05-09 13:28:31,250 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:28:31,260 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:28:37,458 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:28:37,496 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para chespin?
+2026-05-09 13:28:37,496 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:28:37,496 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:28:38,589 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:28:38,597 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='chespin' variant='normal'
+2026-05-09 13:28:38,600 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:28:38,604 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:28:38,609 [INFO] poke-collection-ai: Cache MISS — fetching pokeballs from API
+2026-05-09 13:28:38,685 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokeballs "HTTP/1.1 200 OK"
+2026-05-09 13:28:38,686 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-09 13:28:38,687 [INFO] poke-collection-ai: Cache MISS — fetching pokemons from API
+2026-05-09 13:28:39,149 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokes "HTTP/1.1 200 OK"
+2026-05-09 13:28:39,234 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-09 13:28:39,236 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:28:43,338 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:28:43,350 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"chespin","number":650,"gender":"male","variant":"normal","form":"chespin","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png","pokeballs":[{"id":"691bb92be6fcb9c632b747d1","name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"id":"691bb994e6fcb9c632b74809","name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Chespin y se encontraron dos opciones recomendadas: Nest Ball y Safari Ball.","next_action":"done","errors":[]}
+2026-05-09 13:28:43,351 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:28:43,351 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:28:43,351 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:28:43,895 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para chespin?
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"chespin","number":650,"gender":"male","variant":"normal","form":"chespin","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png","pokeballs":[{"id":"691bb92be6fcb9c632b747d1","name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"id":"691bb994e6fcb9c632b74809","name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Chespin y se encontraron dos opciones recomendadas: Nest Ball y Safari Ball.","next_action":"done","errors":[]}
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:28:45,093 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para Chespin es la **Nest Ball** y también se recomienda la **Safari Ball**. 
+
+![Nest Ball](https://i.imgur.com/XIu6jDl.png) 
+![Safari Ball](https://i.imgur.com/lpOVjtL.png)
+2026-05-09 13:30:58,333 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:30:58,344 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:31:06,735 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:31:06,754 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para vivillon sun?
+2026-05-09 13:31:06,754 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:31:06,754 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:31:07,944 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:31:07,951 [INFO] poke-collection-ai: [tool:list_pokemon_forms] called
+2026-05-09 13:31:07,954 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:31:07,954 [INFO] poke-collection-ai: Cache MISS — fetching pokemon forms from API
+2026-05-09 13:31:08,068 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokemon-forms?fields=name,pokemonName,-_id "HTTP/1.1 200 OK"
+2026-05-09 13:31:08,070 [INFO] poke-collection-ai: Fetched 251 pokemon forms
+2026-05-09 13:31:08,070 [INFO] poke-collection-ai: [tool:list_pokemon_forms] returning 251 form(s)
+2026-05-09 13:31:10,915 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:31:10,920 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='vivillon-sun' variant='normal'
+2026-05-09 13:31:10,924 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:31:10,929 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:31:10,940 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:31:10,963 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:31:17,777 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:31:17,779 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"vivillon","number":666,"gender":"male","variant":"normal","form":"vivillon-sun","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/666.png","pokeballs":[{"id":"691bb99ee6fcb9c632b74811","name":"Fast Ball","key":"fast-ball","image":"https://i.imgur.com/lKAfx6k.png"}]}],"confidence":1.0,"reasoning":"Se encontró que la mejor pokébola para capturar a Vivillon en su forma 'sun' es la Fast Ball, que es efectiva para Pokémon que se mueven rápidamente.","next_action":"done","errors":[]}
+2026-05-09 13:31:17,779 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:31:17,779 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:31:17,779 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:31:18,361 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para vivillon sun?
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"vivillon","number":666,"gender":"male","variant":"normal","form":"vivillon-sun","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/666.png","pokeballs":[{"id":"691bb99ee6fcb9c632b74811","name":"Fast Ball","key":"fast-ball","image":"https://i.imgur.com/lKAfx6k.png"}]}],"confidence":1.0,"reasoning":"Se encontró que la mejor pokébola para capturar a Vivillon en su forma 'sun' es la Fast Ball, que es efectiva para Pokémon que se mueven rápidamente.","next_action":"done","errors":[]}
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:31:19,429 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para capturar a Vivillon en su forma "sun" es una **Fast Ball**.
+
+![Vivillon Sun](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/666.png)
+2026-05-09 13:32:01,076 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:32:01,087 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:32:08,761 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:32:08,798 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bolbasor?
+2026-05-09 13:32:08,798 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:32:08,798 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:32:10,180 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:32:10,190 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='bulbasaur' variant='normal'
+2026-05-09 13:32:10,193 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:32:10,197 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:32:10,201 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:32:10,213 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:32:10,234 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:33:36,058 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:33:36,068 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:33:39,695 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:33:39,718 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:33:39,718 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:33:39,718 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:33:40,568 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:33:40,574 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='bulbasaur' variant='normal'
+2026-05-09 13:33:40,579 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:33:40,583 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:33:40,588 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:33:40,600 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:33:40,623 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:36:09,464 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:36:09,475 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:36:13,680 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:36:13,803 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:36:13,803 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:36:13,803 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:36:14,815 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:36:14,822 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='bulbasaur' variant='normal'
+2026-05-09 13:36:14,826 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:36:14,830 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:36:14,835 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:36:14,850 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:36:14,874 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:36:49,469 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:36:49,480 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:36:55,925 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:36:55,958 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para chespin?
+2026-05-09 13:36:55,959 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:36:55,959 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:36:56,879 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:36:56,886 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='chespin' variant='normal'
+2026-05-09 13:36:56,889 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:36:56,894 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:36:56,899 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:36:56,910 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:36:56,932 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:36:59,702 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:36:59,707 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"chespin","number":650,"gender":"male","variant":"normal","form":"chespin","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png","pokeballs":[{"id":"691bb92be6fcb9c632b747d1","name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"id":"691bb994e6fcb9c632b74809","name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]}],"confidence":1.0,"reasoning":"Se encontró que Chespin tiene dos pokébolas recomendadas: Nest Ball y Safari Ball.","next_action":"done","errors":[]}
+2026-05-09 13:36:59,707 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:36:59,707 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:36:59,707 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:37:00,228 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para chespin?
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"chespin","number":650,"gender":"male","variant":"normal","form":"chespin","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/650.png","pokeballs":[{"id":"691bb92be6fcb9c632b747d1","name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"id":"691bb994e6fcb9c632b74809","name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]}],"confidence":1.0,"reasoning":"Se encontró que Chespin tiene dos pokébolas recomendadas: Nest Ball y Safari Ball.","next_action":"done","errors":[]}
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:37:00,568 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para chespin es la **Nest Ball** y también puedes usar la **Safari Ball**.
+2026-05-09 13:46:21,321 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 13:46:21,332 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 13:46:25,837 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:46:25,863 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:46:25,863 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:46:25,863 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:46:25,864 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_0fAdAFZWPthNjZ2bN8FUbbTR', 'name': 'transfer_to_poke_collection'}
+2026-05-09 13:46:26,961 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:46:26,967 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'bulbasaur', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 13:46:26,968 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='bulbasaur' variant='normal'
+2026-05-09 13:46:26,971 [INFO] consus-ai: Redis cache connected
+2026-05-09 13:46:26,976 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:46:26,981 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:46:26,993 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:46:27,018 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-09 13:46:27,020 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='bulbasaur', number=1, gender='male', variant='normal', form='bulbasaur', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png', pokeballs=[Pokeball(id='691bb9abe6fcb9c632b74819', name='Friend Ball', key='friend-ball', image='https://i.imgur.com/VQL4lPa.png', __v=0), Pokeball(id='691bb9b8e6fcb9c632b74821', name='Lure Ball', key='lure-ball', image='https://i.imgur.com/ef1o2lD.png', __v=0), Pokeball(id='691bb856e6fcb9c632b74765', name='Great Ball', key='great-ball', image='https://i.imgur.com/SF5CZ6U.png', __v=0)])]", 'content_len': 606, 'tool_calls': [], 'tool_call_id': 'call_6aiFaQGL96FrwcoPuQsj1pGq', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-09 13:46:31,496 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:46:31,504 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Bulbasaur y se obtuvieron varias recomendaciones.","next_action":"done","errors":[]}', 'content_len': 737, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 13:46:31,505 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Bulbasaur y se obtuvieron varias recomendaciones.","next_action":"done","errors":[]}
+2026-05-09 13:46:31,505 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:46:31,505 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:46:31,505 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:46:32,068 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Bulbasaur y se obtuvieron varias recomendaciones.","next_action":"done","errors":[]}
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:46:32,597 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para Bulbasaur es la **Friend Ball**. También puedes considerar la **Lure Ball** y la **Great Ball**.
+2026-05-09 13:47:00,021 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:47:00,046 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Bulbasaur y se obtuvieron varias recomendaciones.","next_action":"done","errors":[]}
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para Bulbasaur es la **Friend Ball**. También puedes considerar la **Lure Ball** y la **Great Ball**.
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] assistant → y para su linea evolutiva?
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:47:00,047 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:47:00,047 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=10 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_iFTQ8E1fImOgqGw8YRHd73nQ', 'name': 'transfer_to_poke_collection'}
+2026-05-09 13:47:00,937 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:47:00,939 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=11 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeballs_for_evolution_line', 'args': {'name': 'bulbasaur', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 13:47:00,939 [INFO] poke-collection-ai: [tool:search_best_pokeballs_for_evolution_line] called name='bulbasaur' variant='normal'
+2026-05-09 13:47:00,952 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:47:01,011 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 13:47:01,015 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 13:47:01,027 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 13:47:01,061 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=12 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='bulbasaur', number=1, gender='male', variant='normal', form='bulbasaur', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png', pokeballs=[Pokeball(id='691bb9abe6fcb9c632b74819', name='Friend Ball', key='friend-ball', image='https://i.imgur.com/VQL4lPa.png', __v=0), Pokeball(id='691bb9b8e6fcb9c632b74821', name='Lure Ball', key='lure-ball', image='https://i.imgur.com/ef1o2lD.png', __v=0), Pokeball(id='691bb856e6fcb9c632b74765', name='Great Ball', key='great-ball', image='https://i.imgur.com/SF5CZ6U.png', __v=0)]), PokemonPokeballsResponse(name='ivysaur', number=2, gender='male', variant='normal', form='ivysaur', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/officia", 'content_len': 1812, 'tool_calls': [], 'tool_call_id': 'call_jHT5NzN6XA4BCq6C3RqQZrVO', 'name': 'search_best_pokeballs_for_evolution_line'}
+2026-05-09 13:47:15,641 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:47:15,642 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=13 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]},{"name":"ivysaur","number":2,"gender":"male","variant":"normal","form":"ivysaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png","pokeballs":[{"id":"', 'content_len': 1885, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 13:47:15,643 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]},{"name":"ivysaur","number":2,"gender":"male","variant":"normal","form":"ivysaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]},{"name":"venusaur","number":3,"gender":"male","variant":"normal","form":"venusaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultaron las mejores pokébolas para la línea evolutiva de Bulbasaur y se obtuvieron recomendaciones para cada miembro.","next_action":"done","errors":[]}
+2026-05-09 13:47:15,643 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:47:15,643 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:47:15,643 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:47:16,256 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] assistant → cual es la mejor pokeball para bulbasaur?
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultó la mejor pokébola para Bulbasaur y se obtuvieron varias recomendaciones.","next_action":"done","errors":[]}
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:47:17,407 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para Bulbasaur es la **Friend Ball**. También puedes considerar la **Lure Ball** y la **Great Ball**.
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] assistant → y para su linea evolutiva?
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"bulbasaur","number":1,"gender":"male","variant":"normal","form":"bulbasaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]},{"name":"ivysaur","number":2,"gender":"male","variant":"normal","form":"ivysaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]},{"name":"venusaur","number":3,"gender":"male","variant":"normal","form":"venusaur","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png","pokeballs":[{"id":"691bb9abe6fcb9c632b74819","name":"Friend Ball","key":"friend-ball","image":"https://i.imgur.com/VQL4lPa.png"},{"id":"691bb9b8e6fcb9c632b74821","name":"Lure Ball","key":"lure-ball","image":"https://i.imgur.com/ef1o2lD.png"},{"id":"691bb856e6fcb9c632b74765","name":"Great Ball","key":"great-ball","image":"https://i.imgur.com/SF5CZ6U.png"}]}],"confidence":1.0,"reasoning":"Se consultaron las mejores pokébolas para la línea evolutiva de Bulbasaur y se obtuvieron recomendaciones para cada miembro.","next_action":"done","errors":[]}
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 13:47:17,408 [INFO] consus-ai: [supervisor] tool_result supervisor → Para la línea evolutiva de Bulbasaur, las mejores pokébolas son las siguientes:
+
+- **Bulbasaur**: Friend Ball, Lure Ball, Great Ball
+- **Ivysaur**: Friend Ball, Lure Ball, Great Ball
+- **Venusaur**: Friend Ball, Lure Ball, Great Ball
+2026-05-09 15:31:30,963 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-09 15:31:30,974 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/health "HTTP/1.1 200 OK"
+2026-05-09 15:31:43,336 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:31:43,357 [INFO] consus-ai: [supervisor] assistant → cuales son las mejores pokebolas para la linea evolutiva de cubone en todas sus variantes?
+2026-05-09 15:31:43,357 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:31:43,357 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:31:43,358 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_sahqM63G3cfzrHQxMxy7bjfs', 'name': 'transfer_to_poke_collection'}
+2026-05-09 15:31:45,562 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:31:45,569 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeballs_for_evolution_line', 'args': {'name': 'cubone', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 15:31:45,569 [INFO] poke-collection-ai: [tool:search_best_pokeballs_for_evolution_line] called name='cubone' variant='normal'
+2026-05-09 15:31:45,572 [INFO] consus-ai: Redis cache connected
+2026-05-09 15:31:45,573 [INFO] poke-collection-ai: Cache MISS — fetching pokemons from API
+2026-05-09 15:31:46,055 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokes "HTTP/1.1 200 OK"
+2026-05-09 15:31:46,098 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-09 15:31:46,101 [INFO] poke-collection-ai: Cache MISS — fetching pokemon pokeballs from API
+2026-05-09 15:31:46,321 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokemon-pokeballs "HTTP/1.1 200 OK"
+2026-05-09 15:31:46,378 [INFO] poke-collection-ai: Fetched 2367 pokemon pokeballs
+2026-05-09 15:31:46,379 [INFO] poke-collection-ai: Cache MISS — fetching pokeballs from API
+2026-05-09 15:31:46,457 [INFO] httpx: HTTP Request: GET http://localhost:4000/poke-collection/api/pokeballs "HTTP/1.1 200 OK"
+2026-05-09 15:31:46,458 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-09 15:31:46,473 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 15:31:46,519 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='cubone', number=104, gender='male', variant='normal', form='cubone', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/104.png', pokeballs=[Pokeball(id='691bb92be6fcb9c632b747d1', name='Nest Ball', key='nest-ball', image='https://i.imgur.com/XIu6jDl.png', __v=0), Pokeball(id='691bb994e6fcb9c632b74809', name='Safari Ball', key='safari-ball', image='https://i.imgur.com/lpOVjtL.png', __v=0)]), PokemonPokeballsResponse(name='marowak', number=105, gender='male', variant='normal', form='marowak', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png', pokeballs=[Pokeball(id='691bb92be6fcb9c632b747d1', name='Nest Ball', key='nest-ball', image='https://i.img", 'content_len': 1326, 'tool_calls': [], 'tool_call_id': 'call_NUNW8I4b6saUEu72wbnkqk6D', 'name': 'search_best_pokeballs_for_evolution_line'}
+2026-05-09 15:31:52,382 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:31:52,384 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"}]}],"confidence":1.0,"reasoning":"Se buscaron', 'content_len': 999, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 15:31:52,385 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone, que incluye a Cubone, Marowak y Marowak de Alola. Se encontraron las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:31:52,385 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:31:52,385 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:31:52,385 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:31:53,033 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:31:55,407 [INFO] consus-ai: [supervisor] assistant → cuales son las mejores pokebolas para la linea evolutiva de cubone en todas sus variantes?
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone, que incluye a Cubone, Marowak y Marowak de Alola. Se encontraron las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:31:55,408 [INFO] consus-ai: [supervisor] tool_result supervisor → Las mejores pokébolas para la línea evolutiva de Cubone en todas sus variantes son:
+
+- **Cubone y Marowak**:
+  - Nest Ball ![Nest Ball](https://i.imgur.com/XIu6jDl.png)
+  - Safari Ball ![Safari Ball](https://i.imgur.com/lpOVjtL.png)
+
+- **Marowak (Alola)**:
+  - Dusk Ball ![Dusk Ball](https://i.imgur.com/N2Wqr43.png)
+2026-05-09 15:32:10,579 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] assistant → cuales son las mejores pokebolas para la linea evolutiva de cubone en todas sus variantes?
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone, que incluye a Cubone, Marowak y Marowak de Alola. Se encontraron las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result supervisor → Las mejores pokébolas para la línea evolutiva de Cubone en todas sus variantes son:
+
+- **Cubone y Marowak**:
+  - Nest Ball ![Nest Ball](https://i.imgur.com/XIu6jDl.png)
+  - Safari Ball ![Safari Ball](https://i.imgur.com/lpOVjtL.png)
+
+- **Marowak (Alola)**:
+  - Dusk Ball ![Dusk Ball](https://i.imgur.com/N2Wqr43.png)
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] assistant → y en sus formas shiny?
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:32:10,635 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:32:10,636 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=10 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_1JvIVjcrVjmaZwMsFY9gzmSJ', 'name': 'transfer_to_poke_collection'}
+2026-05-09 15:32:11,817 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:32:11,822 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=11 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeballs_for_evolution_line', 'args': {'name': 'cubone', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 15:32:11,823 [INFO] poke-collection-ai: [tool:search_best_pokeballs_for_evolution_line] called name='cubone' variant='shiny'
+2026-05-09 15:32:11,835 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 15:32:11,882 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-09 15:32:11,886 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-09 15:32:11,898 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-09 15:32:11,927 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=12 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='cubone', number=104, gender='male', variant='shiny', form='cubone', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/104.png', pokeballs=[Pokeball(id='691bb92be6fcb9c632b747d1', name='Nest Ball', key='nest-ball', image='https://i.imgur.com/XIu6jDl.png', __v=0), Pokeball(id='691bb994e6fcb9c632b74809', name='Safari Ball', key='safari-ball', image='https://i.imgur.com/lpOVjtL.png', __v=0)]), PokemonPokeballsResponse(name='marowak', number=105, gender='male', variant='shiny', form='marowak', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/105.png', pokeballs=[Pokeball(id='691bb92be6fcb9c632b747d1', name='Nest Ball', key='nest-ball', image='htt", 'content_len': 1465, 'tool_calls': [], 'tool_call_id': 'call_3pzSek1bIaOoSa4unGrPN00k', 'name': 'search_best_pokeballs_for_evolution_line'}
+2026-05-09 15:32:15,836 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:32:15,838 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=13 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"},{"name":"Moon Ball","key":"moon-ball","image', 'content_len': 1048, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-09 15:32:15,838 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"},{"name":"Moon Ball","key":"moon-ball","image":"https://i.imgur.com/JDgAgAO.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone en su variante shiny, encontrando las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:32:15,838 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:32:15,838 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:32:15,838 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:32:16,411 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] assistant → cuales son las mejores pokebolas para la linea evolutiva de cubone en todas sus variantes?
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone, que incluye a Cubone, Marowak y Marowak de Alola. Se encontraron las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result supervisor → Las mejores pokébolas para la línea evolutiva de Cubone en todas sus variantes son:
+
+- **Cubone y Marowak**:
+  - Nest Ball ![Nest Ball](https://i.imgur.com/XIu6jDl.png)
+  - Safari Ball ![Safari Ball](https://i.imgur.com/lpOVjtL.png)
+
+- **Marowak (Alola)**:
+  - Dusk Ball ![Dusk Ball](https://i.imgur.com/N2Wqr43.png)
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] assistant → y en sus formas shiny?
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"pokemon":"cubone","number":104,"generation":1,"region":"kanto","forms":["cubone"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak","number":105,"generation":1,"region":"kanto","forms":["marowak"],"pokeballs":[{"name":"Nest Ball","key":"nest-ball","image":"https://i.imgur.com/XIu6jDl.png"},{"name":"Safari Ball","key":"safari-ball","image":"https://i.imgur.com/lpOVjtL.png"}]},{"pokemon":"marowak-alola","number":10115,"generation":7,"region":"alola","forms":["marowak-alola"],"pokeballs":[{"name":"Dusk Ball","key":"dusk-ball","image":"https://i.imgur.com/N2Wqr43.png"},{"name":"Moon Ball","key":"moon-ball","image":"https://i.imgur.com/JDgAgAO.png"}]}],"confidence":1.0,"reasoning":"Se buscaron las mejores pokébolas para la línea evolutiva de Cubone en su variante shiny, encontrando las pokébolas recomendadas para cada uno.","next_action":"done","errors":[]}
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-09 15:32:19,354 [INFO] consus-ai: [supervisor] tool_result supervisor → Las mejores pokébolas para la línea evolutiva de Cubone en sus formas shiny son:
+
+- **Cubone shiny y Marowak shiny**:
+  - Nest Ball ![Nest Ball](https://i.imgur.com/XIu6jDl.png)
+  - Safari Ball ![Safari Ball](https://i.imgur.com/lpOVjtL.png)
+
+- **Marowak (Alola) shiny**:
+  - Dusk Ball ![Dusk Ball](https://i.imgur.com/N2Wqr43.png)
+  - Moon Ball ![Moon Ball](https://i.imgur.com/JDgAgAO.png)
+2026-05-10 12:36:34,331 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-10 12:36:34,336 [INFO] consus-ai: Redis cache online
+2026-05-10 12:36:34,336 [INFO] consus-ai: Building supervisor agent...
+2026-05-10 12:36:37,273 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-10 12:36:39,593 [ERROR] poke-collection-ai: Health check failed: All connection attempts failed
+2026-05-10 12:36:39,635 [INFO] consus-ai: API ready
+2026-05-10 12:39:16,205 [INFO] consus-ai: API shutting down
+2026-05-10 12:39:18,536 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-10 12:39:18,541 [INFO] consus-ai: Redis cache online
+2026-05-10 12:39:18,541 [INFO] consus-ai: Building supervisor agent...
+2026-05-10 12:39:21,354 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-10 12:39:23,643 [ERROR] poke-collection-ai: Health check failed: All connection attempts failed
+2026-05-10 12:39:23,659 [INFO] consus-ai: API ready
+2026-05-10 12:41:49,540 [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-10 12:42:48,172 [INFO] consus-ai: API shutting down
+2026-05-10 12:42:50,606 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-10 12:42:50,612 [INFO] consus-ai: Redis cache online
+2026-05-10 12:42:50,612 [INFO] consus-ai: Building supervisor agent...
+2026-05-10 12:42:53,423 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-10 12:42:55,714 [ERROR] poke-collection-ai: Health check failed: All connection attempts failed
+2026-05-10 12:42:55,731 [INFO] consus-ai: API ready
+2026-05-10 12:44:21,263 [INFO] consus-ai: API shutting down
+2026-05-10 12:44:23,977 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-10 12:44:23,982 [INFO] consus-ai: Redis cache online
+2026-05-10 12:44:23,982 [INFO] consus-ai: Building supervisor agent...
+2026-05-10 12:44:26,772 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-10 12:44:29,066 [ERROR] poke-collection-ai: Health check failed: All connection attempts failed
+2026-05-10 12:44:29,082 [INFO] consus-ai: API ready
+2026-05-10 12:45:04,539 [INFO] consus-ai: API shutting down
+2026-05-10 12:45:06,946 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-10 12:45:06,952 [INFO] consus-ai: Redis cache online
+2026-05-10 12:45:06,952 [INFO] consus-ai: Building supervisor agent...
+2026-05-10 12:45:09,740 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-10 12:45:12,036 [ERROR] poke-collection-ai: Health check failed: All connection attempts failed
+2026-05-10 12:45:12,052 [INFO] consus-ai: API ready
+2026-05-10 12:46:00,780 [INFO] consus-ai: API shutting down
