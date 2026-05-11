@@ -64,6 +64,12 @@ class Config:
         "ttl": int(os.getenv("POKE_COLLECTION_CACHE_TTL", "300")),
     }
 
+    langfuse = {
+        "secret_key": os.getenv("LANGFUSE_SECRET_KEY", ""),
+        "public_key": os.getenv("LANGFUSE_PUBLIC_KEY", ""),
+        "host": os.getenv("LANGFUSE_BASE_URL", "") or os.getenv("LANGFUSE_HOST", ""),
+    }
+
 config = Config()
 
 divider()
@@ -85,4 +91,5 @@ print("API host:", config.api["host"])
 print("API port:", config.api["port"])
 print("API base path:", config.api["base_path"])
 print("Agent recursion limit:", config.agent["recursion_limit"])
+print("Langfuse host:", config.langfuse["host"] or "(disabled)")
 divider()

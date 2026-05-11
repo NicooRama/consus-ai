@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.routes import router as chat_router
 from core.cache import check_redis
 from core.config import config
+from core.langfuse_client import flush as langfuse_flush
 from stockear.service import StockearService
 from supervisor.agent import supervisor_agent
 
@@ -44,6 +45,7 @@ async def lifespan(app: FastAPI):
     logger.info("API ready")
     yield
     logger.info("API shutting down")
+    langfuse_flush()
 
 
 app = FastAPI(

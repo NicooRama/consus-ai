@@ -35,10 +35,6 @@ class AgentResponse(BaseModel):
         le=1.0,
         description="How confident the agent is in the response, 0.0–1.0.",
     )
-    reasoning: str = Field(
-        default="",
-        description="Short trace of how the answer was derived (for debugging only).",
-    )
     next_action: str = Field(
         default="done",
         description="done | escalate | retry | delegate:<agent_name>",

@@ -21,6 +21,7 @@ dependencies = [
     "langgraph-prebuilt>=1.0.0",
     "langgraph-supervisor>=0.0.20",
     "langsmith>=0.8.0",
+    "langfuse>=4.6.0",
     "openai>=2.0.0",
     "SpeechRecognition>=3.10.0",
     "pyttsx3>=2.90",
