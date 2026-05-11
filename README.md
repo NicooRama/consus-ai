@@ -2,6 +2,16 @@
 
 Multi-agent voice assistant built with LangChain and LangGraph.
 
+## DOCKER CONFIG
+docker network create consus-network
+  docker network connect consus-network stockear-app
+  docker network connect consus-network poke-collection-app
+  docker compose up -d
+
+# Ubuntu
+sudo apt-get install -y libportaudio2 portaudio19-dev
+
+
 ## Overview
 
 `consus-ai` is a Python project that orchestrates multiple specialized AI agents to act as a voice assistant. It uses:

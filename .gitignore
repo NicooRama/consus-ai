@@ -30,3 +30,5 @@ htmlcov/
 *.wav
 *.mp3
 audio_cache/
+
+logs/

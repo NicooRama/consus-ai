@@ -1,7 +1,9 @@
 import io
 import logging
 import re
+from datetime import datetime
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any, Callable, Literal, Optional
 
 import numpy as np
@@ -276,9 +278,29 @@ class WakeWordDetector:
             return None
 
         logger.info("wake word detected. Command: %r", command)
+        self._save_debug_audio(audio, command)
         if self._callback and command:
             self._callback(command)
         return command
+
+    def _save_debug_audio(self, audio: sr.AudioData, command: str) -> None:
+        try:
+            import lameenc
+            debug_dir = Path(__file__).resolve().parents[2] / "logs" / "voice_debug"
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+            slug = re.sub(r"[^\w]+", "_", command.lower())[:40]
+            path = debug_dir / f"{timestamp}_{slug}.mp3"
+            encoder = lameenc.Encoder()
+            encoder.set_bit_rate(128)
+            encoder.set_in_sample_rate(audio.sample_rate)
+            encoder.set_channels(1)
+            encoder.set_quality(2)
+            mp3_data = encoder.encode(audio.get_raw_data()) + encoder.flush()
+            path.write_bytes(mp3_data)
+            logger.info("debug audio saved: %s", path)
+        except Exception as e:
+            logger.warning("could not save debug audio: %s", e)
 
     def _best_match(self, token: str) -> tuple[str, float]:
         best = ("", 0.0)

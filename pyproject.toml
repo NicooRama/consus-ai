@@ -25,6 +25,7 @@ dependencies = [
     "SpeechRecognition>=3.10.0",
     "pyttsx3>=2.90",
     "sounddevice>=0.4.6",
+    "lameenc>=1.7.0",
     "numpy>=1.26.0",
     "python-dotenv>=1.2.0",
     "pydantic>=2.13.0",

@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import sounddevice as sd
 from rich.console import Console
 from rich.markdown import Markdown
 
@@ -36,6 +37,26 @@ def _setup_logging() -> None:
     )
 
 
+def _log_active_mic(console: Console) -> None:
+    try:
+        devices = sd.query_devices()
+        default_in = sd.default.device[0]
+        if default_in is None:
+            console.print("[yellow]mic: no default input device found[/yellow]")
+            return
+        name = devices[default_in]["name"]
+        channels = devices[default_in]["max_input_channels"]
+        sample_rate = int(devices[default_in]["default_samplerate"])
+        console.print(
+            f"[bold green]mic:[/bold green] [{default_in}] {name} "
+            f"[dim]({channels}ch · {sample_rate} Hz)[/dim]"
+        )
+        logger.info("active microphone: [%d] %s (%dch, %d Hz)", default_in, name, channels, sample_rate)
+    except Exception as e:
+        console.print(f"[red]mic: could not query audio devices — {e}[/red]")
+        logger.error("could not query audio devices: %s", e)
+
+
 async def _build_supervisor():
     return await supervisor_agent(response_mode="voice")
 
@@ -55,6 +76,7 @@ def main() -> None:
         on_transcript=_on_transcript,
     )
 
+    _log_active_mic(console)
     console.print("[bold cyan]Consus voice listo.[/bold cyan]")
     console.print(f"Decí '[yellow]{assistant.wake_word}[/yellow]' seguido de tu consulta. Ctrl+C para salir.")
     assistant.run()
