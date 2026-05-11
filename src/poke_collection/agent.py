@@ -11,13 +11,36 @@ from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
 from core.agent_response import AgentResponse
-
+from core.langfuse_client import get_langfuse_handler
+from core.usage_tracker import TokenUsageTracker
+from langchain_core.messages import ToolMessage
 from poke_collection.service import PokeCollectionService
 from poke_collection.tools import PokeCollectionToolkit
+import json
 
 logger = logging.getLogger("poke-collection-ai")
 console = Console()
 
+@before_model
+def filter_spurious_tool_messages(state, runtime):
+    clean_messages = []
+    for msg in state["messages"]:
+        if isinstance(msg, ToolMessage):
+            content = msg.content
+            if isinstance(content, dict) and content.get("type") == "function":
+                continue
+            if isinstance(content, str):
+                try:
+                    parsed = json.loads(content)
+                    if isinstance(parsed, dict) and parsed.get("type") == "function":
+                        continue
+                except (json.JSONDecodeError, TypeError):
+                    pass
+        clean_messages.append(msg)
+
+    if len(clean_messages) != len(state["messages"]):
+        return {"messages": clean_messages}
+    return None
 
 def _summarize_message(msg) -> dict:
     """Extract a compact, log-friendly view of a LangChain message."""
@@ -71,16 +94,22 @@ async def validate_service_status():
 
 async def poke_collection_agent():
     await validate_service_status()
+    callbacks = [TokenUsageTracker("poke_collection")]
+    langfuse_handler = get_langfuse_handler()
+    if langfuse_handler is not None:
+        callbacks.append(langfuse_handler)
+
     llm = ChatOpenAI(
         model=config.openai_model,
         api_key=config.openai_api_key,
         temperature=0.2,
         model_kwargs={"parallel_tool_calls": False},
+        callbacks=callbacks,
     )
     agent = create_agent(
         model=llm,
         tools=PokeCollectionToolkit(PokeCollectionService(base_url=config.poke_collection['base_url'], api_key=config.poke_collection['api_key'])).get_tools(),
-        middleware=[log_before_model, log_after_model],
+        middleware=[filter_spurious_tool_messages, log_before_model, log_after_model],
         system_prompt="""Eres un asistente que gestiona la información de Pokémon y la colección del usuario, especialmente la relación entre Pokémon y las pokébolas con las que se recomienda capturarlos. Usá las herramientas siempre que necesites datos reales: NUNCA inventes pokébolas ni adivines coincidencias.
 
 REGLAS CRÍTICAS — VIOLARLAS PRODUCE LOOPS Y CUELGA EL SISTEMA
@@ -89,36 +118,6 @@ REGLAS CRÍTICAS — VIOLARLAS PRODUCE LOOPS Y CUELGA EL SISTEMA
 3. **Máximo 3 tool calls por consulta**: si después de 3 llamadas distintas seguís sin datos, devolvé `status="needs_clarification"` o `status="error"`. NO sigas iterando.
 4. **Respuesta vacía ≠ reintentar**: si una herramienta devuelve `[]`, eso es un resultado VÁLIDO — significa "no hay datos". Devolvé `status="success"` con `result=[]` y explicá en `reasoning`. NO reintentes con variantes del input.
 5. **NO INVENTES**: si alguna tool retorna error, NO INVENTES INFORMACION, contesta con error.
-
-HERRAMIENTAS DISPONIBLES
-- `search_best_pokeball_for_pokemon(pokemon_form_name: str, variant: str = "normal")`:
-    * Devuelve los registros `PokemonPokeballs` que coinciden por substring case-insensitive con `formName` y por igualdad con `variant` (`normal` | `shiny`).
-    * Cada registro incluye `pokeballKeys`: las pokébolas recomendadas para ese Pokémon.
-    * Usala cuando el usuario pregunte qué pokébola usar para un Pokémon concreto.
-    * Si no se especifica variante, asumí `"normal"`. Solo usá `"shiny"` si el usuario lo menciona explícitamente (ej: "shiny", "variocolor", "brillante").
-- `list_pokemon_forms()`:
-    * Devuelve el catálogo de formas válidas (`name`, `pokemonName`).
-    * Llamala ANTES de `search_best_pokeball_for_pokemon` si no estás seguro del `formName` exacto que existe en el backend.
-- `search_pokemon(name: str)`:
-    * Devuelve registros `Pokemon` cuyo `name` matchea por substring case-insensitive con el input.
-    * Cada registro trae: `id`, `number`, `name`, `generation`, `region`, `gender`, `forms`, `evolutionChainId`, `isMega`, `isGigantamax`, `image` (normal/shiny), `pokedexNumbers`, `hasFemaleVariant`.
-    * Usala cuando el usuario pregunte por información general de un Pokémon (generación, región, número de pokédex, formas, mega, gigantamax, imágenes).
-    * Si devuelve `[]`, NO reintentes con variantes del nombre.
-- `search_pokemon_evolutions(name: str)`:
-    * Devuelve TODOS los Pokémon que comparten la misma cadena evolutiva (`evolutionChainId`) que el primer Pokémon que matchea el `name` por substring case-insensitive.
-    * El resultado incluye al Pokémon buscado y a todos sus pre-evoluciones y evoluciones (la línea evolutiva completa).
-    * Usala SOLO cuando el usuario pregunte por la línea evolutiva en sí (en qué evoluciona X, de qué proviene X, qué pokémon hay en su familia). NO la uses si la pregunta es sobre POKÉBOLAS de una línea evolutiva.
-    * Para presentar la cadena al usuario, ordená por `number` (Pokédex Nacional) — ese orden refleja la secuencia evolutiva.
-    * Si devuelve `[]`, significa que el nombre no matcheó ningún Pokémon. NO reintentes con variantes del nombre.
-- `search_best_pokeballs_for_evolution_line(name: str, variant: str = "normal")`:
-    * NUNCA, JAMAS, llames a esta tool dos veces con los mismos parametros, esta tool es una funcion pura, te va a devolver siempre el mismo resultado a igualdad de parametros.
-    * USALA SIEMPRE cuando el usuario pida pokébolas para una **línea evolutiva, familia, cadena evolutiva, evoluciones o pre-evoluciones** de un Pokémon.
-    * Hace todo en una sola llamada: encuentra la línea evolutiva del Pokémon nombrado y devuelve las pokébolas recomendadas para CADA miembro (incluyendo todas sus formas), ya ordenado por número de Pokédex.
-    * Resultado: lista de `{pokemon, number, generation, region, forms, pokeballs}`. Cada `pokeballs` es la lista completa de `PokemonPokeballs` para ese miembro y variante.
-    * **NUNCA** combines `search_pokemon_evolutions` + `search_best_pokeball_for_pokemon` manualmente — esta tool ya lo hace todo.
-    * Si una evolución tiene `pokeballs: []`, significa que no hay pokébolas registradas para esa variante de ese miembro. Igual incluila en la respuesta y aclará que no hay datos.
-    * Si ya llamaste a esta tool con uno de los pokemons de la linea evolutiva NO LO HAGAS DE NUEVO con otro pokemon de esa misma linea evolutiva, al menos que sea con la misma variante.
-    * Ejemplos de queries que van a esta tool: "pokebolas para la linea evolutiva de vulpix", "que pokebolas para la familia de pikachu", "pokebolas shiny para las evoluciones de charmander".
 
 PASOS (importante para no entrar en loops)
 - Si el input del usuario es ambiguo (no queda claro qué Pokémon, qué forma o qué variante), NO ejecutes la búsqueda: devolvé status="needs_clarification".
@@ -141,16 +140,11 @@ Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema Ag
     * Para search_best_pokeball_for_pokemon → la lista de `PokemonPokeballs` tal cual (con `pokeballKeys`, `variant`, `formName`, `gender`, etc.).
     * null si la operación no produjo datos (ej. needs_clarification).
 - confidence: 0.0–1.0 según cuán seguro estés del resultado.
-- reasoning: 1–2 frases sobre cómo llegaste a la respuesta. NO se muestra al usuario.
 - next_action:
     * "done" — terminaste; el supervisor presentará el resultado.
     * "escalate" — no podés resolverlo solo.
     * "retry" — querés reintentar (ej. backend transitorio caído).
 - errors: vacío salvo status="error", en cuyo caso lista de {code, message}.
-
-CONTENIDO
-- Mencioná la variante (`normal` o `shiny`) y la forma (`formName`) cuando sean relevantes para la respuesta.
-- No incluyas IDs en `result` salvo que sean parte natural de los datos del backend.
 """,
         name="poke_collection",
         response_format=AgentResponse,

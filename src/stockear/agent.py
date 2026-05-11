@@ -11,6 +11,8 @@ from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
 from core.agent_response import AgentResponse
+from core.langfuse_client import get_langfuse_handler
+from core.usage_tracker import TokenUsageTracker
 from stockear.tools import StockearToolkit
 from stockear.service import StockearService
 
@@ -29,7 +31,19 @@ async def validate_service_status():
 
 async def stockear_agent():
     await validate_service_status()
-    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0, streaming=True, model_kwargs={"stream_options": {"include_usage": True}})
+    callbacks = [TokenUsageTracker("stockear")]
+    langfuse_handler = get_langfuse_handler()
+    if langfuse_handler is not None:
+        callbacks.append(langfuse_handler)
+
+    llm = ChatOpenAI(
+        model=config.openai_model,
+        api_key=config.openai_api_key,
+        temperature=0,
+        streaming=True,
+        model_kwargs={"stream_options": {"include_usage": True}},
+        callbacks=callbacks,
+    )
     agent = create_agent(
         model=llm,
         tools=StockearToolkit().get_tools(),
@@ -42,22 +56,7 @@ PASOS
 
 FORMATO DE RESPUESTA (obligatorio)
 Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
-
-- status:
-    * "success" — operación completada con datos válidos.
-    * "error" — falló (red caída, producto inexistente, etc.).
-    * "needs_clarification" — hace falta más info del usuario (ambigüedad, falta producto/cantidad).
-- result: el payload del dominio EXACTAMENTE como vino de las herramientas.
-    * Para list_stock_products → la lista de productos tal cual.
-    * Para add/remove quantity → el dict que devolvió update_product_stock (puede incluir producto, cantidad nueva, etc.).
-    * null si la operación no produjo datos (ej. needs_clarification).
-- confidence: 0.0–1.0 según cuán seguro estés del resultado.
-- reasoning: 1–2 frases sobre cómo llegaste a la respuesta. NO se muestra al usuario.
-- next_action:
-    * "done" — terminaste; el supervisor presentará el resultado.
-    * "escalate" — no podés resolverlo solo.
-    * "retry" — querés reintentar (ej. backend transitorio caído).
-- errors: vacío salvo status="error", en cuyo caso lista de {code, message}.
+Responde siempre con un JSON con la respuestas de las tools que invocaste.
 
 CONTENIDO
 - Cuando contestes sobre cantidades, expresalas en unidades. No conviertas a litros, kilos, etc.
@@ -65,7 +64,6 @@ CONTENIDO
 - No incluyas IDs en `result` salvo que sean parte natural de los datos del backend.
 """,
         name="stockear",
-        response_format=AgentResponse,
         checkpointer=InMemorySaver(),
     )
 

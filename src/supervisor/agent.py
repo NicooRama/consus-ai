@@ -12,6 +12,8 @@ from rich.markdown import Markdown
 
 from core.cache import check_redis
 from core.config import config
+from core.langfuse_client import get_langfuse_handler, trace_request
+from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
 
@@ -31,7 +33,19 @@ Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar si
 }
 
 async def supervisor_agent(response_mode="markdown"):
-    llm = ChatOpenAI(model=config.openai_model, api_key=config.openai_api_key, temperature=0, streaming=True, model_kwargs={"stream_options": {"include_usage": True}})
+    callbacks = [TokenUsageTracker("supervisor")]
+    langfuse_handler = get_langfuse_handler()
+    if langfuse_handler is not None:
+        callbacks.append(langfuse_handler)
+
+    llm = ChatOpenAI(
+        model=config.openai_model,
+        api_key=config.openai_api_key,
+        temperature=0,
+        streaming=True,
+        model_kwargs={"stream_options": {"include_usage": True}},
+        callbacks=callbacks,
+    )
 
     sub_agents = [
         await stockear_agent(),
@@ -169,7 +183,11 @@ async def main():
                     break
 
                 try:
-                    response_message = await log_reasoning(agent, user_input, run_config)
+                    session_id = run_config["configurable"]["thread_id"]
+                    async with trace_request("cli-chat", session_id=session_id, input=user_input) as span:
+                        response_message = await log_reasoning(agent, user_input, run_config)
+                        if span is not None:
+                            span.update(output=getattr(response_message, "content", ""))
                     print_response(response_message)
                 except Exception as e:
                     console.print(f"[red]Error: {e}[/red]")

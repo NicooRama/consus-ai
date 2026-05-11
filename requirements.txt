@@ -9,6 +9,7 @@ langgraph-checkpoint>=4.0.0
 langgraph-prebuilt>=1.0.0
 langgraph-supervisor>=0.0.20
 langsmith>=0.8.0
+langfuse>=4.6.0
 
 # LLM provider
 openai>=2.0.0
