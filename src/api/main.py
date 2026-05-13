@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.routes import router as chat_router
 from core.cache import check_redis
 from core.config import config
-from core.langfuse_client import flush as langfuse_flush
+from core.langfuse_client import flush as langfuse_flush, startup_check as langfuse_startup_check
 from stockear.service import StockearService
 from supervisor.agent import supervisor_agent
 
@@ -40,6 +40,8 @@ async def lifespan(app: FastAPI):
         logger.info("Redis cache online")
     elif config.redis["url"]:
         logger.warning("Redis configured but unreachable — running without cache")
+    langfuse_status = langfuse_startup_check()
+    logger.info("Langfuse: %s", langfuse_status)
     logger.info("Building supervisor agent...")
     app.state.supervisor = await supervisor_agent(response_mode="markdown")
     logger.info("API ready")

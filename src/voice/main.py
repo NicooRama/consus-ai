@@ -9,6 +9,7 @@ import sounddevice as sd
 from rich.console import Console
 from rich.markdown import Markdown
 
+from core.langfuse_client import startup_check as langfuse_startup_check
 from supervisor.agent import supervisor_agent
 from voice.assistant import VoiceAssistant
 
@@ -63,6 +64,9 @@ async def _build_supervisor():
 
 def main() -> None:
     _setup_logging()
+
+    langfuse_status = langfuse_startup_check()
+    console.print(f"Langfuse: {langfuse_status}")
 
     bootstrap_loop = asyncio.new_event_loop()
     try:

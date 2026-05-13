@@ -43,11 +43,33 @@ def _init() -> None:
             host=cfg["host"],
         )
         _handler = CallbackHandler()
-        logger.info("Langfuse enabled at %s", cfg["host"])
+
+        auth_ok = _client.auth_check()
+        if auth_ok:
+            logger.info("Langfuse enabled and authenticated at %s", cfg["host"])
+        else:
+            logger.warning("Langfuse init succeeded but auth_check returned False — check credentials")
     except Exception as e:
         logger.warning("Langfuse init failed: %s", e)
         _client = None
         _handler = None
+
+
+def startup_check() -> str:
+    """Return a human-readable status string; logs the result. Call once at startup."""
+    _init()
+    if not (config.langfuse["secret_key"] and config.langfuse["public_key"] and config.langfuse["host"]):
+        status = "disabled (no credentials)"
+    elif _client is None:
+        status = "error (init failed — check logs)"
+    else:
+        try:
+            ok = _client.auth_check()
+            status = f"ok ({config.langfuse['host']})" if ok else "error (auth_check failed — wrong keys?)"
+        except Exception as e:
+            status = f"error ({e})"
+    logger.info("Langfuse status: %s", status)
+    return status
 
 
 def get_langfuse_handler() -> Optional[object]:

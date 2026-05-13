@@ -12,7 +12,7 @@ from rich.markdown import Markdown
 
 from core.cache import check_redis
 from core.config import config
-from core.langfuse_client import get_langfuse_handler, trace_request
+from core.langfuse_client import get_langfuse_handler, startup_check as langfuse_startup_check, trace_request
 from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
@@ -156,6 +156,9 @@ async def main():
                 format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
                 handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
             )
+
+            langfuse_status = langfuse_startup_check()
+            console.print(f"Langfuse: {langfuse_status}")
 
             console.print("Validando cache de Redis...")
             if await check_redis():
