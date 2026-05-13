@@ -2,8 +2,18 @@
 
 Multi-agent voice assistant built with LangChain and LangGraph.
 
+## Docker config
+```
+docker network create consus-network
+docker network connect consus-network stockear-app
+docker network connect consus-network poke-collection-app
+docker compose up -d
+```
+
 ## Linux deps
-sudo apt install -y espeak-ng libportaudio2 ffmpeg
+```
+sudo apt-get install -y espeak-ng libportaudio2 ffmpeg portaudio19-dev
+```
 
 ## Overview
 

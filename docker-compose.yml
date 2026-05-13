@@ -1,0 +1,52 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    # Exposes on 8010 to match the existing nginx upstream (nginx/consus.conf)
+    ports:
+      - "8010:8000"
+    env_file:
+      - .env
+    environment:
+      # Override host/port for container context
+      API_HOST: "0.0.0.0"
+      API_PORT: "8000"
+      API_BASE_PATH: "/consus-ai/api"
+      # Point Redis at the redis service
+      REDIS_URL: "redis://redis:6379/0"
+      # Use container names instead of localhost (overrides .env for Docker context)
+      STOCKEAR_API_BASE_URL: "http://stockear-app:8080"
+      POKE_COLLECTION_API_BASE_URL: "http://poke-collection-app:8080/poke-collection"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - default
+      - consus-network
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  redis_data:
+
+networks:
+  default:
+  consus-network:
+    external: true
