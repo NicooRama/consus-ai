@@ -5327,3 +5327,72 @@ Si necesitas más información sobre alguna de estas pokébolas o Pokémon, ház
 
 - **Venusaur**: Friend Ball, Lure Ball, Great Ball
   ![Venusaur](https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png)
+2026-05-13 20:12:47,682 [ERROR] stockear-ai: Health check failed: All connection attempts failed
+2026-05-13 20:12:47,985 [INFO] comtypes.client._code_cache: Imported existing <module 'comtypes.gen' from 'F:\\Proyectos\\consus-ai\\.venv\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-05-13 20:12:47,985 [INFO] comtypes.client._code_cache: Using writeable comtypes cache directory: 'F:\Proyectos\consus-ai\.venv\Lib\site-packages\comtypes\gen'
+2026-05-13 20:12:48,179 [INFO] consus-ai: available voices: ['Microsoft David Desktop - English (United States)', 'Microsoft Zira Desktop - English (United States)', 'Microsoft Sabina Desktop - Spanish (Mexico)']
+2026-05-13 20:12:48,179 [INFO] consus-ai: found Spanish voice: Microsoft Sabina Desktop - Spanish (Mexico)
+2026-05-13 20:12:48,183 [WARNING] consus-ai: failed to initialize Kokoro TTS, falling back to traditional: No module named 'kokoro'
+2026-05-13 20:12:48,183 [INFO] consus-ai: TTS engine: kokoro
+2026-05-13 20:12:48,183 [INFO] consus-ai: wake word variants (env (WAKE_WORD_VARIANTS)): ('jarvis', 'yarvis', 'sharvis', 'charvis', 'jarbis', 'yarbis', 'harvis', 'jarbi', 'yarbi', 'jarvi', 'yarbí', 'jarbí')
+2026-05-13 20:12:48,183 [INFO] consus-ai: available microphones:
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [0] Microsoft Sound Mapper - Input
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [1] Headset Microphone (Zone Vibe 1 <-- active
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [8] Primary Sound Capture Driver
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [9] Headset Microphone (Zone Vibe 125)
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [21] Headset Microphone (Zone Vibe 125)
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [27] Microphone (Realtek USB Audio)
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [28] Stereo Mix (Realtek USB Audio)
+2026-05-13 20:12:48,183 [INFO] consus-ai:   [29] Headset Microphone (Zone Vibe 125)
+2026-05-13 20:12:48,183 [INFO] consus-ai: adjusting for ambient noise...
+2026-05-13 20:12:49,270 [INFO] consus-ai: ambient noise floor=0 → silence threshold=200
+2026-05-13 20:12:49,270 [INFO] consus-ai: ambient noise adjustment complete (threshold=200)
+2026-05-13 20:12:49,270 [INFO] consus-ai: STT mode: full local (wake-word + command)
+2026-05-13 20:12:52,054 [INFO] consus-ai: loading local whisper model: base ...
+2026-05-13 20:12:52,675 [INFO] consus-ai: local whisper model ready
+2026-05-13 20:12:52,677 [INFO] consus-ai: wake word detector started. Listening for 'jarvis'...
+2026-05-13 20:12:52,677 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-13 20:12:52,677 [INFO] consus-ai: voice assistant started
+2026-05-13 20:12:52,677 [INFO] consus-ai: listening for speech...
+2026-05-13 20:13:00,443 [INFO] consus-ai: phrase captured: 59 chunks, peak energy=1704
+2026-05-13 20:13:01,306 [INFO] consus-ai: local transcribed: Charvis, cuál es la mejor poquibola para Charmander.
+2026-05-13 20:13:01,307 [INFO] consus-ai: wake word matched: token='charvis' ~ 'charvis' (score=1.00)
+2026-05-13 20:13:01,308 [INFO] consus-ai: wake word matched: token='charvis' ~ 'charvis' (score=1.00)
+2026-05-13 20:13:01,308 [INFO] consus-ai: wake word detected. Command: 'cuál es la mejor poquibola para charmander'
+2026-05-13 20:13:01,309 [INFO] consus-ai: status: Procesando...
+2026-05-13 20:13:01,309 [INFO] consus-ai: traditional TTS speaking: Procesando...
+2026-05-13 20:13:05,138 [INFO] consus-ai: [supervisor] assistant → cuál es la mejor poquibola para charmander
+2026-05-13 20:13:05,138 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-13 20:13:05,138 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-13 20:13:05,139 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_OTfGqERBx167hGfXg40smESb', 'name': 'transfer_to_poke_collection'}
+2026-05-13 20:13:08,105 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-13 20:13:08,106 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='normal'
+2026-05-13 20:13:08,122 [INFO] consus-ai: Redis cache connected
+2026-05-13 20:13:08,123 [INFO] poke-collection-ai: Cache MISS — fetching pokemon pokeballs from API
+2026-05-13 20:13:10,280 [INFO] poke-collection-ai: Fetched 2367 pokemon pokeballs
+2026-05-13 20:13:10,281 [INFO] poke-collection-ai: Cache MISS — fetching pokeballs from API
+2026-05-13 20:13:10,375 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-13 20:13:10,375 [INFO] poke-collection-ai: Cache MISS — fetching pokemons from API
+2026-05-13 20:13:10,929 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-13 20:13:10,942 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-13 20:13:10,944 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='normal', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png', pokeballs=[Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 358, 'tool_calls': [], 'tool_call_id': 'call_o5AuPAO9DsFx52ubmiws4Q1U', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-13 20:13:14,172 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":[{"name":"charmander","number":4,"gender":"male","variant":"normal","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]}],"confidence":1.0,"next_action":"done","errors":[]}', 'content_len': 412, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-13 20:13:14,173 [INFO] consus-ai: [poke_collection] tool_result poke_collection → {"status":"success","result":[{"name":"charmander","number":4,"gender":"male","variant":"normal","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]}],"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-13 20:13:14,173 [INFO] consus-ai: [poke_collection] tool_call → transfer_back_to_supervisor({})
+2026-05-13 20:13:14,173 [INFO] consus-ai: [poke_collection] tool_result poke_collection → Transferring back to supervisor
+2026-05-13 20:13:14,173 [INFO] consus-ai: [poke_collection] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] assistant → cuál es la mejor poquibola para charmander
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_call → transfer_to_poke_collection({})
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_result transfer_to_poke_collection → Successfully transferred to poke_collection
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_result poke_collection → {"status":"success","result":[{"name":"charmander","number":4,"gender":"male","variant":"normal","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]}],"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_result poke_collection → Transferring back to supervisor
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-13 20:13:16,399 [INFO] consus-ai: [supervisor] tool_result supervisor → La mejor pokébola para charmander es una Repeat Ball.
+2026-05-13 20:13:16,400 [INFO] consus-ai: status: Hablando...
+2026-05-13 20:13:16,401 [INFO] consus-ai: traditional TTS speaking: La mejor pokébola para charmander es una Repeat Ba...
+2026-05-13 20:13:19,842 [INFO] consus-ai: status: Escuchando... Decí 'jarvis' para activar
+2026-05-13 20:13:20,884 [INFO] consus-ai: listening for speech...
+2026-05-13 20:13:25,449 [INFO] consus-ai: wake word detector stopped
+2026-05-13 20:13:25,449 [INFO] consus-ai: status: Detenido
+2026-05-13 20:13:25,450 [INFO] consus-ai: voice assistant stopped

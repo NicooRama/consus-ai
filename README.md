@@ -2,6 +2,9 @@
 
 Multi-agent voice assistant built with LangChain and LangGraph.
 
+## Linux deps
+sudo apt install -y espeak-ng libportaudio2 ffmpeg
+
 ## Overview
 
 `consus-ai` is a Python project that orchestrates multiple specialized AI agents to act as a voice assistant. It uses:
@@ -94,8 +97,8 @@ Relevant `.env` variables:
 ```dotenv
 ASSISTANT_NAME=consus               # wake word
 WAKE_WORD_VARIANTS=                 # optional CSV of fuzzy variants (overrides built-ins)
-TTS_PROVIDER=ai                     # "ai" (OpenAI) | "pyttsx3" (local, default)
-TTS_VOICE=alloy                     # OpenAI voice when TTS_PROVIDER=ai
+TTS_PROVIDER=ai                     # "ai" (OpenAI) | "pyttsx3" (local, default) | "kokoro" (local Kokoro-82M)
+TTS_VOICE=alloy                     # OpenAI voice when TTS_PROVIDER=ai; kokoro voice (e.g. ef_dora) when TTS_PROVIDER=kokoro
 STT_PROVIDER=openai                 # "openai" (default) | "local" (full local Whisper)
 WAKE_WORD_PROVIDER=openai           # "openai" (default) | "local" (filter only)
 WHISPER_LOCAL_MODEL=tiny            # tiny | base | small (when local STT is on)

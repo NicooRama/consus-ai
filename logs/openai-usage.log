@@ -39,3 +39,7 @@
 2026-05-11 15:45:25,784 agent=poke_collection model=gpt-4o-mini-2024-07-18 in=3391 cached=1920 out=28 total=3419 cost=$0.000381 msgs=18 chars=8052 tools=['search_best_pokeballs_for_evolution_line'] last_user='y para bulbasaur?'
 2026-05-11 15:45:38,282 agent=poke_collection model=gpt-4o-mini-2024-07-18 in=4073 cached=3328 out=580 total=4653 cost=$0.000709 msgs=20 chars=9864 tools=- last_user='y para bulbasaur?'
 2026-05-11 15:45:41,441 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=21 chars=10129 tools=- last_user='y para bulbasaur?'
+2026-05-13 20:13:05,134 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=2 chars=4743 tools=['transfer_to_poke_collection'] last_user='cuál es la mejor poquibola para charmander'
+2026-05-13 20:13:08,104 agent=poke_collection model=gpt-4o-mini-2024-07-18 in=2036 cached=0 out=29 total=2065 cost=$0.000323 msgs=4 chars=4011 tools=['search_best_pokeball_for_pokemon'] last_user='cuál es la mejor poquibola para charmander'
+2026-05-13 20:13:14,171 agent=poke_collection model=gpt-4o-mini-2024-07-18 in=2195 cached=1920 out=127 total=2322 cost=$0.000261 msgs=6 chars=4369 tools=- last_user='cuál es la mejor poquibola para charmander'
+2026-05-13 20:13:16,397 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=7 chars=5272 tools=- last_user='cuál es la mejor poquibola para charmander'

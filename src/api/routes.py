@@ -9,7 +9,7 @@ from openai import AsyncOpenAI
 from api.auth import verify_api_key
 from api.schemas import ChatResponse
 from core.config import config
-from core.langfuse_client import trace_request
+from core.supervisor_run import run_supervisor, stream_supervisor
 
 logger = logging.getLogger("consus-ai")
 
@@ -63,16 +63,7 @@ async def chat(
 
     print("USER INPUT:", user_input)
 
-    async with trace_request("chat", session_id=session_id, input=user_input) as span:
-        result = await supervisor.ainvoke(
-            {"messages": [{"role": "user", "content": user_input}]},
-            {"configurable": {"thread_id": session_id}, "recursion_limit": config.agent["recursion_limit"]},
-        )
-        messages = result.get("messages", []) if isinstance(result, dict) else []
-        final_text = getattr(messages[-1], "content", "") if messages else ""
-        if span is not None:
-            span.update(output=final_text)
-
+    _, final_text = await run_supervisor(supervisor, user_input, session_id, trace_name="chat")
     return ChatResponse(response=final_text, session_id=session_id)
 
 
@@ -86,25 +77,7 @@ async def chat_stream(
     user_input = await _resolve_input(text, audio)
     supervisor = request.app.state.supervisor
 
-    async def generate():
-        async with trace_request("chat-stream", session_id=session_id, input=user_input) as span:
-            collected: list[str] = []
-            async for chunk, metadata in supervisor.astream(
-                {"messages": [{"role": "user", "content": user_input}]},
-                {"configurable": {"thread_id": session_id}, "recursion_limit": config.agent["recursion_limit"]},
-                stream_mode="messages",
-            ):
-                node = (metadata or {}).get("langgraph_node", "")
-                if node != "supervisor":
-                    continue
-                content = getattr(chunk, "content", "")
-                if not content:
-                    continue
-                if getattr(chunk, "tool_calls", None):
-                    continue
-                collected.append(content)
-                yield content
-            if span is not None:
-                span.update(output="".join(collected))
-
-    return StreamingResponse(generate(), media_type="text/markdown; charset=utf-8")
+    return StreamingResponse(
+        stream_supervisor(supervisor, user_input, session_id, trace_name="chat-stream"),
+        media_type="text/markdown; charset=utf-8",
+    )
