@@ -14,7 +14,7 @@ from core.cache import check_redis
 from core.config import config
 
 from core.langfuse_client import get_langfuse_handler, startup_check as langfuse_startup_check, trace_request
-from core.supervisor_run import run_supervisor1
+from core.supervisor_run import run_supervisor
 from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
