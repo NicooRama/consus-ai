@@ -12,7 +12,9 @@ from rich.markdown import Markdown
 
 from core.cache import check_redis
 from core.config import config
+
 from core.langfuse_client import get_langfuse_handler, startup_check as langfuse_startup_check, trace_request
+from core.supervisor_run import run_supervisor1
 from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
@@ -126,26 +128,6 @@ def print_response(final_message):
         if content:
             console.print(Markdown(content))
 
-async def log_reasoning(agent, user_input, run_config):
-    final_message = None
-    async for update in agent.astream(
-        {"messages": [{"role": "user", "content": user_input}]},
-        run_config,
-        stream_mode="updates",
-    ):
-        for node, payload in update.items():
-            messages = payload.get("messages", []) if isinstance(payload, dict) else []
-            for msg in messages:
-                final_message = msg
-                for tc in getattr(msg, "tool_calls", None) or []:
-                    logger.info("[%s] tool_call → %s(%s)", node, tc.get("name"), tc.get("args"))
-                tool_name = getattr(msg, "name", None)
-                content = getattr(msg, "content", "")
-                if tool_name and content:
-                    logger.info("[%s] tool_result %s → %s", node, tool_name, content)
-                elif content and not getattr(msg, "tool_calls", None):
-                    logger.info("[%s] assistant → %s", node, content)
-    return final_message
 
 async def main():
     try:
@@ -169,7 +151,7 @@ async def main():
                 console.print("[dim]Redis disabled (REDIS_URL not set)[/dim]")
 
             agent = await supervisor_agent(response_mode="markdown")
-            run_config = {"configurable": {"thread_id": "1"}, "recursion_limit": config.agent["recursion_limit"]}
+            session_id = "1"
 
             console.print("[bold cyan]Consus AI listo.[/bold cyan]")
             console.print("Escribí tu consulta (o 'salir' para terminar).")
@@ -186,11 +168,9 @@ async def main():
                     break
 
                 try:
-                    session_id = run_config["configurable"]["thread_id"]
-                    async with trace_request("cli-chat", session_id=session_id, input=user_input) as span:
-                        response_message = await log_reasoning(agent, user_input, run_config)
-                        if span is not None:
-                            span.update(output=getattr(response_message, "content", ""))
+                    response_message, _ = await run_supervisor(
+                        agent, user_input, session_id, trace_name="cli-chat"
+                    )
                     print_response(response_message)
                 except Exception as e:
                     console.print(f"[red]Error: {e}[/red]")

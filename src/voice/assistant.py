@@ -5,7 +5,7 @@ import time
 from typing import Any, Callable, Optional
 
 from core.config import config
-from supervisor.agent import log_reasoning
+from core.supervisor_run import run_supervisor
 from voice.speech import TextToSpeech, WakeWordDetector
 
 logger = logging.getLogger("consus-ai")
@@ -26,8 +26,17 @@ class VoiceAssistant:
         self.supervisor = supervisor
         self.wake_word = (wake_word or config.assistant_name).lower()
 
-        tts_engine = "ai" if config.tts["provider"] in ("ai", "openai") else "traditional"
-        tts_voice = config.tts["voice"] if config.tts["voice"] != "default" else "alloy"
+        provider = config.tts["provider"]
+        configured_voice = config.tts["voice"]
+        if provider in ("ai", "openai"):
+            tts_engine = "ai"
+            tts_voice = configured_voice if configured_voice != "default" else "alloy"
+        elif provider == "kokoro":
+            tts_engine = "kokoro"
+            tts_voice = configured_voice if configured_voice != "default" else "ef_dora"
+        else:
+            tts_engine = "traditional"
+            tts_voice = configured_voice
         self.tts = TextToSpeech(engine=tts_engine, voice=tts_voice)
         logger.info("TTS engine: %s", tts_engine)
 
@@ -147,6 +156,7 @@ class VoiceAssistant:
             self._is_processing = False
 
     async def _get_ai_response(self, user_input: str) -> str:
-        run_config = {"configurable": {"thread_id": "voice"}}
-        final_message = await log_reasoning(self.supervisor, user_input, run_config)
-        return getattr(final_message, "content", "") if final_message else ""
+        _, text = await run_supervisor(
+            self.supervisor, user_input, "voice", trace_name="voice-chat"
+        )
+        return text

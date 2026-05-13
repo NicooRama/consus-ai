@@ -13,7 +13,7 @@ from openai import OpenAI
 
 from core.config import config
 from voice.audio import calibrate_threshold, record_phrase
-from voice.tts import AITextToSpeech, TraditionalTTS
+from voice.tts import AITextToSpeech, KokoroTextToSpeech, TraditionalTTS
 
 logger = logging.getLogger("consus-ai")
 
@@ -146,12 +146,17 @@ class SpeechToText:
 
 
 class TextToSpeech:
-    """TTS engine selector: traditional | ai."""
+    """TTS engine selector: traditional | ai | kokoro."""
 
-    def __init__(self, engine: Literal["traditional", "ai"] = "traditional", voice: str = "alloy"):
+    def __init__(
+        self,
+        engine: Literal["traditional", "ai", "kokoro"] = "traditional",
+        voice: str = "alloy",
+    ):
         self.engine = engine
         self._traditional = TraditionalTTS()
         self.ai_tts: Optional[AITextToSpeech] = None
+        self.kokoro_tts: Optional[KokoroTextToSpeech] = None
 
         if engine == "ai":
             try:
@@ -160,11 +165,20 @@ class TextToSpeech:
             except Exception as e:
                 logger.warning("failed to initialize AI TTS, falling back to traditional: %s", e)
                 self.engine = "traditional"
+        elif engine == "kokoro":
+            try:
+                self.kokoro_tts = KokoroTextToSpeech(voice=voice)
+                logger.info("Kokoro TTS enabled as primary")
+            except Exception as e:
+                logger.warning("failed to initialize Kokoro TTS, falling back to traditional: %s", e)
+                self.engine = "traditional"
 
     def speak(self, text: str) -> None:
         try:
             if self.engine == "ai" and self.ai_tts:
                 self.ai_tts.speak(text)
+            elif self.engine == "kokoro" and self.kokoro_tts:
+                self.kokoro_tts.speak(text)
             else:
                 self._traditional.speak(text)
         except Exception as e:
