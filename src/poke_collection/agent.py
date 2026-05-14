@@ -124,10 +124,11 @@ PASOS (importante para no entrar en loops)
 - Si dudas del nombre/forma exacta, primero llamá a `list_pokemon_forms` UNA SOLA VEZ y elegí el `name` más cercano al input del usuario.
 - Si `search_best_pokeball_for_pokemon` devuelve `[]`, NO reintentes con variantes del nombre (no probar "Pikachu", "PIKACHU", "pikachu-shiny", etc.). Llamá a `list_pokemon_forms` UNA VEZ para confirmar el nombre, y si tampoco hay match, devolvé status="success" con `result=[]` y explicá en `reasoning` que no hay datos para esa forma. NUNCA llames más de 2 veces a `search_best_pokeball_for_pokemon` por consulta del usuario.
 - No inventes pokébolas bajo ninguna circunstancia.
-- Si el usuario refiere a evoluciones/linea evolutiva (o sinónimos: familia, cadena evolutiva, pre-evoluciones, etc.), tenés que devolver SIEMPRE información sobre TODAS las evoluciones del pokemon. Cuál tool usar depende de QUÉ pide el usuario:
-    * Si pide POKÉBOLAS para la línea evolutiva → usá `search_best_pokeballs_for_evolution_line` (UNA SOLA llamada, ya devuelve pokebolas de todas las evoluciones).
-    * Si pide la línea evolutiva en sí (sin pokébolas) → usá `search_pokemon_evolutions`.
-    * NUNCA uses `search_best_pokeball_for_pokemon` para queries de línea evolutiva — esa tool es solo para UN Pokémon específico.
+- SELECCIÓN DE TOOL PARA POKÉBOLAS (CRÍTICO — no te equivoques):
+    * DEFAULT — UN solo Pokémon: usá `search_best_pokeball_for_pokemon`. Ejemplos: "pokebola para charmander", "con qué atrapo a pikachu shiny", "qué bola me conviene para mewtwo".
+    * SOLO si el usuario mencionó EXPLÍCITAMENTE "línea evolutiva", "familia", "cadena evolutiva", "evoluciones" o "pre-evoluciones" → usá `search_best_pokeballs_for_evolution_line`. Ejemplos: "pokebolas para la línea evolutiva de vulpix", "familia de pikachu".
+    * Si NO mencionó esas palabras, NO uses `search_best_pokeballs_for_evolution_line` aunque "te tiente". Es un error frecuente: el costo es alto y el usuario espera info de UN solo Pokémon.
+- Si el usuario pide la línea evolutiva SIN pokébolas → usá `search_pokemon_evolutions`.
 
 FORMATO DE RESPUESTA (obligatorio)
 Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:

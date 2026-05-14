@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import time
@@ -32,12 +33,28 @@ class PokeCollectionToolkit:
         self,
         matches: List[PokemonPokeballs],
         variant: str,
+        *,
+        pokemons: Optional[List[Pokemon]] = None,
+        pokeball_catalog: Optional[List[Pokeball]] = None,
     ) -> List[PokemonPokeballsResponse]:
+        """Construye la respuesta enriquecida con datos del Pokémon y la pokébola.
+
+        Acepta `pokemons` y `pokeball_catalog` precargados para evitar refetches
+        cuando el caller ya los necesitó para su propia lógica. Si no se pasan,
+        los carga en paralelo.
+        """
         if not matches:
             return []
-        pokeball_catalog: List[Pokeball] = await self.service.list_pokeballs()
+        if pokemons is None and pokeball_catalog is None:
+            pokeball_catalog, pokemons = await asyncio.gather(
+                self.service.list_pokeballs(),
+                self.service.list_pokemons(),
+            )
+        elif pokemons is None:
+            pokemons = await self.service.list_pokemons()
+        elif pokeball_catalog is None:
+            pokeball_catalog = await self.service.list_pokeballs()
         pokeball_by_key = {p.key: p for p in pokeball_catalog}
-        pokemons: List[Pokemon] = await self.service.list_pokemons()
         pokemons_by_id = {p.id: p for p in pokemons}
 
         result: List[PokemonPokeballsResponse] = []
@@ -62,12 +79,20 @@ class PokeCollectionToolkit:
        @tool
        async def search_best_pokeball_for_pokemon(pokemon_form_name: str, variant: str = "normal") -> List[PokemonPokeballsResponse]:
            """
-           Busca las pokébolas recomendadas para un pokemon o forma de pokemon.
+           DEFAULT para queries de pokébolas de UN pokemon concreto.
+           Usalo SIEMPRE que el usuario pida pokébolas de un solo Pokémon (o forma) sin mencionar línea evolutiva, familia, cadena, evoluciones o pre-evoluciones.
+           Ejemplos: "qué pokébola me conviene para charmander", "pokébolas para pikachu shiny", "con qué atrapo a mewtwo".
            Hace match case-insensitive por substring sobre formName y filtra por variante (normal | shiny).
            Si no hay coincidencias devuelve lista vacía (NO reintentar con variantes del nombre — usar list_pokemon_forms para descubrir nombres válidos).
            """
            logger.info("[tool:search_best_pokeball_for_pokemon] called pokemon_form_name=%r variant=%r", pokemon_form_name, variant)
-           pokeballs_for_pokemon: List[PokemonPokeballs] = await self.service.list_pokemon_pokeballs()
+           # Las 3 lecturas son independientes — las paralelizamos para evitar
+           # 3 round-trips serializados a Redis + 3 deserializaciones Pydantic.
+           pokeballs_for_pokemon, pokeball_catalog, pokemons = await asyncio.gather(
+               self.service.list_pokemon_pokeballs(),
+               self.service.list_pokeballs(),
+               self.service.list_pokemons(),
+           )
            normalized = pokemon_form_name.lower().strip()
 
            matches = [
@@ -76,7 +101,9 @@ class PokeCollectionToolkit:
                and x.formName
                and normalized in x.formName.lower()
            ]
-           result = await self._build_pokemon_pokeballs_response(matches, variant)
+           result = await self._build_pokemon_pokeballs_response(
+               matches, variant, pokemons=pokemons, pokeball_catalog=pokeball_catalog
+           )
            logger.info("[tool:search_best_pokeball_for_pokemon] returning %d match(es)", len(result))
            return result
 
@@ -139,22 +166,30 @@ class PokeCollectionToolkit:
        @tool
        async def search_best_pokeballs_for_evolution_line(name: str, variant: str = "normal") -> List[PokemonPokeballsResponse]:
            """
+           SOLO para queries que mencionan EXPLÍCITAMENTE la línea evolutiva.
            Devuelve las mejores pokébolas para CADA Pokémon de la línea evolutiva del Pokémon nombrado, ordenadas por número de Pokédex.
-           Combina internamente la búsqueda de la cadena evolutiva + las pokébolas recomendadas por forma.
 
-           Usalo SIEMPRE que el usuario pida pokébolas para una línea evolutiva, familia, cadena evolutiva, evoluciones o pre-evoluciones de un Pokémon.
-           Ejemplos: "mejores pokebolas para la linea evolutiva de vulpix", "pokebolas para la familia de pikachu".
+           Usalo ÚNICAMENTE si el usuario menciona explícitamente una de estas palabras (o sinónimo claro): "línea evolutiva", "familia", "cadena evolutiva", "evoluciones", "pre-evoluciones".
+           Ejemplos VÁLIDOS: "pokebolas para la linea evolutiva de vulpix", "pokebolas para la familia de pikachu", "qué pokebolas necesito para la cadena evolutiva de charmander".
+           Ejemplos INVÁLIDOS (usar search_best_pokeball_for_pokemon en su lugar): "pokebola para charmander", "qué bola me conviene para pikachu shiny", "cómo atrapo a mewtwo".
+
+           Si el usuario NO mencionó línea/familia/cadena/evoluciones, NO uses esta tool — usá search_best_pokeball_for_pokemon.
            """
            logger.info("[tool:search_best_pokeballs_for_evolution_line] called name=%r variant=%r", name, variant)
            try:
-               all_pokemons: List[Pokemon] = await self.service.list_pokemons()
+               # Las 3 lecturas son independientes — paralelizar evita 3 round-trips
+               # serializados a Redis + 3 deserializaciones Pydantic del dataset.
+               all_pokemons, pokemon_pokeballs, pokeball_catalog = await asyncio.gather(
+                   self.service.list_pokemons(),
+                   self.service.list_pokemon_pokeballs(),
+                   self.service.list_pokeballs(),
+               )
                normalized = name.lower().strip()
                found = next((p for p in all_pokemons if normalized in p.name.lower()), None)
                if not found:
                    logger.info("[tool:search_best_pokeballs_for_evolution_line] no pokemon matched name=%r — returning []", name)
                    return []
                all_pokemons_in_line = list(filter(lambda p: p.evolutionChainId == found.evolutionChainId, all_pokemons))
-               pokemon_pokeballs = await self.service.list_pokemon_pokeballs()
                matches: List[PokemonPokeballs] = []
                for pokemon in all_pokemons_in_line:
                    for form in pokemon.forms:
@@ -162,7 +197,9 @@ class PokeCollectionToolkit:
                        if pokeball:
                            matches.append(pokeball)
 
-               return await self._build_pokemon_pokeballs_response(matches, variant)
+               return await self._build_pokemon_pokeballs_response(
+                   matches, variant, pokemons=all_pokemons, pokeball_catalog=pokeball_catalog
+               )
            except Exception as e:
                logger.error("[tool:search_best_pokeballs_for_evolution_line] error: %s", e)
                return []
