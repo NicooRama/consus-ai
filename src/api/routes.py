@@ -1,6 +1,7 @@
 import io
+import json
 import logging
-from typing import Optional
+from typing import AsyncIterator, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import StreamingResponse
@@ -9,7 +10,7 @@ from openai import AsyncOpenAI
 from api.auth import verify_api_key
 from api.schemas import ChatResponse
 from core.config import config
-from core.supervisor_run import run_supervisor, stream_supervisor
+from core.supervisor_run import run_supervisor, stream_supervisor_events
 
 logger = logging.getLogger("consus-ai")
 
@@ -67,6 +68,19 @@ async def chat(
     return ChatResponse(response=final_text, session_id=session_id)
 
 
+def _sse(event: dict) -> str:
+    """Format a dict event as a single SSE frame: `event: <type>\\ndata: <json>\\n\\n`."""
+    event_type = event.get("type", "message")
+    payload = {k: v for k, v in event.items() if k != "type"}
+    data = json.dumps(payload, ensure_ascii=False)
+    return f"event: {event_type}\ndata: {data}\n\n"
+
+
+async def _sse_stream(events: AsyncIterator[dict]) -> AsyncIterator[str]:
+    async for event in events:
+        yield _sse(event)
+
+
 @router.post("/stream")
 async def chat_stream(
     request: Request,
@@ -77,7 +91,15 @@ async def chat_stream(
     user_input = await _resolve_input(text, audio)
     supervisor = request.app.state.supervisor
 
+    events = stream_supervisor_events(
+        supervisor, user_input, session_id, trace_name="chat-stream"
+    )
     return StreamingResponse(
-        stream_supervisor(supervisor, user_input, session_id, trace_name="chat-stream"),
-        media_type="text/markdown; charset=utf-8",
+        _sse_stream(events),
+        media_type="text/event-stream; charset=utf-8",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
     )

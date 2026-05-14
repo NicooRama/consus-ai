@@ -9,8 +9,11 @@ from __future__ import annotations
 import logging
 from typing import Any, AsyncIterator, Optional, Tuple
 
+from langchain_core.messages import AIMessage, AIMessageChunk, ToolMessage
+
 from core.config import config
 from core.langfuse_client import trace_request
+from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
 
 logger = logging.getLogger("consus-ai")
 
@@ -92,3 +95,118 @@ async def stream_supervisor(
             yield content
         if span is not None:
             span.update(output="".join(collected))
+
+
+async def stream_supervisor_events(
+    supervisor: Any,
+    user_input: str,
+    session_id: str,
+    *,
+    trace_name: str = "chat-stream",
+) -> AsyncIterator[dict]:
+    """Stream eventos tipados del supervisor para la UI.
+
+    Yields dicts con `type` en {"phase", "token", "done", "error"}:
+    - phase: frase narrativa de progreso (mapeada desde handoffs/tools).
+    - token: chunk de texto de la respuesta final del supervisor.
+    - done: fin del stream.
+    - error: error inesperado durante el stream.
+    """
+    seen_phases: set[str] = set()
+    handoff_emitted = False
+    final_phase_emitted = False
+    collected: list[str] = []
+    final_fallback: Optional[str] = None
+
+    def _emit_phase(text: Optional[str]) -> Optional[dict]:
+        if not text or text in seen_phases:
+            return None
+        seen_phases.add(text)
+        return {"type": "phase", "text": text}
+
+    def _subagent_from_namespace(namespace: tuple) -> Optional[str]:
+        """Extrae el nombre del sub-agente del namespace de LangGraph.
+        Subgraphs emiten namespaces tipo ("poke_collection:<uuid>",) /
+        ("stockear:<uuid>",). Top-level supervisor emite ().
+        """
+        if not namespace:
+            return None
+        head = namespace[0]
+        if not isinstance(head, str):
+            return None
+        return head.split(":", 1)[0]
+
+    async with trace_request(trace_name, session_id=session_id, input=user_input) as span:
+        try:
+            async for namespace, mode, data in supervisor.astream(
+                {"messages": [{"role": "user", "content": user_input}]},
+                _run_config(session_id),
+                stream_mode=["updates", "messages"],
+                subgraphs=True,
+            ):
+                subagent = _subagent_from_namespace(namespace)
+                if mode == "updates":
+                    for node, payload in (data or {}).items():
+                        messages = payload.get("messages", []) if isinstance(payload, dict) else []
+                        for msg in messages:
+                            for tc in getattr(msg, "tool_calls", None) or []:
+                                tool_name = tc.get("name")
+                                if subagent is None:
+                                    phrase = phrase_for_handoff(tool_name)
+                                    if phrase:
+                                        handoff_emitted = True
+                                else:
+                                    phrase = phrase_for_tool(subagent, tool_name)
+                                event = _emit_phase(phrase)
+                                if event is not None:
+                                    yield event
+                            # Capturar el AIMessage final del supervisor como
+                            # fallback por si los chunks "messages" no llegan.
+                            if (
+                                subagent is None
+                                and isinstance(msg, AIMessage)
+                                and not getattr(msg, "tool_calls", None)
+                            ):
+                                content = getattr(msg, "content", "")
+                                if isinstance(content, str) and content.strip():
+                                    final_fallback = content
+                elif mode == "messages":
+                    if subagent is not None:
+                        continue
+                    chunk, _metadata = data
+                    # Solo nos interesan chunks del LLM (AIMessageChunk).
+                    # Otros (ToolMessage como "Successfully transferred back
+                    # to supervisor") deben ignorarse aunque vengan top-level.
+                    if not isinstance(chunk, AIMessageChunk):
+                        continue
+                    if getattr(chunk, "tool_calls", None):
+                        continue
+                    content = getattr(chunk, "content", "")
+                    if not isinstance(content, str) or not content:
+                        continue
+                    if handoff_emitted and not final_phase_emitted:
+                        final_phase_emitted = True
+                        event = _emit_phase(FINAL_PHRASE)
+                        if event is not None:
+                            yield event
+                    collected.append(content)
+                    yield {"type": "token", "text": content}
+        except Exception as exc:
+            logger.exception("stream_supervisor_events failed: %s", exc)
+            yield {"type": "error", "text": "Ocurrió un error procesando tu solicitud."}
+            return
+        finally:
+            output = "".join(collected) if collected else (final_fallback or "")
+            if span is not None:
+                span.update(output=output)
+
+    # Si el supervisor no emitió chunks por "messages" pero sí dejó un
+    # AIMessage final en "updates", lo mandamos entero como un token.
+    if not collected and final_fallback:
+        if handoff_emitted and not final_phase_emitted:
+            phrase_event = _emit_phase(FINAL_PHRASE)
+            if phrase_event is not None:
+                yield phrase_event
+        yield {"type": "token", "text": final_fallback}
+
+    yield {"type": "done"}
