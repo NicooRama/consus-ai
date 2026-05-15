@@ -29,6 +29,10 @@ class AgentResponse(BaseModel):
             "(list, dict, number, string). null if there is no payload."
         ),
     )
+    markdown_response: Optional[str] = Field(
+        default=None,
+        description="Markdown response to be displayed to the user.",
+    )
     confidence: float = Field(
         default=1.0,
         ge=0.0,

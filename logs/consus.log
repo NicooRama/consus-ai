@@ -8298,3 +8298,540 @@ Si necesitas más información sobre alguna de estas pokébolas o Pokémon, ház
 2026-05-14 19:02:27,683 [INFO] consus-ai: API ready
 2026-05-14 19:06:39,645 [INFO] consus-ai: API transcribed audio: Subtítulos realizados por la comunidad de Amara.org
 2026-05-14 19:27:49,684 [INFO] consus-ai: API shutting down
+2026-05-15 17:25:09,913 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:25:09,920 [INFO] consus-ai: Redis cache online
+2026-05-15 17:25:10,366 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:25:10,366 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:25:10,940 [INFO] consus-ai: API ready
+2026-05-15 17:25:14,434 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_nvuPWfPQotANcJ2R7lGCl91n', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:25:17,216 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:25:17,217 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:25:17,223 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:25:17,224 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:25:17,230 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:25:17,248 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:25:17,292 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:25:17,301 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_ucg6HeZRTdPjcAmg5XdTNvDz', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:25:22,693 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},"confidence":1.0,"next_action":"done","errors":[]}', 'content_len': 530, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:27:25,236 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:27:25,242 [INFO] consus-ai: Redis cache online
+2026-05-15 17:27:25,688 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:27:25,688 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:27:26,267 [INFO] consus-ai: API ready
+2026-05-15 17:27:28,849 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_pImS6vIScIR1rEepF5Uc3pPl', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:27:30,162 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:27:30,163 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:27:30,167 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:27:30,167 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:27:30,172 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:27:30,195 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:27:30,240 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:27:30,250 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_V1gN0KeEEsSCC4Ws0kCbWndq', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:27:34,533 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"},"confidence":1.0,"next_action":"done","errors":[]}', 'content_len': 590, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:28:30,746 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:28:30,753 [INFO] consus-ai: Redis cache online
+2026-05-15 17:28:31,237 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:28:31,237 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:28:31,824 [INFO] consus-ai: API ready
+2026-05-15 17:28:37,313 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_oQFt9JhMa6qvbPyzzpWxvdHj', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:28:38,794 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:28:38,795 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:28:38,799 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:28:38,801 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:28:38,805 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:28:38,823 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:28:38,877 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:28:38,888 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_Rq31eGRs6EoLWTJLLH12AeqH', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:28:42,806 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"},"confidence":1.0,"next_action":"done","errors":[]}', 'content_len': 590, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:30:14,614 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:30:14,619 [INFO] consus-ai: Redis cache online
+2026-05-15 17:30:15,070 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:30:15,070 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:30:15,638 [INFO] consus-ai: API ready
+2026-05-15 17:30:19,591 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_Fe3QiCxI59deJhZd6k7zfbnG', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:30:21,777 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:30:21,778 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:30:21,782 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:30:21,783 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:30:21,787 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:30:21,807 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:30:21,856 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:30:21,866 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_NXoNrWivm1C6WwvhPuyfqPVN', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:30:25,551 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': 'Para capturar a **Charmander shiny**, te conviene usar las siguientes pokébolas:\n\n1. **Level Ball**\n   ![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n2. **Repeat Ball**\n   ![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nAmbas son opciones efectivas para aumentar tus posibilidades de captura. ¡Buena suerte!', 'content_len': 309, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:31:38,813 [INFO] consus-ai: API shutting down
+2026-05-15 17:31:41,218 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:31:41,225 [INFO] consus-ai: Redis cache online
+2026-05-15 17:31:41,732 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:31:41,732 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:31:42,291 [INFO] consus-ai: API ready
+2026-05-15 17:31:48,727 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_ZakA8UQoKb0cPrTjscNWyUig', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:31:50,542 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:31:50,543 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:31:50,547 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:31:50,548 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:31:50,552 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:31:50,569 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:31:50,614 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:31:50,624 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_3w7fmiig0UPyBFBs8oW8fTLg', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:31:52,748 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': 'Para capturar a **Charmander shiny**, te conviene usar las siguientes pokébolas:\n\n1. **Level Ball**\n   ![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n2. **Repeat Ball**\n   ![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nAmbas son buenas opciones para aumentar tus posibilidades de captura. ¡Buena suerte!', 'content_len': 306, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:35:48,023 [INFO] consus-ai: API shutting down
+2026-05-15 17:35:52,813 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:35:52,819 [INFO] consus-ai: Redis cache online
+2026-05-15 17:35:53,282 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:35:53,283 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:35:53,844 [INFO] consus-ai: API ready
+2026-05-15 17:35:57,888 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_6BZnwsDpJ0f17XnbY3a1mwCh', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:35:59,518 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:35:59,519 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:35:59,523 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:35:59,524 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:35:59,528 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:35:59,545 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:35:59,591 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:35:59,601 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_wylZItcWDfJxHITgoVYg7sLp', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:36:05,310 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '```json\n{\n  "status": "success",\n  "result": {\n    "name": "charmander",\n    "number": 4,\n    "gender": "male",\n    "variant": "shiny",\n    "form": "charmander",\n    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png",\n    "pokeballs": [\n      {\n        "id": "691bb9c4e6fcb9c632b74829",\n        "name": "Level Ball",\n        "key": "level-ball",\n        "image": "https://i.imgur.com/rJhTvoD.png"\n      },\n      {\n        "id": "691bb977e6fcb9c632b747f9",\n        "name": "Repeat Ball",\n        "key": "repeat-ball",\n        "image": "https://i.imgur.com/RqSOGo6.png"\n      }\n    ],\n    "markdown": "**charmander** - 4 charmander shiny Level Ball"\n  }\n}\n```', 'content_len': 725, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:38:43,890 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:38:43,896 [INFO] consus-ai: Redis cache online
+2026-05-15 17:38:44,329 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:38:44,330 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:38:44,899 [INFO] consus-ai: API ready
+2026-05-15 17:38:58,244 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_cu3a9D0inUZezVPdZZcF6Ysp', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:38:59,832 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:38:59,833 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:38:59,837 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:38:59,839 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:38:59,842 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:38:59,865 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:38:59,913 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:38:59,926 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_KdESvVZRz1jWzywe5eGDGCLH', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:39:02,358 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': 'Para capturar a **Charmander shiny**, te conviene usar las siguientes pokébolas:\n\n1. **Level Ball**\n   ![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n2. **Repeat Ball**\n   ![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nEstas son las mejores opciones para aumentar tus posibilidades de captura. ¡Buena suerte!', 'content_len': 311, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:41:10,900 [INFO] consus-ai: API shutting down
+2026-05-15 17:41:13,249 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:41:13,255 [INFO] consus-ai: Redis cache online
+2026-05-15 17:41:13,698 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:41:13,699 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:41:14,246 [INFO] consus-ai: API ready
+2026-05-15 17:41:22,395 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_lqWtTi37TWOBJKxemxRc6psC', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:41:23,934 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:41:23,935 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:41:23,939 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:41:23,939 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:41:23,943 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:41:23,959 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:41:24,003 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:41:24,013 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_NZvFnEBDCxoYj6sqJb2HAq0C', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:41:26,405 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":{"pokemon":"charmander shiny","best_pokeballs":[{"name":"Level Ball","image":"https://i.imgur.com/rJhTvoD.png"},{"name":"Repeat Ball","image":"https://i.imgur.com/RqSOGo6.png"}]}}', 'content_len': 208, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:43:05,613 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:43:05,618 [INFO] consus-ai: Redis cache online
+2026-05-15 17:43:06,043 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:43:06,044 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:43:06,594 [INFO] consus-ai: API ready
+2026-05-15 17:43:13,502 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_jRTUR6wY0LvocvbLpyn7WWBk', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:43:15,374 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:43:15,375 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:43:15,380 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:43:15,381 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:43:15,384 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:43:15,400 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:43:15,445 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:43:15,454 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_pzfrwdlPq6h6SmLdkfD4saeJ', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:43:19,327 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"status":"success","result":{"pokemon":"charmander shiny","recommended_pokeballs":[{"name":"Level Ball","image":"https://i.imgur.com/rJhTvoD.png"},{"name":"Repeat Ball","image":"https://i.imgur.com/RqSOGo6.png"}],"image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","markdown":"**Charmander Shiny** - 4\\n\\n### Pokébolas recomendadas:\\n- ![Level Ball](https://i.imgur.com/rJhTvoD.png) **Level Ball**\\n- ![Repeat Ball](https://i.imgur.com/RqSOGo6.png) **Repeat Ball**"}}', 'content_len': 534, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:46:58,256 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:46:58,262 [INFO] consus-ai: Redis cache online
+2026-05-15 17:46:58,741 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:46:58,742 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:47:21,395 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:47:21,400 [INFO] consus-ai: Redis cache online
+2026-05-15 17:47:21,838 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:47:21,838 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:50:20,655 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:50:20,660 [INFO] consus-ai: Redis cache online
+2026-05-15 17:50:21,119 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:50:21,120 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:50:50,469 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:50:50,475 [INFO] consus-ai: Redis cache online
+2026-05-15 17:50:50,924 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:50:50,924 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:50:51,511 [INFO] consus-ai: API ready
+2026-05-15 17:50:55,496 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_jlG9ZIzMdMkveWEWcO7qvaw2', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:50:57,281 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:50:57,282 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:50:57,287 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:50:57,288 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:50:57,292 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:50:57,308 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:50:57,357 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:50:57,368 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_pDhSPRur58j2eIbiB4I2IOVk', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:51:01,769 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'PokemonAgentResponse': Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+pokemon_pokeballs_response
+  Field required [type=missing, input_value={'status': 'success', 're...der shiny Level Ball'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 98, in _parse_with_schema
+    return adapter.validate_python(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\type_adapter.py", line 441, in validate_python
+    return self.validator.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        object,
+        ^^^^^^^
+    ...<6 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for PokemonAgentResponse
+pokemon_pokeballs_response
+  Field required [type=missing, input_value={'status': 'success', 're...der shiny Level Ball'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1060, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 420, in parse
+    return _parse_with_schema(self.schema, self.schema_kind, data)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 102, in _parse_with_schema
+    raise ValueError(msg) from e
+ValueError: Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+pokemon_pokeballs_response
+  Field required [type=missing, input_value={'status': 'success', 're...der shiny Level Ball'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 141, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+    ...<51 lines>...
+            yield {"type": "token", "text": content}
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3181, in astream
+    async for _ in runner.atick(
+    ...<16 lines>...
+            yield o
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 410, in atick
+    _panic_or_proceed(
+    ~~~~~~~~~~~~~~~~~^
+        futures.done.union(f for f, t in futures.items() if t is not None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout_exc_cls=asyncio.TimeoutError,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        panic=reraise,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 520, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 242, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 705, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step.ainvoke(input, config, **kwargs), context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 464, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 115, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3535, in ainvoke
+    async for chunk in self.astream(
+    ...<29 lines>...
+            chunks.append(chunk)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3181, in astream
+    async for _ in runner.atick(
+    ...<16 lines>...
+            yield o
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+    ...<15 lines>...
+    )
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 242, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 705, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step.ainvoke(input, config, **kwargs), context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1365, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1342, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1066, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'PokemonAgentResponse': Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+pokemon_pokeballs_response
+  Field required [type=missing, input_value={'status': 'success', 're...der shiny Level Ball'}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+During task with name 'model' and id 'cc17b668-f039-421d-e9ac-c6e4a9262c73'
+During task with name 'poke_collection' and id '698f84a3-cf60-f8dc-34b8-02c61fc182c3'
+2026-05-15 17:52:20,545 [INFO] consus-ai: API shutting down
+2026-05-15 17:52:22,866 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:52:22,872 [INFO] consus-ai: Redis cache online
+2026-05-15 17:52:23,331 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:52:23,331 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:52:23,884 [INFO] consus-ai: API ready
+2026-05-15 17:52:27,712 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_2kA9A7zfNTOIcF8CmrWi7dYX', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:52:29,175 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:52:29,176 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:52:29,181 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:52:29,186 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:52:29,191 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:52:29,203 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:52:29,255 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:52:29,267 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_qNcYv9hrpf7jY5FNQdtqaAqi', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:52:33,482 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}]}', 'content_len': 545, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:53:35,541 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:53:35,549 [INFO] consus-ai: Redis cache online
+2026-05-15 17:53:36,044 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:53:36,044 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:53:36,632 [INFO] consus-ai: API ready
+2026-05-15 17:54:03,921 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_lKEoziJhCuj40LahGrKAHz7E', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:54:06,237 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:54:06,238 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:54:06,242 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:54:06,242 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:54:06,247 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:54:06,266 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:54:06,311 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:54:06,321 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_lBqkS0caQ6oN5uf8s7U7XRVy', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:54:12,551 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"Para capturar a **Charmander shiny**, te conviene usar las siguientes pokébolas:\\n\\n1. **Level Ball**  \\n   ![Level Ball](https://i.imgur.com/rJhTvoD.png)\\n\\n2. **Repeat Ball**  \\n   ![Repeat Ball](https://i.imgur.com/RqSOGo6.png)"}', 'content_len': 798, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:57:30,807 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:57:30,813 [INFO] consus-ai: Redis cache online
+2026-05-15 17:57:31,256 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:57:31,256 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:57:31,833 [INFO] consus-ai: API ready
+2026-05-15 17:57:37,727 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_S8QlJhpXc4wwHqy13PUeDHTt', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:57:38,791 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:57:38,793 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:57:38,797 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:57:38,797 [INFO] poke-collection-ai: Cache MISS — fetching pokemon pokeballs from API
+2026-05-15 17:57:38,798 [INFO] poke-collection-ai: Cache MISS — fetching pokeballs from API
+2026-05-15 17:57:38,799 [INFO] poke-collection-ai: Cache MISS — fetching pokemons from API
+2026-05-15 17:57:38,908 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-15 17:57:39,353 [INFO] poke-collection-ai: Fetched 2367 pokemon pokeballs
+2026-05-15 17:57:39,510 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-15 17:57:39,515 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:57:39,524 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_OB5lJHOoF0fKAaYbgMgYOXRw', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:57:45,754 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"**charmander** - 4 charmander shiny Level Ball"}', 'content_len': 614, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:59:16,894 [INFO] consus-ai: API shutting down
+2026-05-15 17:59:19,361 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 17:59:19,366 [INFO] consus-ai: Redis cache online
+2026-05-15 17:59:19,884 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 17:59:19,884 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 17:59:20,477 [INFO] consus-ai: API ready
+2026-05-15 17:59:37,924 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_ndBv7t991q74AvZX9iTW3Kry', 'name': 'transfer_to_poke_collection'}
+2026-05-15 17:59:39,307 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 17:59:39,308 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 17:59:39,312 [INFO] consus-ai: Redis cache connected
+2026-05-15 17:59:39,314 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 17:59:39,317 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 17:59:39,333 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 17:59:39,383 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 17:59:39,394 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_TRwtqPhuWHE7bnJf0ltF7CFY', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 17:59:44,194 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"**charmander** - 4 charmander shiny Level Ball"}', 'content_len': 614, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:01:19,147 [INFO] consus-ai: API shutting down
+2026-05-15 18:01:21,261 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 18:01:21,267 [INFO] consus-ai: Redis cache online
+2026-05-15 18:01:21,697 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 18:01:21,698 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 18:01:22,263 [INFO] consus-ai: API ready
+2026-05-15 18:01:26,280 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_DI0i49Zgfm04QX1cGZqFG1fI', 'name': 'transfer_to_poke_collection'}
+2026-05-15 18:01:27,893 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:01:27,894 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 18:01:27,898 [INFO] consus-ai: Redis cache connected
+2026-05-15 18:01:27,899 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 18:01:27,903 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 18:01:27,921 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 18:01:27,972 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 18:01:27,982 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_lFBtayWpu0s3uEN7tRQqTmL4', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 18:01:33,191 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"**charmander** - 4 charmander shiny Level Ball"}', 'content_len': 614, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:02:54,468 [INFO] consus-ai: API shutting down
+2026-05-15 18:02:57,596 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 18:02:57,601 [INFO] consus-ai: Redis cache online
+2026-05-15 18:02:58,053 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 18:02:58,053 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 18:02:58,604 [INFO] consus-ai: API ready
+2026-05-15 18:03:08,672 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_BptrtGYeOYkX06dLFabWoUkt', 'name': 'transfer_to_poke_collection'}
+2026-05-15 18:03:10,502 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:03:10,503 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 18:03:10,507 [INFO] consus-ai: Redis cache connected
+2026-05-15 18:03:10,507 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 18:03:10,511 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 18:03:10,527 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 18:03:10,571 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 18:03:10,581 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_ybjaDcR0ZS2jggKpEBMesdjo', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 18:03:16,084 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"**charmander** - 4 charmander shiny Level Ball"}', 'content_len': 614, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:05:31,402 [INFO] consus-ai: API shutting down
+2026-05-15 18:05:33,865 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 18:05:33,870 [INFO] consus-ai: Redis cache online
+2026-05-15 18:05:34,332 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 18:05:34,332 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 18:05:34,867 [INFO] consus-ai: API ready
+2026-05-15 18:05:40,179 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_mQLf7vtjpKKuOKivNiw9rKw1', 'name': 'transfer_to_poke_collection'}
+2026-05-15 18:05:41,562 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:05:41,563 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 18:05:41,567 [INFO] consus-ai: Redis cache connected
+2026-05-15 18:05:41,568 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 18:05:41,571 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 18:05:41,587 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 18:05:41,630 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 18:05:41,638 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)], markdown='**charmander** - 4 charmander shiny Level Ball')]", 'content_len': 548, 'tool_calls': [], 'tool_call_id': 'call_AERLNIQAmTmgQQmwD2lrcQo9', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 18:05:47,425 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"pokemon_pokeballs_response":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"_id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"_id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}],"markdown":"**charmander** - 4 charmander shiny Level Ball"}],"markdown_response":"**charmander** - 4 charmander shiny Level Ball"}', 'content_len': 614, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:07:12,023 [INFO] consus-ai: API shutting down
+2026-05-15 18:07:14,709 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-15 18:07:14,714 [INFO] consus-ai: Redis cache online
+2026-05-15 18:07:15,159 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-15 18:07:15,159 [INFO] consus-ai: Building supervisor agent...
+2026-05-15 18:07:15,825 [INFO] consus-ai: API ready
+2026-05-15 18:07:18,869 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_X9XEU6vWUxtzCiUPWEnwZeeO', 'name': 'transfer_to_poke_collection'}
+2026-05-15 18:07:20,728 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:07:20,728 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 18:07:20,733 [INFO] consus-ai: Redis cache connected
+2026-05-15 18:07:20,734 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 18:07:20,738 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 18:07:20,755 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 18:07:20,797 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 18:07:20,806 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': '[PokemonPokeballsResponse(name=\'charmander\', number=4, gender=\'male\', variant=\'shiny\', form=\'charmander\', image=\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png\', pokeballs=[Pokeball(id=\'691bb9c4e6fcb9c632b74829\', name=\'Level Ball\', key=\'level-ball\', image=\'https://i.imgur.com/rJhTvoD.png\', __v=0), Pokeball(id=\'691bb977e6fcb9c632b747f9\', name=\'Repeat Ball\', key=\'repeat-ball\', image=\'https://i.imgur.com/RqSOGo6.png\', __v=0)], markdown=\'\\n        <div style="display:block; width:fit-content; border: 1px solid gray; padding: 8px; border-radius: 8px">\\n            <p  style="display:block; text-align:center; margin-bottom: 4px; font-weight: 500">charmander<p>\\n            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/mas', 'content_len': 1212, 'tool_calls': [], 'tool_call_id': 'call_RuWUHjteFK3K2i27JPuTOi1k', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 18:08:30,580 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=8 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_plmFvG3GoJoY615JIH0pTi5H', 'name': 'transfer_to_poke_collection'}
+2026-05-15 18:08:32,159 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=9 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-15 18:08:32,160 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-15 18:08:32,163 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-15 18:08:32,166 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-15 18:08:32,182 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-15 18:08:32,200 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-15 18:08:32,212 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=10 last={'type': 'ToolMessage', 'content_preview': '[PokemonPokeballsResponse(name=\'charmander\', number=4, gender=\'male\', variant=\'shiny\', form=\'charmander\', image=\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png\', pokeballs=[Pokeball(id=\'691bb9c4e6fcb9c632b74829\', name=\'Level Ball\', key=\'level-ball\', image=\'https://i.imgur.com/rJhTvoD.png\', __v=0), Pokeball(id=\'691bb977e6fcb9c632b747f9\', name=\'Repeat Ball\', key=\'repeat-ball\', image=\'https://i.imgur.com/RqSOGo6.png\', __v=0)], markdown=\'\\n        <div style="display:block; width:fit-content; border: 1px solid gray; padding: 8px; border-radius: 8px">\\n            <p  style="display:block; text-align:center; margin-bottom: 4px; font-weight: 500">charmander<p>\\n            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/mas', 'content_len': 1212, 'tool_calls': [], 'tool_call_id': 'call_SSDnabtRKhFejmPHWZ10CUSl', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-15 18:08:42,976 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'PokemonAgentResponse': Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+markdown_response
+  Field required [type=missing, input_value={'pokemon_pokeballs_respo...    </div>\n        '}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 98, in _parse_with_schema
+    return adapter.validate_python(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\type_adapter.py", line 441, in validate_python
+    return self.validator.validate_python(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        object,
+        ^^^^^^^
+    ...<6 lines>...
+        by_name=by_name,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for PokemonAgentResponse
+markdown_response
+  Field required [type=missing, input_value={'pokemon_pokeballs_respo...    </div>\n        '}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1060, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 420, in parse
+    return _parse_with_schema(self.schema, self.schema_kind, data)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 102, in _parse_with_schema
+    raise ValueError(msg) from e
+ValueError: Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+markdown_response
+  Field required [type=missing, input_value={'pokemon_pokeballs_respo...    </div>\n        '}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 141, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+    ...<51 lines>...
+            yield {"type": "token", "text": content}
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3181, in astream
+    async for _ in runner.atick(
+    ...<16 lines>...
+            yield o
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 410, in atick
+    _panic_or_proceed(
+    ~~~~~~~~~~~~~~~~~^
+        futures.done.union(f for f, t in futures.items() if t is not None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        timeout_exc_cls=asyncio.TimeoutError,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        panic=reraise,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 520, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 242, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 705, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step.ainvoke(input, config, **kwargs), context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 464, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 115, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3535, in ainvoke
+    async for chunk in self.astream(
+    ...<29 lines>...
+            chunks.append(chunk)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3181, in astream
+    async for _ in runner.atick(
+    ...<16 lines>...
+            yield o
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 304, in atick
+    await arun_with_retry(
+    ...<15 lines>...
+    )
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 242, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 705, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        step.ainvoke(input, config, **kwargs), context=context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 473, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1365, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1342, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1066, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'PokemonAgentResponse': Failed to parse data to PokemonAgentResponse: 1 validation error for PokemonAgentResponse
+markdown_response
+  Field required [type=missing, input_value={'pokemon_pokeballs_respo...    </div>\n        '}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+During task with name 'model' and id '47327c32-6798-7abf-ff31-f0689880feb4'
+During task with name 'poke_collection' and id '018272ee-7283-c719-10c1-0a9fc88c044b'
+2026-05-15 18:09:40,912 [INFO] consus-ai: API shutting down

@@ -24,7 +24,22 @@ console = Console()
 
 
 modes = {
-    "markdown": "Responde usando markdown",
+    "markdown": """**RESPONDE USANDO MARKDOWN**.
+
+REGLA ABSOLUTA E INNEGOCIABLE:
+- La respuesta del subagente SIEMPRE contiene un campo `markdown_response` (puede estar en la raíz del JSON o dentro de `result`).
+- Tu ÚNICA tarea es copiar TEXTUALMENTE el contenido de `markdown_response` y devolverlo al usuario como respuesta final.
+- NO reescribas, NO resumas, NO traduzcas, NO reformatees, NO agregues introducciones ni cierres, NO cambies el orden de los elementos, NO inventes nada.
+- Copia EXACTAMENTE byte por byte el valor de `markdown_response`. Es un copy-paste literal.
+
+PROHIBIDO TERMINANTEMENTE:
+- Generar tu propio markdown a partir de los datos del subagente.
+- Decir cosas como "Aquí tienes…", "He listado…", "Estos son tus…", etc. seguido del contenido.
+- Omitir, agregar o reordenar líneas, emojis, encabezados, listas o cualquier carácter presente en `markdown_response`.
+- Responder con cualquier otra cosa que no sea el valor literal de `markdown_response`.
+
+Si por algún motivo el subagente NO devolvió un campo `markdown_response`, recién entonces (y solo entonces) podés construir vos la respuesta en markdown a partir de la información del subagente.
+""",
     "voice": """
 Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
 Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:

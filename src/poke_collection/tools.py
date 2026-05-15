@@ -8,19 +8,11 @@ from typing import Any, List, Literal, Optional, Tuple
 from langchain_core.tools import tool
 
 from poke_collection.service import PokeCollectionService
-from poke_collection.models import Pokemon, PokemonPokeballs, PokemonForm, Pokeball
-from pydantic import BaseModel
+from poke_collection.models import Pokemon, PokemonPokeballs, PokemonForm, Pokeball, PokemonPokeballsResponse
 
 logger = logging.getLogger("poke-collection-ai")
 
-class PokemonPokeballsResponse(BaseModel):
-    name: str
-    number: int
-    gender: Optional[Literal["male", "female"]] = None
-    variant: Literal["normal", "shiny"]
-    form: str
-    image: str
-    pokeballs: List[Pokeball]
+
     
 
 class PokeCollectionToolkit:
@@ -28,6 +20,17 @@ class PokeCollectionToolkit:
 
     def __init__(self, service: PokeCollectionService):
         self.service = service
+
+    def _build_pokemon_pokeballs_html(self, response: PokemonPokeballsResponse) -> str:
+        return f"""
+        <div style="display:block; width:fit-content; border: 1px solid gray; padding: 8px; border-radius: 8px">
+            <p  style="display:block; text-align:center; margin-bottom: 4px; font-weight: 500">{response.name}<p>
+            <img src="{response.image}" style="width:120px;display:block; margin-bottom: 4px">
+            <div style="display:block; margin:0 auto; text-align:center">
+                {"".join(f'<img src="{pb.image}" style="width:30px;margin-right:4px;">' for pb in response.pokeballs)}
+            </div>
+        </div>
+        """
 
     async def _build_pokemon_pokeballs_response(
         self,
@@ -64,7 +67,7 @@ class PokeCollectionToolkit:
                 continue
             image = (pokemon.image.shiny if variant == "shiny" else pokemon.image.normal) or ""
             resolved_pokeballs = [pokeball_by_key[k] for k in match.pokeballKeys if k in pokeball_by_key]
-            result.append(PokemonPokeballsResponse(
+            pokemon_pokeballs_response = PokemonPokeballsResponse(
                 name=pokemon.name,
                 number=pokemon.number,
                 gender=match.gender,
@@ -72,7 +75,10 @@ class PokeCollectionToolkit:
                 form=match.formName or "",
                 image=image,
                 pokeballs=resolved_pokeballs,
-            ))
+                markdown="",
+            )
+            pokemon_pokeballs_response.markdown = self._build_pokemon_pokeballs_html(pokemon_pokeballs_response)
+            result.append(pokemon_pokeballs_response)
         return result
 
     def get_tools(self):
