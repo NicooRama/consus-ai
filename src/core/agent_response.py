@@ -1,6 +1,6 @@
 from typing import Any, List, Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class AgentError(BaseModel):
@@ -43,3 +43,8 @@ class AgentResponse(BaseModel):
         default_factory=list,
         description="Empty when status != 'error'; otherwise the structured error list.",
     )
+
+    @field_validator("errors", mode="before")
+    @classmethod
+    def _coerce_errors(cls, v):
+        return [] if v is None else v

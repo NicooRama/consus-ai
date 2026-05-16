@@ -8298,3 +8298,133 @@ Si necesitas más información sobre alguna de estas pokébolas o Pokémon, ház
 2026-05-14 19:02:27,683 [INFO] consus-ai: API ready
 2026-05-14 19:06:39,645 [INFO] consus-ai: API transcribed audio: Subtítulos realizados por la comunidad de Amara.org
 2026-05-14 19:27:49,684 [INFO] consus-ai: API shutting down
+2026-05-15 22:01:52,954 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:01:52,954 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:01:52,954 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:01:55,264 [INFO] consus-ai: [finance] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:01:55,264 [INFO] consus-ai: [finance] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:01:55,264 [INFO] consus-ai: [finance] tool_result finance → Transferring back to supervisor
+2026-05-15 22:01:55,264 [INFO] consus-ai: [finance] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:01:57,799 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 pesos en efectivo. ¿Deseas proceder?
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 pesos en efectivo. ¿Deseas proceder?
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] assistant → si
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:02:05,921 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:02:07,118 [INFO] finance-ai: [tool:get_current_time] returning 2026-05-15 22:02
+2026-05-15 22:02:09,227 [INFO] consus-ai: [finance] tool_result finance → {"status":"needs_clarification","result":{"receive_amount":1000,"receive_type":"cash_ars","time":"22:02","name":null,"mail":null,"phone":null},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:02:09,227 [INFO] consus-ai: [finance] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:02:09,227 [INFO] consus-ai: [finance] tool_result finance → Transferring back to supervisor
+2026-05-15 22:02:09,227 [INFO] consus-ai: [finance] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 pesos en efectivo. ¿Deseas proceder?
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] assistant → si
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":{"receive_amount":1000,"receive_type":"cash_ars","time":"22:02","name":null,"mail":null,"phone":null},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:02:11,260 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:02:11,261 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu pedido para retirar 1000 pesos en efectivo ha sido confirmado.
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 pesos en efectivo. ¿Deseas proceder?
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] assistant → si
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":{"receive_amount":1000,"receive_type":"cash_ars","time":"22:02","name":null,"mail":null,"phone":null},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu pedido para retirar 1000 pesos en efectivo ha sido confirmado.
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 dolares en efectivo, en una hora
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:49,766 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:50,768 [INFO] finance-ai: [tool:get_current_time] returning 2026-05-15 22:04
+2026-05-15 22:04:52,125 [INFO] consus-ai: [finance] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:52,125 [INFO] consus-ai: [finance] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:52,125 [INFO] consus-ai: [finance] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:52,125 [INFO] consus-ai: [finance] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 pesos
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 pesos en efectivo. ¿Deseas proceder?
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] assistant → si
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":{"receive_amount":1000,"receive_type":"cash_ars","time":"22:02","name":null,"mail":null,"phone":null},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result supervisor → Tu pedido para retirar 1000 pesos en efectivo ha sido confirmado.
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 dolares en efectivo, en una hora
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:04:53,672 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para retirar 1000 dólares en efectivo en una hora. ¿Deseas proceder?
+2026-05-15 22:06:11,590 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 dolares en efectivo, en una hora
+2026-05-15 22:06:11,590 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:06:11,590 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:08:41,822 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 dolares en efectivo en una hora
+2026-05-15 22:08:41,822 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:08:41,822 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:08:43,264 [INFO] finance-ai: [tool:get_current_time] returning 2026-05-15 22:08
+2026-05-15 22:08:44,589 [INFO] consus-ai: [finance] tool_result finance → {"status":"needs_clarification","result":null,"confidence":0.9,"next_action":"done","errors":[]}
+2026-05-15 22:08:44,589 [INFO] consus-ai: [finance] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:08:44,589 [INFO] consus-ai: [finance] tool_result finance → Transferring back to supervisor
+2026-05-15 22:08:44,589 [INFO] consus-ai: [finance] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] assistant → quiero retirar 1000 dolares en efectivo en una hora
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":null,"confidence":0.9,"next_action":"done","errors":[]}
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:08:45,837 [INFO] consus-ai: [supervisor] tool_result supervisor → Necesito que confirmes el pedido para cambiar 1000 USDT a dólares en efectivo. ¿Deseas proceder?
+2026-05-15 22:13:58,436 [INFO] consus-ai: [supervisor] assistant → necesito que hagas un pedido de 1000 dolares en una hora
+2026-05-15 22:13:58,436 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:13:58,436 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:13:59,414 [INFO] finance-ai: [tool:get_current_time] returning 2026-05-15 22:13
+2026-05-15 22:14:01,597 [INFO] consus-ai: [finance] tool_result finance → {"status":"needs_clarification","result":{"confirmation_message":"Vas a retirar 1000 USDT en dólares en efectivo a las 23:13. ¿Confirmás el pedido?","time":"23:13","receive_amount":1000,"receive_type":"cash_usd"},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:14:01,597 [INFO] consus-ai: [finance] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:14:01,598 [INFO] consus-ai: [finance] tool_result finance → Transferring back to supervisor
+2026-05-15 22:14:01,598 [INFO] consus-ai: [finance] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] assistant → necesito que hagas un pedido de 1000 dolares en una hora
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_call → transfer_to_finance({})
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_result transfer_to_finance → Successfully transferred to finance
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_result finance → {"status":"needs_clarification","result":{"confirmation_message":"Vas a retirar 1000 USDT en dólares en efectivo a las 23:13. ¿Confirmás el pedido?","time":"23:13","receive_amount":1000,"receive_type":"cash_usd"},"confidence":1.0,"next_action":"done","errors":[]}
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_call → transfer_back_to_supervisor({})
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_result finance → Transferring back to supervisor
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_result transfer_back_to_supervisor → Successfully transferred back to supervisor
+2026-05-15 22:14:02,714 [INFO] consus-ai: [supervisor] tool_result supervisor → Vas a retirar 1000 USDT en dólares en efectivo a las 23:13. ¿Confirmás el pedido?
