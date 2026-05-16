@@ -11,17 +11,27 @@ from core.langfuse_client import get_langfuse_handler
 from core.usage_tracker import TokenUsageTracker
 from finance.tools import FinanceToolkit
 from finance.service import FinanceService
+from finance.mock_service import MockFinanceService
 
 logger = logging.getLogger("finance-ai")
 console = Console()
 
 
-async def validate_service_status():
-    console.print("Validando servicio de finanzas (velc)...")
-    response = await FinanceService(
+def _build_service():
+    if config.finance.get("mock"):
+        return MockFinanceService()
+    return FinanceService(
         base_url=config.finance['base_url'],
         api_key=config.finance['api_key'],
-    ).health_check()
+    )
+
+
+async def validate_service_status():
+    if config.finance.get("mock"):
+        console.print("[yellow]Finance service: MOCK mode[/yellow]")
+        return
+    console.print("Validando servicio de finanzas (velc)...")
+    response = await _build_service().health_check()
 
     if response:
         console.print("[green]Velc service is available[/green]")
@@ -46,9 +56,7 @@ async def finance_agent():
 
     agent = create_agent(
         model=llm,
-        tools=FinanceToolkit(
-            FinanceService(base_url=config.finance['base_url'], api_key=config.finance['api_key'])
-        ).get_tools(),
+        tools=FinanceToolkit(_build_service()).get_tools(),
         system_prompt="""Eres el asistente de finanzas del usuario. Gestionás pedidos de plata (cambios de moneda) y la facturación.
 
 OPERACIÓN DISPONIBLE: SOLICITAR UN PEDIDO DE CAMBIO
