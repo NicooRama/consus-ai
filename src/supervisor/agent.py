@@ -18,6 +18,7 @@ from core.supervisor_run import run_supervisor
 from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
+from finance.agent import finance_agent
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -52,6 +53,7 @@ async def supervisor_agent(response_mode="markdown"):
     sub_agents = [
         await stockear_agent(),
         await poke_collection_agent(),
+        await finance_agent(),
         # await ventas_agent(),
         # await compras_agent(),
     ]
@@ -84,7 +86,16 @@ AGENTES DISPONIBLES
         * "¿Qué pokébolas usé para mis charmander?"
         * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, etc.) o de pokébolas.
     - PROHIBIDO
-        * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.    
+        * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.
+- finance: gestiona los pedidos de plata (cambios de moneda) y la facturación del usuario. Hoy soporta pedidos de cambio USDT → ARS en efectivo y USDT → USD en efectivo, con confirmación humana antes de ejecutar.
+    - DELEGA SIEMPRE cualquier consulta sobre:
+        * Pedidos de cambio de moneda (USDT a pesos, USDT a dólares, cuevas, "pasar plata", "cambiar").
+        * Facturación del usuario.
+    - Ejemplos que SIEMPRE van a finance:
+        * "quiero cambiar 100 USDT a pesos en efectivo a las 15:30"
+        * "pasame 200 USDT a dólares cash"
+        * "necesito hacer un pedido de plata"
+        * "armame un cambio de USDT a ARS para dentro de una hora"
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.

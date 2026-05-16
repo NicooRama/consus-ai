@@ -1,0 +1,15 @@
+import logging
+
+from __AGENT_NAME__.service import __AGENT_CLASS_NAME__Service
+
+logger = logging.getLogger("__AGENT_NAME__-ai")
+
+
+class __AGENT_CLASS_NAME__Toolkit:
+    service: __AGENT_CLASS_NAME__Service
+
+    def __init__(self, service: __AGENT_CLASS_NAME__Service):
+        self.service = service
+
+    def get_tools(self):
+        return []

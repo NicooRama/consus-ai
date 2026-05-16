@@ -1,0 +1,51 @@
+import logging
+
+from langchain_openai import ChatOpenAI
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+from rich.console import Console
+
+from core.config import config
+from core.agent_response import AgentResponse
+from core.langfuse_client import get_langfuse_handler
+from core.usage_tracker import TokenUsageTracker
+from __AGENT_NAME__.tools import __AGENT_CLASS_NAME__Toolkit
+from __AGENT_NAME__.service import __AGENT_CLASS_NAME__Service
+
+logger = logging.getLogger("__AGENT_NAME__-ai")
+console = Console()
+
+
+async def __AGENT_NAME___agent():
+    callbacks = [TokenUsageTracker("__AGENT_NAME__")]
+    langfuse_handler = get_langfuse_handler()
+    if langfuse_handler is not None:
+        callbacks.append(langfuse_handler)
+
+    llm = ChatOpenAI(
+        model=config.openai_model,
+        api_key=config.openai_api_key,
+        temperature=0,
+        model_kwargs={"parallel_tool_calls": False},
+        callbacks=callbacks,
+    )
+
+    agent = create_agent(
+        model=llm,
+        tools=__AGENT_CLASS_NAME__Toolkit(__AGENT_CLASS_NAME__Service()).get_tools(),
+        system_prompt="""__AGENT_DESCRIPTION__
+
+FORMATO DE RESPUESTA (obligatorio)
+Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
+- status: "success" | "error" | "needs_clarification"
+- result: payload del dominio tal cual lo devolvieron las tools (o null).
+- confidence: 0.0–1.0.
+- next_action: "done" | "escalate" | "retry".
+- errors: vacío salvo status="error".
+""",
+        name="__AGENT_NAME__",
+        response_format=AgentResponse,
+        checkpointer=InMemorySaver(),
+    ).with_config({"recursion_limit": config.agent["recursion_limit"]})
+
+    return agent
