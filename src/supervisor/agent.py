@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from langchain_openai import ChatOpenAI
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph_supervisor import create_supervisor
 from rich.console import Console
@@ -18,6 +19,7 @@ from core.supervisor_run import run_supervisor
 from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
+from finance.agent import finance_agent
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -34,7 +36,7 @@ Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar si
 """
 }
 
-async def supervisor_agent(response_mode="markdown"):
+async def supervisor_agent(response_mode="markdown", checkpointer: BaseCheckpointSaver | None = None):
     callbacks = [TokenUsageTracker("supervisor")]
     langfuse_handler = get_langfuse_handler()
     if langfuse_handler is not None:
@@ -52,6 +54,7 @@ async def supervisor_agent(response_mode="markdown"):
     sub_agents = [
         await stockear_agent(),
         await poke_collection_agent(),
+        await finance_agent(),
         # await ventas_agent(),
         # await compras_agent(),
     ]
@@ -84,7 +87,16 @@ AGENTES DISPONIBLES
         * "¿Qué pokébolas usé para mis charmander?"
         * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, etc.) o de pokébolas.
     - PROHIBIDO
-        * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.    
+        * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.
+- finance: gestiona los pedidos de plata (cambios de moneda) y la facturación del usuario. Hoy soporta pedidos de cambio USDT → ARS en efectivo y USDT → USD en efectivo, con confirmación humana antes de ejecutar.
+    - DELEGA SIEMPRE cualquier consulta sobre:
+        * Pedidos de cambio de moneda (USDT a pesos, USDT a dólares, cuevas, "pasar plata", "cambiar").
+        * Facturación del usuario.
+    - Ejemplos que SIEMPRE van a finance:
+        * "quiero cambiar 100 USDT a pesos en efectivo a las 15:30"
+        * "pasame 200 USDT a dólares cash"
+        * "necesito hacer un pedido de plata"
+        * "armame un cambio de USDT a ARS para dentro de una hora"
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
@@ -106,6 +118,7 @@ FORMATO DE LA RESPUESTA FINAL
     * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" o "Tu pikachu shiny quedó asociado a una ultraball").
     * Si el agente devolvió un número → mostrá el número con contexto.
     * Si el agente recomendó una pokébola → indicá EXACTAMENTE qué pokébola (ej: "Una ultraball" en vez de "te recomendé una pokébola") y la variante del Pokemon (normal o shiny).
+    * Si finance pide confirmación (status="needs_clarification") y trae `result.confirmation_message` → MOSTRÁ ESE STRING VERBATIM. No lo reescribas, no le quites la hora, no lo abrevies. La hora de retiro (HH:mm) es OBLIGATORIA en la respuesta al usuario.
 - Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
 - No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
 
@@ -119,7 +132,7 @@ FORMATO DE LA RESPUESTA FINAL
         name="supervisor",
     )
 
-    return workflow.compile(checkpointer=InMemorySaver())
+    return workflow.compile(checkpointer=checkpointer or InMemorySaver())
 
 
 def print_response(final_message):

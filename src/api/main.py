@@ -12,8 +12,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes import router as chat_router
 from core.cache import check_redis
+from core.checkpointer import build_checkpointer
 from core.config import config
 from core.langfuse_client import flush as langfuse_flush, startup_check as langfuse_startup_check
+from core.mongo import check_mongo, close_mongo
 from stockear.service import StockearService
 from supervisor.agent import supervisor_agent
 
@@ -40,14 +42,31 @@ async def lifespan(app: FastAPI):
         logger.info("Redis cache online")
     elif config.redis["url"]:
         logger.warning("Redis configured but unreachable — running without cache")
+    logger.info("Checking MongoDB...")
+    mongo_alive = await check_mongo()
+    app.state.mongo_alive = mongo_alive
+    if mongo_alive:
+        logger.info("MongoDB online")
+    elif config.mongo["url"]:
+        logger.warning("MongoDB configured but unreachable — running without persistence")
     langfuse_status = langfuse_startup_check()
     logger.info("Langfuse: %s", langfuse_status)
     logger.info("Building supervisor agent...")
-    app.state.supervisor = await supervisor_agent(response_mode="markdown")
+    checkpointer, mongo_checkpoint_client = build_checkpointer()
+    app.state.mongo_checkpoint_client = mongo_checkpoint_client
+    app.state.supervisor = await supervisor_agent(
+        response_mode="markdown", checkpointer=checkpointer
+    )
     logger.info("API ready")
     yield
     logger.info("API shutting down")
     langfuse_flush()
+    await close_mongo()
+    if mongo_checkpoint_client is not None:
+        try:
+            mongo_checkpoint_client.close()
+        except Exception as e:
+            logger.warning("Mongo checkpoint client close failed: %s", e)
 
 
 app = FastAPI(
@@ -108,6 +127,12 @@ async def health(
     else:
         redis_status = "alive" if await check_redis() else "unreachable"
 
+    # Mongo is optional; same treatment as Redis.
+    if not config.mongo["url"]:
+        mongo_status = "disabled"
+    else:
+        mongo_status = "alive" if await check_mongo() else "unreachable"
+
     critical_ok = (
         openai_configured
         and supervisor_loaded
@@ -124,6 +149,7 @@ async def health(
             "supervisor_loaded": supervisor_loaded,
             "stockear_backend": "alive" if stockear_alive else "unreachable",
             "redis_cache": redis_status,
+            "mongo": mongo_status,
         },
     }
 

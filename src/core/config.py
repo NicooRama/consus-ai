@@ -23,6 +23,11 @@ class Config:
         "base_url": os.getenv("POKE_COLLECTION_API_BASE_URL", ""),
         "api_key": os.getenv("POKE_COLLECTION_API_KEY", ""),
     }
+    finance = {
+        "base_url": os.getenv("FINANCE_API_BASE_URL", ""),
+        "api_key": os.getenv("FINANCE_API_KEY", ""),
+        "mock": os.getenv("FINANCE_MOCK", "false").lower() == "true",
+    }
     langchain = {
         "tracing": os.getenv("LANGCHAIN_TRACING_V2", "false").lower() == "true",
         "api_key": os.getenv("LANGCHAIN_API_KEY", ""),
@@ -60,6 +65,11 @@ class Config:
         "url": os.getenv("REDIS_URL", ""),
     }
 
+    mongo = {
+        "url": os.getenv("MONGO_URL", ""),
+        "db": os.getenv("MONGO_DB", "consus_ai"),
+    }
+
     poke_collection_cache = {
         "ttl": int(os.getenv("POKE_COLLECTION_CACHE_TTL", "300")),
     }
@@ -75,7 +85,9 @@ config = Config()
 divider()
 print("Stockear config:", config.stockear["base_url"], "-", config.stockear["api_key"][:6] + "...")
 print("Poke-collection config:", config.poke_collection["base_url"], "-", config.poke_collection["api_key"][:6] + "...", "- cache TTL:", config.poke_collection_cache["ttl"])
+print("Finance config:", config.finance["base_url"], "-", config.finance["api_key"][:6] + "...", "- mock:", config.finance["mock"])
 print("Redis URL:", config.redis["url"])
+print("Mongo URL:", (config.mongo["url"][:24] + "...") if config.mongo["url"] else "(disabled)", "- DB:", config.mongo["db"])
 divider()
 print("OpenAI config:", config.openai_api_key[:6] + "...")
 print("Assistant name:", config.assistant_name)
