@@ -32,3 +32,6 @@ htmlcov/
 audio_cache/
 
 logs/
+
+.python-version
+.venv312

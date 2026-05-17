@@ -7,7 +7,7 @@ Multi-agent voice assistant built with LangChain and LangGraph.
 docker network create consus-network
 docker network connect consus-network stockear-app
 docker network connect consus-network poke-collection-app
-docker compose up -d
+docker compose build --no-cache && docker compose up -d --force-recreate
 ```
 
 ## Linux deps
