@@ -11,6 +11,7 @@ from typing import Any, AsyncIterator, Optional, Tuple
 
 from langchain_core.messages import AIMessage, AIMessageChunk, ToolMessage
 
+from core.chat_history import record_message
 from core.config import config
 from core.langfuse_client import trace_request
 from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
@@ -60,11 +61,14 @@ async def run_supervisor(
     Returns `(final_message, text)`. `final_message` is the last LangChain message
     object (useful for printing); `text` is its `.content` as a plain string.
     """
+    await record_message(session_id, "user", user_input, trace_name=trace_name)
     async with trace_request(trace_name, session_id=session_id, input=user_input) as span:
         final_message = await _stream_updates(supervisor, user_input, _run_config(session_id))
         text = getattr(final_message, "content", "") if final_message else ""
         if span is not None:
             span.update(output=text)
+    if text:
+        await record_message(session_id, "assistant", text, trace_name=trace_name)
     return final_message, text
 
 
@@ -76,6 +80,7 @@ async def stream_supervisor(
     trace_name: str = "chat-stream",
 ) -> AsyncIterator[str]:
     """Stream supervisor output chunks inside a single Langfuse trace."""
+    await record_message(session_id, "user", user_input, trace_name=trace_name)
     async with trace_request(trace_name, session_id=session_id, input=user_input) as span:
         collected: list[str] = []
         async for chunk, metadata in supervisor.astream(
@@ -93,8 +98,11 @@ async def stream_supervisor(
                 continue
             collected.append(content)
             yield content
+        output = "".join(collected)
         if span is not None:
-            span.update(output="".join(collected))
+            span.update(output=output)
+        if output:
+            await record_message(session_id, "assistant", output, trace_name=trace_name)
 
 
 async def stream_supervisor_events(
@@ -117,6 +125,8 @@ async def stream_supervisor_events(
     final_phase_emitted = False
     collected: list[str] = []
     final_fallback: Optional[str] = None
+
+    await record_message(session_id, "user", user_input, trace_name=trace_name)
 
     def _emit_phase(text: Optional[str]) -> Optional[dict]:
         if not text or text in seen_phases:
@@ -199,6 +209,10 @@ async def stream_supervisor_events(
             output = "".join(collected) if collected else (final_fallback or "")
             if span is not None:
                 span.update(output=output)
+            if output:
+                await record_message(
+                    session_id, "assistant", output, trace_name=trace_name
+                )
 
     # Si el supervisor no emitió chunks por "messages" pero sí dejó un
     # AIMessage final en "updates", lo mandamos entero como un token.

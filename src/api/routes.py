@@ -8,7 +8,14 @@ from fastapi.responses import StreamingResponse
 from openai import AsyncOpenAI
 
 from api.auth import verify_api_key
-from api.schemas import ChatResponse
+from api.schemas import (
+    ChatResponse,
+    SessionDeleteResponse,
+    SessionDetailResponse,
+    SessionListResponse,
+    SessionSummary,
+)
+from core.chat_history import delete_session, get_history, list_sessions
 from core.config import config
 from core.supervisor_run import run_supervisor, stream_supervisor_events
 
@@ -102,4 +109,47 @@ async def chat_stream(
             "Connection": "keep-alive",
             "X-Accel-Buffering": "no",
         },
+    )
+
+
+@router.get("/sessions", response_model=SessionListResponse)
+async def get_sessions():
+    sessions = await list_sessions()
+    return SessionListResponse(sessions=[SessionSummary(**s) for s in sessions])
+
+
+@router.get("/sessions/{session_id}", response_model=SessionDetailResponse)
+async def get_session_detail(session_id: str):
+    messages = await get_history(session_id)
+    if not messages:
+        raise HTTPException(status_code=404, detail="Session not found")
+    title = next(
+        (m["content"] for m in messages if m.get("role") == "user"),
+        session_id,
+    )
+    return SessionDetailResponse(
+        session_id=session_id,
+        title=title,
+        messages=messages,
+    )
+
+
+@router.delete("/sessions/{session_id}", response_model=SessionDeleteResponse)
+async def remove_session(request: Request, session_id: str):
+    deleted = await delete_session(session_id)
+    checkpoint_cleared = False
+    supervisor = getattr(request.app.state, "supervisor", None)
+    checkpointer = getattr(supervisor, "checkpointer", None)
+    if checkpointer is not None and hasattr(checkpointer, "adelete_thread"):
+        try:
+            await checkpointer.adelete_thread(session_id)
+            checkpoint_cleared = True
+        except Exception as e:
+            logger.warning("checkpoint delete failed (session=%s): %s", session_id, e)
+    if deleted == 0 and not checkpoint_cleared:
+        raise HTTPException(status_code=404, detail="Session not found")
+    return SessionDeleteResponse(
+        session_id=session_id,
+        deleted_messages=deleted,
+        checkpoint_cleared=checkpoint_cleared,
     )

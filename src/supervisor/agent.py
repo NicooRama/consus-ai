@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from langchain_openai import ChatOpenAI
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph_supervisor import create_supervisor
 from rich.console import Console
@@ -35,7 +36,7 @@ Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar si
 """
 }
 
-async def supervisor_agent(response_mode="markdown"):
+async def supervisor_agent(response_mode="markdown", checkpointer: BaseCheckpointSaver | None = None):
     callbacks = [TokenUsageTracker("supervisor")]
     langfuse_handler = get_langfuse_handler()
     if langfuse_handler is not None:
@@ -131,7 +132,7 @@ FORMATO DE LA RESPUESTA FINAL
         name="supervisor",
     )
 
-    return workflow.compile(checkpointer=InMemorySaver())
+    return workflow.compile(checkpointer=checkpointer or InMemorySaver())
 
 
 def print_response(final_message):
