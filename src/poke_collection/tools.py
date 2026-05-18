@@ -124,6 +124,7 @@ class PokeCollectionToolkit:
            Busca información de Pokémon por nombre (match case-insensitive por substring sobre `name`).
            Devuelve los registros `Pokemon` con datos como id, número, generación, región, género, formas, evolutionChainId, isMega, isGigantamax, imágenes (normal y shiny) y pokedexNumbers.
            Usalo cuando el usuario pregunte por información general de un Pokémon (generación, región, número de pokédex, formas disponibles, mega, gigantamax, etc.).
+           FALLBACK: usalo también para CUALQUIER pregunta general sobre un Pokémon que no encaje con las otras tools (pokébolas, líneas evolutivas). Ejemplos: "contame de Mewtwo", "¿de qué generación es Lugia?", "¿Pikachu tiene forma shiny?", "¿en qué región aparece Garchomp?", "¿cuál es el número de pokédex de Charizard?".
            Si no hay coincidencias devuelve lista vacía: NO reintentar con variantes del nombre.
            """
            logger.info("[tool:search_pokemon] called name=%r", name)

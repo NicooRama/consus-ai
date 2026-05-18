@@ -78,6 +78,7 @@ async def chat(
 def _sse(event: dict) -> str:
     """Format a dict event as a single SSE frame: `event: <type>\\ndata: <json>\\n\\n`."""
     event_type = event.get("type", "message")
+    print(event)
     payload = {k: v for k, v in event.items() if k != "type"}
     data = json.dumps(payload, ensure_ascii=False)
     return f"event: {event_type}\ndata: {data}\n\n"
