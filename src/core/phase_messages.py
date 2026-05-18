@@ -20,6 +20,7 @@ _HANDOFF_PHRASES: dict[str, str] = {
     "transfer_to_stockear": "Revisando tu stock…",
     "transfer_to_poke_collection": "Analizando la información de pokemones…",
     "transfer_to_finance": "Preparando tu pedido de plata…",
+    "transfer_to_power_sandwiches": "Armando tu sandwich con poderes…",
 }
 
 # Frases emitidas cuando un sub-agente invoca una de sus tools.
@@ -34,6 +35,7 @@ _TOOL_PHRASES: dict[tuple[str, str], str] = {
     ("poke_collection", "search_best_pokeballs_for_evolution_line"): "Buscando pokébolas de la línea evolutiva…",
     ("finance", "submit_money_request"): "Enviando pedido a VELC…",
     ("finance", "get_current_time"): "Consultando la hora actual…",
+    ("power_sandwiches", "create_sandwiches"): "Generando recetas de sandwich…",
 }
 
 # Frase que se emite justo antes del primer token de la respuesta final del
