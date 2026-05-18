@@ -1,8 +1,8 @@
 import logging
 from typing import Optional, List, Dict, Any
-import httpx
 
-from stockear.models import ProductStock
+from core.api_client import ApiClient
+from stockear.models import ProductStock, ReducedProductStock
 
 logger = logging.getLogger("stockear-ai")
 
@@ -18,52 +18,40 @@ class StockearService:
     def __init__(self, base_url: str, api_key: Optional[str] = None):
         if getattr(self, "_initialized", False):
             return
-        self.base_url = base_url
-        self.headers = {
-            "Content-Type": "application/json",
-            **({"x-api-key": api_key} if api_key else {})
-        }
+        self.api = ApiClient(base_url, api_key, logger_name="stockear-ai")
         self._initialized = True
 
     async def health_check(self) -> bool:
-        try:
-            async with httpx.AsyncClient(verify=False) as client:
-                response = await client.get(f"{self.base_url}/api/health")
-                response.raise_for_status()
-                return True
-        except Exception as e:
-            logger.error(f"Health check failed: {e}")
-            return False
+        return await self.api.health()
 
-    async def list_stock_products(self) -> List[ProductStock]:
-        logger.info("Fetching stock products from API")
-        async with httpx.AsyncClient(verify=False) as client:
-            response = await client.get(f"{self.base_url}/api/stock/products", headers=self.headers)
-            response.raise_for_status()
-            products = [ProductStock(**item) for item in response.json()]
-            logger.info(f"Fetched {len(products)} products")
-            return products
+    async def list_stock_products(self, stock_level: Optional[str] = None) -> List[ReducedProductStock]:
+        params = {"filters": f"stockLevel={stock_level}"} if stock_level else None
+        data = await self.api.get("/api/stock/products", params=params)
+        products = [ProductStock(**item) for item in data]
+        reduced = [
+            ReducedProductStock(
+                _id=p.id,
+                name=p.product.name,
+                image=p.product.image,
+                unit=p.product.unit or "",
+                presentationQuantity=p.product.quantity or 0,
+                quantity=p.quantity,
+                desiredQuantity=p.desiredQuantity,
+            )
+            for p in products
+        ]
+        logger.info("Fetched %d products", len(reduced))
+        return reduced
 
     async def update_product_stock(self, product_id: str, stock_data: Dict[str, Any]) -> Dict[str, Any]:
-        logger.info(f"Updating stock for product {product_id}: {stock_data}")
-        async with httpx.AsyncClient(verify=False) as client:
-            response = await client.patch(
-                f"{self.base_url}/api/stock/products/{product_id}",
-                json=stock_data,
-                headers=self.headers
-            )
-            response.raise_for_status()
-            logger.info(f"Stock updated successfully for product {product_id}")
-            return response.json()
+        data = await self.api.patch(
+            f"/api/stock/products/{product_id}", json=stock_data
+        )
+        logger.info("Stock updated successfully for product %s", product_id)
+        return data
 
     async def list_order_templates(self) -> List[Dict[str, Any]]:
-        async with httpx.AsyncClient(verify=False) as client:
-            response = await client.get(f"{self.base_url}/api/orders/templates", params={"full": "true"}, headers=self.headers)
-            response.raise_for_status()
-            return response.json()
+        return await self.api.get("/api/orders/templates", params={"full": "true"})
 
     async def create_order_from_template(self, template_id: str) -> Dict[str, Any]:
-        async with httpx.AsyncClient(verify=False, timeout=300.0) as client:
-            response = await client.post(f"{self.base_url}/api/orders/{template_id}", headers=self.headers)
-            response.raise_for_status()
-            return response.json()
+        return await self.api.post(f"/api/orders/{template_id}", timeout=300.0)

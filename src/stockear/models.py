@@ -37,3 +37,13 @@ class ProductStock(BaseModel):
     @classmethod
     def normalize_tags(cls, v):
         return [t["name"] if isinstance(t, dict) else t for t in v]
+
+class ReducedProductStock(BaseModel):
+    model_config = {"populate_by_name": True}
+    id: str = Field(alias="_id")
+    name: str
+    image: str
+    unit: str
+    presentationQuantity: int
+    quantity: float
+    desiredQuantity: float

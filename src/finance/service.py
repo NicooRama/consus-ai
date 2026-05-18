@@ -1,7 +1,7 @@
 import logging
 from typing import Optional
-import httpx
 
+from core.api_client import ApiClient
 from finance.models import MoneyRequestParams, MoneyRequestResult
 
 logger = logging.getLogger("finance-ai")
@@ -18,22 +18,11 @@ class FinanceService:
     def __init__(self, base_url: str, api_key: Optional[str] = None):
         if getattr(self, "_initialized", False):
             return
-        self.base_url = base_url
-        self.headers = {
-            "Content-Type": "application/json",
-            **({"x-api-key": api_key} if api_key else {})
-        }
+        self.api = ApiClient(base_url, api_key, logger_name="finance-ai")
         self._initialized = True
 
     async def health_check(self) -> bool:
-        try:
-            async with httpx.AsyncClient(verify=False) as client:
-                response = await client.get(f"{self.base_url}/api/health")
-                response.raise_for_status()
-                return True
-        except Exception as e:
-            logger.error(f"Health check failed: {e}")
-            return False
+        return await self.api.health()
 
     async def create_money_request(self, params: MoneyRequestParams, submit: bool) -> MoneyRequestResult:
         payload = {
@@ -45,14 +34,5 @@ class FinanceService:
             "time": params.time,
             "submit": submit,
         }
-        logger.info(f"Creating velc request submit={submit} payload={payload}")
-        async with httpx.AsyncClient(verify=False, timeout=300.0) as client:
-            response = await client.post(
-                f"{self.base_url}/api/velc/request",
-                json=payload,
-                headers=self.headers,
-            )
-            response.raise_for_status()
-            data = response.json()
-            logger.info(f"Velc request response: {data}")
-            return MoneyRequestResult(**data)
+        data = await self.api.post("/api/velc/request", json=payload, timeout=300.0)
+        return MoneyRequestResult(**data)

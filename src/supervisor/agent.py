@@ -74,7 +74,7 @@ AGENTES DISPONIBLES
         * cualquier mención de productos concretos (agua, café, leche, servilletas, etc.) en contexto de stock.
 - poke_collection: gestiona la información de Pokémon y la colección del usuario, especialmente la relación entre Pokémon y las pokébolas con las que fueron capturados o se recomienda capturarlos. Maneja datos como pokemonId, género (male/female), variante (normal/shiny), forma (formName, ej: alolan, galarian, mega) y las pokébolas asociadas (pokeballKeys: pokeball, greatball, ultraball, masterball, premierball, etc.).
     - DELEGA SIEMPRE cualquier consulta sobre:
-        * Pokémon en general (cualquier especie: pikachu, charmander, chespin, mewtwo, etc.).
+        * Pokémon en general (cualquier especie: pikachu, charmander, chespin, mewtwo, krabby, etc.) — INCLUYE preguntas de conocimiento general sobre el Pokémon (generación, región, número de pokédex, juegos en los que aparece, formas, mega, gigantamax, tipo, evoluciones, datos de la especie). Si la pregunta menciona el nombre de un Pokémon, va a poke_collection — SIN EXCEPCIONES.
         * Pokébolas asociadas a un Pokémon (qué pokébola usar, cuál es la mejor, qué tiene el usuario en su colección).
         * Variantes shiny vs normal, género (macho/hembra), formas regionales o alternativas (alolan, galarian, hisuian, mega, gigantamax).
         * La colección de Pokémon del usuario (qué tiene capturado, con qué pokébola, en qué variante).
@@ -85,7 +85,8 @@ AGENTES DISPONIBLES
         * "¿Tengo a charizard shiny?" / "¿Tengo a pikachu hembra?"
         * "Agregá un pikachu shiny con ultraball a mi colección"
         * "¿Qué pokébolas usé para mis charmander?"
-        * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, etc.) o de pokébolas.
+        * "¿En qué juegos aparece krabby?" / "¿De qué generación es lugia?" / "¿En qué región aparece garchomp?" / "contame de mewtwo" / "¿cuál es el número de pokédex de charizard?"
+        * cualquier mención de un Pokémon concreto (pikachu, charmander, mewtwo, krabby, etc.) o de pokébolas.
     - PROHIBIDO
         * cambiar el orden de las pokebolas al contestar, el orden es importantisimo, NO LO ALTERES.
 - finance: gestiona los pedidos de plata (cambios de moneda) y la facturación del usuario. Hoy soporta pedidos de cambio USDT → ARS en efectivo y USDT → USD en efectivo, con confirmación humana antes de ejecutar.
@@ -149,7 +150,10 @@ async def main():
             logging.basicConfig(
                 level=logging.INFO,
                 format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-                handlers=[logging.FileHandler(log_path, mode="a", encoding="utf-8")],
+                handlers=[
+                    logging.FileHandler(log_path, mode="a", encoding="utf-8"),
+                    logging.StreamHandler(),
+                ],
             )
 
             langfuse_status = langfuse_startup_check()
