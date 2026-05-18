@@ -1,6 +1,15 @@
 from pydantic import BaseModel, Field
 from typing import Optional, List, Literal
 
+class PokemonPokeballsResponse(BaseModel):
+    name: str
+    number: int
+    gender: Optional[Literal["male", "female"]] = None
+    variant: Literal["normal", "shiny"]
+    form: str
+    image: str
+    pokeballs: List[Pokeball]
+    markdown: str
 
 class PokemonPokeballs(BaseModel):
     model_config = {"populate_by_name": True}
@@ -59,3 +68,10 @@ class PokemonEvolutionChain(BaseModel):
     model_config = {"populate_by_name": True, "extra": "allow"}
     evolutionChainId: int
     pokemons: List[Pokemon]
+
+class PokemonAgentResponse(BaseModel):
+    model_config = {"populate_by_name": True, "extra": "allow"}
+    pokemon_pokeballs_response: List[PokemonPokeballsResponse]
+    markdown_response: str = Field(
+        description="Markdown response to be displayed to the user, is obtained from the pokemon_pokeballs_response markdown fields.",
+    )

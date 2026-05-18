@@ -10,12 +10,12 @@ from langgraph.runtime import Runtime
 from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
-from core.agent_response import AgentResponse
 from core.langfuse_client import get_langfuse_handler
 from core.usage_tracker import TokenUsageTracker
 from langchain_core.messages import ToolMessage
 from poke_collection.service import PokeCollectionService
 from poke_collection.tools import PokeCollectionToolkit
+from poke_collection.models import PokemonAgentResponse
 import json
 
 logger = logging.getLogger("poke-collection-ai")
@@ -114,7 +114,6 @@ async def poke_collection_agent():
 
 REGLAS CRÍTICAS — VIOLARLAS PRODUCE LOOPS Y CUELGA EL SISTEMA
 1. **NO repitas tool calls**: NUNCA llames a la MISMA herramienta con los MISMOS argumentos dos veces en una conversación. Si ya recibiste un resultado de una herramienta con esos args, ese resultado SIGUE VÁLIDO — usalo, no la vuelvas a llamar.
-2. **Terminá apenas tengas datos**: tu prioridad #1 es producir el `AgentResponse` final. Apenas las herramientas te devuelvan datos suficientes para responder al usuario, ARMÁ EL AgentResponse INMEDIATAMENTE con `status="success"` y los datos en `result`. NO llames más herramientas "por las dudas".
 3. **Máximo 3 tool calls por consulta**: si después de 3 llamadas distintas seguís sin datos, devolvé `status="needs_clarification"` o `status="error"`. NO sigas iterando.
 4. **Respuesta vacía ≠ reintentar**: si una herramienta devuelve `[]`, eso es un resultado VÁLIDO — significa "no hay datos". Devolvé `status="success"` con `result=[]` y explicá en `reasoning`. NO reintentes con variantes del input.
 5. **NO INVENTES**: si alguna tool retorna error, NO INVENTES INFORMACION, contesta con error.
@@ -141,26 +140,9 @@ REGLA ANTI-ALUCINACIÓN (CRÍTICA)
 - `pokedexNumbers` es una lista de entradas con `entryNumber` y `pokedex.name` (ej: "national", "kanto", "kanto-letsgo", "updated-johto", etc.). Esos NOMBRES son los pokédex regionales/de juego en los que aparece el Pokémon — usalos LITERALMENTE para responder "en qué juegos/pokédex aparece". NO los traduzcas a títulos de juegos inventados (NO digas "Pokémon Rojo", "Pokémon Escarlata", etc. si no están en el dato).
 - Si la pregunta requiere datos que NO están en el modelo (ej: tipo elemental, movimientos, stats, habilidades, descripción de la pokédex), devolvé `status="success"` con `result` igual a la data cruda de `search_pokemon` y aclará en `reasoning` que no tenés esa info específica disponible. NO la inventes.
 
-FORMATO DE RESPUESTA (obligatorio)
-Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
-
-- status:
-    * "success" — operación completada con datos válidos (incluso si la lista resultante está vacía).
-    * "error" — falló (red caída, servicio inaccesible, etc.).
-    * "needs_clarification" — hace falta más info del usuario (Pokémon ambiguo, variante no especificada cuando es relevante, forma desconocida).
-- result: el payload del dominio EXACTAMENTE como vino de las herramientas.
-    * Para search_best_pokeball_for_pokemon → la lista de `PokemonPokeballs` tal cual (con `pokeballKeys`, `variant`, `formName`, `gender`, etc.).
-    * Para search_pokemon → la lista de `Pokemon` tal cual la devolvió la tool (con `pokedexNumbers`, `generation`, `region`, `forms`, `isMega`, `isGigantamax`, etc.). NO armes shapes custom (NO `{games: [...]}`, NO `{pokemonName: ..., bestPokeballs: [...]}`). Si la pregunta es sobre juegos/pokédex, los nombres están en `pokedexNumbers[].pokedex.name` — pasalos tal cual.
-    * null si la operación no produjo datos (ej. needs_clarification).
-- confidence: 0.0–1.0 según cuán seguro estés del resultado.
-- next_action:
-    * "done" — terminaste; el supervisor presentará el resultado.
-    * "escalate" — no podés resolverlo solo.
-    * "retry" — querés reintentar (ej. backend transitorio caído).
-- errors: vacío salvo status="error", en cuyo caso lista de {code, message}.
 """,
         name="poke_collection",
-        response_format=AgentResponse,
+        response_format=PokemonAgentResponse,
         checkpointer=InMemorySaver(),
 
     ).with_config({"recursion_limit": 20})
