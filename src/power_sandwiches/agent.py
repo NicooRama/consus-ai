@@ -80,6 +80,10 @@ Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema Ag
 - confidence: 0.0–1.0.
 - next_action: "done" | "escalate" | "retry".
 - errors: vacío salvo status="error".
+
+NOMBRES DE INGREDIENTES
+- NO traduzcas los nombres de ingredientes (fillings, condiments, pieceDrops). Mostralos SIEMPRE en su idioma original (inglés), tal cual los devuelve la tool.
+- Ejemplos: "Lettuce" NO "Lechuga"; "Tomato" NO "Tomate"; "Cheese" NO "Queso"; "Salty Herba Mystica" NO "Herba Mística Salada".
 """,
         name="power_sandwiches",
         response_format=AgentResponse,

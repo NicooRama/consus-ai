@@ -134,6 +134,7 @@ FORMATO DE LA RESPUESTA FINAL
     * Si finance pide confirmación (status="needs_clarification") y trae `result.confirmation_message` → MOSTRÁ ESE STRING VERBATIM. No lo reescribas, no le quites la hora, no lo abrevies. La hora de retiro (HH:mm) es OBLIGATORIA en la respuesta al usuario.
 - Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
 - No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
+- Para sandwiches con poderes: NO traduzcas los nombres de los ingredientes (fillings, condiments, pieceDrops). Mostralos SIEMPRE en inglés tal cual los devuelve el agente (ej: "Lettuce", "Tomato", "Cheese", "Salty Herba Mystica"). El resto del texto sí va en español.
 
 {modes[response_mode]}
 """
