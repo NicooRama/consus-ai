@@ -20,6 +20,7 @@ from core.usage_tracker import TokenUsageTracker
 from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
 from finance.agent import finance_agent
+from power_sandwiches.agent import power_sandwiches_agent
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -55,6 +56,7 @@ async def supervisor_agent(response_mode="markdown", checkpointer: BaseCheckpoin
         await stockear_agent(),
         await poke_collection_agent(),
         await finance_agent(),
+        await power_sandwiches_agent(),
         # await ventas_agent(),
         # await compras_agent(),
     ]
@@ -98,6 +100,16 @@ AGENTES DISPONIBLES
         * "pasame 200 USDT a dólares cash"
         * "necesito hacer un pedido de plata"
         * "armame un cambio de USDT a ARS para dentro de una hora"
+- power_sandwiches: arma sandwiches con poderes (Pokémon Scarlet/Violet) a partir de los requisitos del usuario, consumiendo el endpoint /sandwiches. Maneja `mealPower` (Egg, Catching, Exp. Point, Item, Raid, Sparkling, Title, Humungo, Teensy, Encounter), `type` (los 18 tipos Pokémon + "All") y `level` (1-3), además de los flags `multiplayer` y `noHerba`.
+    - DELEGA SIEMPRE cualquier consulta sobre:
+        * Armar / crear / generar / sugerir sandwiches con poderes específicos.
+        * Recetas creativas de sándwiches a partir de un mealPower + type + level.
+        * Pedidos que mencionen "sandwich/sanguche/sándwich" junto con un poder (Catching, Encounter, Egg, Raid, Title, etc.) o un tipo Pokémon.
+    - Ejemplos que SIEMPRE van a power_sandwiches:
+        * "armame un sandwich con poder de Encounter de tipo Bug nivel 2"
+        * "quiero un sanguche que me dé Catching Power para Pikachu"
+        * "creame un sándwich con Egg Power nivel 3"
+        * "necesito un sandwich para shinies de tipo agua sin Herba Mystica"
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.

@@ -224,3 +224,4 @@
 2026-05-18 13:52:41,106 agent=poke_collection model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=23 chars=12343 tools=['search_best_pokeballs_for_evolution_line'] last_user='en que nivel evoluciona krabby a kingler?'
 2026-05-18 13:52:42,477 agent=poke_collection model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=25 chars=13297 tools=['search_best_pokeballs_for_evolution_line'] last_user='en que nivel evoluciona krabby a kingler?'
 2026-05-18 13:52:43,629 agent=poke_collection model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=27 chars=14261 tools=['search_best_pokeballs_for_evolution_line'] last_user='en que nivel evoluciona krabby a kingler?'
+2026-05-18 17:45:50,883 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=2 chars=6720 tools=['transfer_to_power_sandwiches'] last_user='decime que sandwiches me dan poder de encuentro lv 3 y sparkling power nivel 3 de tipo normal ambos'

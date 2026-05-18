@@ -28,6 +28,10 @@ class Config:
         "api_key": os.getenv("FINANCE_API_KEY", ""),
         "mock": os.getenv("FINANCE_MOCK", "false").lower() == "true",
     }
+    power_sandwiches = {
+        "base_url": os.getenv("POWER_SANDWICHES_API_BASE_URL", ""),
+        "api_key": "",
+    }
     langchain = {
         "tracing": os.getenv("LANGCHAIN_TRACING_V2", "false").lower() == "true",
         "api_key": os.getenv("LANGCHAIN_API_KEY", ""),
@@ -86,6 +90,7 @@ divider()
 print("Stockear config:", config.stockear["base_url"], "-", config.stockear["api_key"][:6] + "...")
 print("Poke-collection config:", config.poke_collection["base_url"], "-", config.poke_collection["api_key"][:6] + "...", "- cache TTL:", config.poke_collection_cache["ttl"])
 print("Finance config:", config.finance["base_url"], "-", config.finance["api_key"][:6] + "...", "- mock:", config.finance["mock"])
+print("Power-sandwiches config:", config.power_sandwiches["base_url"])
 print("Redis URL:", config.redis["url"])
 print("Mongo URL:", (config.mongo["url"][:24] + "...") if config.mongo["url"] else "(disabled)", "- DB:", config.mongo["db"])
 divider()
