@@ -15,8 +15,8 @@ from core.usage_tracker import TokenUsageTracker
 from langchain_core.messages import ToolMessage
 from poke_collection.service import PokeCollectionService
 from poke_collection.tools import PokeCollectionToolkit
-from poke_collection.models import PokemonAgentResponse
 import json
+from core.models import SemanticEvent
 
 logger = logging.getLogger("poke-collection-ai")
 console = Console()
@@ -142,7 +142,7 @@ REGLA ANTI-ALUCINACIÓN (CRÍTICA)
 
 """,
         name="poke_collection",
-        response_format=PokemonAgentResponse,
+        response_format=SemanticEvent,
         checkpointer=InMemorySaver(),
 
     ).with_config({"recursion_limit": 20})

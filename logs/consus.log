@@ -1,0 +1,212 @@
+2026-05-18 22:34:52,200 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:34:52,214 [INFO] consus-ai: Redis cache online
+2026-05-18 22:34:52,214 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:34:53,182 [INFO] consus-ai: MongoDB online
+2026-05-18 22:34:53,711 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:34:53,711 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:34:54,342 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:34:54,848 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:34:57,130 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2281ms: All connection attempts failed
+2026-05-18 22:34:57,137 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:34:57,193 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (56ms)
+2026-05-18 22:35:27,353 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:35:27,358 [INFO] consus-ai: Redis cache online
+2026-05-18 22:35:27,359 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:35:28,120 [INFO] consus-ai: MongoDB online
+2026-05-18 22:35:28,523 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:35:28,523 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:35:29,215 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:35:29,732 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:35:32,023 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2290ms: All connection attempts failed
+2026-05-18 22:35:32,029 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:35:32,035 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 22:35:32,049 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:35:32,054 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 22:35:48,727 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:35:48,733 [INFO] consus-ai: Redis cache online
+2026-05-18 22:35:48,733 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:35:49,362 [INFO] consus-ai: MongoDB online
+2026-05-18 22:35:49,766 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:35:49,766 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:35:50,433 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:35:50,929 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:35:53,213 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2284ms: All connection attempts failed
+2026-05-18 22:35:53,218 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:35:53,225 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (6ms)
+2026-05-18 22:35:53,240 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:35:53,244 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 22:35:53,260 [INFO] consus-ai: API ready
+2026-05-18 22:36:14,197 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:36:16,534 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=3 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_xtEX0P8jmBNjEmlsTrgxwr7v', 'name': 'transfer_to_poke_collection'}
+2026-05-18 22:36:17,959 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=4 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:36:17,960 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='normal'
+2026-05-18 22:36:17,964 [INFO] consus-ai: Redis cache connected
+2026-05-18 22:36:17,965 [INFO] poke-collection-ai: Cache MISS poke_collection:pokeballs:list
+2026-05-18 22:36:17,965 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokemon-pokeballs
+2026-05-18 22:36:17,966 [INFO] poke-collection-ai: Cache MISS poke_collection:pokeball_catalog:list
+2026-05-18 22:36:17,966 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokeballs
+2026-05-18 22:36:17,967 [INFO] poke-collection-ai: Cache MISS poke_collection:pokemons:list
+2026-05-18 22:36:17,967 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokes
+2026-05-18 22:36:18,098 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokeballs → 200 (132ms)
+2026-05-18 22:36:18,099 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-18 22:36:18,520 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokemon-pokeballs → 200 (555ms)
+2026-05-18 22:36:18,575 [INFO] poke-collection-ai: Fetched 2367 pokemon pokeballs
+2026-05-18 22:36:18,617 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokes → 200 (649ms)
+2026-05-18 22:36:18,850 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-18 22:36:18,854 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 22:36:18,864 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=5 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='normal', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png', pokeballs=[Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 358, 'tool_calls': [], 'tool_call_id': 'call_CSlFn9h59cJj0uYSzwuGlzKu', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 22:36:22,925 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=6 llm_output={'type': 'AIMessage', 'content_preview': '{"type":"pokemon_pokeballs_found","payload":{"name":"charmander","number":4,"gender":"male","variant":"normal","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},"source":"functions.search_best_pokeball_for_pokemon"}', 'content_len': 429, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:36:25,941 [ERROR] consus-ai: stream_supervisor_events failed: typing.List[core.models.SemanticEvent] is not a module, class, method, or function.
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\prebuilt\chat_agent_executor.py", line 781, in agenerate_structured_response
+    ).with_structured_output(
+      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3764, in with_structured_output
+    return super().with_structured_output(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2445, in with_structured_output
+    response_format = _convert_to_openai_response_format(schema, strict=strict)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3922, in _convert_to_openai_response_format
+    function = convert_to_openai_function(schema, strict=strict)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\utils\function_calling.py", line 449, in convert_to_openai_function
+    "dict", _convert_python_function_to_openai_function(function)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\utils\function_calling.py", line 230, in _convert_python_function_to_openai_function
+    model = langchain_core.tools.base.create_schema_from_function(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\tools\base.py", line 329, in create_schema_from_function
+    validated = validate_arguments(func, config=_SchemaConfig)  # type: ignore[operator]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\deprecated\decorator.py", line 65, in validate_arguments
+    return validate(func)
+           ^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\deprecated\decorator.py", line 52, in validate
+    vd = ValidatedFunction(_func, config)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\deprecated\decorator.py", line 95, in __init__
+    type_hints = _typing_extra.get_type_hints(function, include_extras=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\typing.py", line 2220, in get_type_hints
+    raise TypeError('{!r} is not a module, class, method, '
+TypeError: typing.List[core.models.SemanticEvent] is not a module, class, method, or function.
+During task with name 'generate_structured_response' and id '371d9f1e-266f-118b-570b-022a0cc10c62'
+During task with name 'supervisor' and id '3c1c436e-45d9-5d46-2899-7ad82fabe279'
+2026-05-18 22:39:44,237 [INFO] consus-ai: API shutting down
+2026-05-18 22:39:51,429 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:39:51,434 [INFO] consus-ai: Redis cache online
+2026-05-18 22:39:51,434 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:39:52,395 [INFO] consus-ai: MongoDB online
+2026-05-18 22:39:52,781 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:39:52,781 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:39:53,487 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:39:53,963 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:39:56,244 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2280ms: All connection attempts failed
+2026-05-18 22:39:56,251 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:39:56,257 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 22:39:56,276 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:39:56,281 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 22:39:56,300 [INFO] consus-ai: API ready
+2026-05-18 22:40:05,739 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:40:12,245 [ERROR] consus-ai: stream_supervisor_events failed: Error code: 400 - {'error': {'message': "Invalid schema for response_format 'SemanticEventsList': In context=('properties', 'payload'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\prebuilt\chat_agent_executor.py", line 784, in agenerate_structured_response
+    response = await model_with_structured_output.ainvoke(messages, config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3375, in ainvoke
+    input_ = await coro_with_context(part(), context, create_task=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5894, in ainvoke
+    return await self.bound.ainvoke(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 497, in ainvoke
+    llm_result = await self.agenerate_prompt(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1834, in agenerate_prompt
+    return await self.agenerate(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1792, in agenerate
+    raise exceptions[0]
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2084, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3361, in _astream
+    async for chunk in super()._astream(*args, **kwargs):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1863, in _astream
+    _handle_openai_bad_request(e)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 548, in _handle_openai_bad_request
+    raise e
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1836, in _astream
+    async with context_manager as response:
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\lib\streaming\chat\_completions.py", line 272, in __aenter__
+    raw_stream = await self.__api_request
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 2739, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\_base_client.py", line 1931, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\_base_client.py", line 1716, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format 'SemanticEventsList': In context=('properties', 'payload'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+During task with name 'generate_structured_response' and id '50b0b146-e10a-3c1a-b2f8-17def5d61cd8'
+During task with name 'supervisor' and id '11100d38-7c12-c554-78c3-037079d7e80e'

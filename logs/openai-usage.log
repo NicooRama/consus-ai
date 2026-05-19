@@ -1,0 +1,5 @@
+2026-05-18 22:36:16,451 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=2 chars=6906 tools=['transfer_to_poke_collection'] last_user='cual es la mejor pokeball para charmander?'
+2026-05-18 22:36:17,957 agent=poke_collection model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=4 chars=5047 tools=['search_best_pokeball_for_pokemon'] last_user='cual es la mejor pokeball para charmander?'
+2026-05-18 22:36:22,923 agent=poke_collection model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=6 chars=5405 tools=- last_user='cual es la mejor pokeball para charmander?'
+2026-05-18 22:36:25,847 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=7 chars=7452 tools=- last_user='cual es la mejor pokeball para charmander?'
+2026-05-18 22:40:11,666 agent=supervisor model= in=0 cached=0 out=0 total=0 cost=$0.000000 msgs=8 chars=7494 tools=- last_user='cual es la mejor pokeball para charmander?'

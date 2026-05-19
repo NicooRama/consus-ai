@@ -21,36 +21,37 @@ from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
 from finance.agent import finance_agent
 from power_sandwiches.agent import power_sandwiches_agent
+from core.models import SemanticEventsList
 
 logger = logging.getLogger("consus-ai")
 console = Console()
 
 
-modes = {
-    "markdown": """**RESPONDE USANDO MARKDOWN**.
+# modes = {
+#     "markdown": """**RESPONDE USANDO MARKDOWN**.
 
-REGLA ABSOLUTA E INNEGOCIABLE:
-- La respuesta del subagente SIEMPRE contiene un campo `markdown_response` (puede estar en la raíz del JSON o dentro de `result`).
-- Tu ÚNICA tarea es copiar TEXTUALMENTE el contenido de `markdown_response` y devolverlo al usuario como respuesta final.
-- NO reescribas, NO resumas, NO traduzcas, NO reformatees, NO agregues introducciones ni cierres, NO cambies el orden de los elementos, NO inventes nada.
-- Copia EXACTAMENTE byte por byte el valor de `markdown_response`. Es un copy-paste literal.
+# REGLA ABSOLUTA E INNEGOCIABLE:
+# - La respuesta del subagente SIEMPRE contiene un campo `markdown_response` (puede estar en la raíz del JSON o dentro de `result`).
+# - Tu ÚNICA tarea es copiar TEXTUALMENTE el contenido de `markdown_response` y devolverlo al usuario como respuesta final.
+# - NO reescribas, NO resumas, NO traduzcas, NO reformatees, NO agregues introducciones ni cierres, NO cambies el orden de los elementos, NO inventes nada.
+# - Copia EXACTAMENTE byte por byte el valor de `markdown_response`. Es un copy-paste literal.
 
-PROHIBIDO TERMINANTEMENTE:
-- Generar tu propio markdown a partir de los datos del subagente.
-- Decir cosas como "Aquí tienes…", "He listado…", "Estos son tus…", etc. seguido del contenido.
-- Omitir, agregar o reordenar líneas, emojis, encabezados, listas o cualquier carácter presente en `markdown_response`.
-- Responder con cualquier otra cosa que no sea el valor literal de `markdown_response`.
+# PROHIBIDO TERMINANTEMENTE:
+# - Generar tu propio markdown a partir de los datos del subagente.
+# - Decir cosas como "Aquí tienes…", "He listado…", "Estos son tus…", etc. seguido del contenido.
+# - Omitir, agregar o reordenar líneas, emojis, encabezados, listas o cualquier carácter presente en `markdown_response`.
+# - Responder con cualquier otra cosa que no sea el valor literal de `markdown_response`.
 
-Si por algún motivo el subagente NO devolvió un campo `markdown_response`, recién entonces (y solo entonces) podés construir vos la respuesta en markdown a partir de la información del subagente.
-""",
-    "voice": """
-Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
-Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
-"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
-Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
-"Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
-"""
-}
+# Si por algún motivo el subagente NO devolvió un campo `markdown_response`, recién entonces (y solo entonces) podés construir vos la respuesta en markdown a partir de la información del subagente.
+# """,
+#     "voice": """
+# Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+# Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
+# "Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+# Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
+# "Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
+# """
+# }
 
 async def supervisor_agent(response_mode="markdown", checkpointer: BaseCheckpointSaver | None = None):
     callbacks = [TokenUsageTracker("supervisor")]
@@ -150,8 +151,6 @@ FORMATO DE LA RESPUESTA FINAL
 - Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
 - No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
 - Para sandwiches con poderes: NO traduzcas los nombres de los ingredientes (fillings, condiments, pieceDrops). Mostralos SIEMPRE en inglés tal cual los devuelve el agente (ej: "Lettuce", "Tomato", "Cheese", "Salty Herba Mystica"). El resto del texto sí va en español.
-
-{modes[response_mode]}
 """
     
     workflow = create_supervisor(
@@ -159,6 +158,7 @@ FORMATO DE LA RESPUESTA FINAL
         model=llm,
         prompt=prompt,
         name="supervisor",
+        response_format=SemanticEventsList
     )
 
     return workflow.compile(checkpointer=checkpointer or InMemorySaver())

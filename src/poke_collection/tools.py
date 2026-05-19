@@ -21,17 +21,6 @@ class PokeCollectionToolkit:
     def __init__(self, service: PokeCollectionService):
         self.service = service
 
-    def _build_pokemon_pokeballs_html(self, response: PokemonPokeballsResponse) -> str:
-        return f"""
-        <div style="display:block; width:fit-content; border: 1px solid gray; padding: 8px; border-radius: 8px">
-            <p  style="display:block; text-align:center; margin-bottom: 4px; font-weight: 500">{response.name}<p>
-            <img src="{response.image}" style="width:120px;display:block; margin-bottom: 4px">
-            <div style="display:block; margin:0 auto; text-align:center">
-                {"".join(f'<img src="{pb.image}" style="width:30px;margin-right:4px;">' for pb in response.pokeballs)}
-            </div>
-        </div>
-        """
-
     async def _build_pokemon_pokeballs_response(
         self,
         matches: List[PokemonPokeballs],
@@ -75,9 +64,7 @@ class PokeCollectionToolkit:
                 form=match.formName or "",
                 image=image,
                 pokeballs=resolved_pokeballs,
-                markdown="",
             )
-            pokemon_pokeballs_response.markdown = self._build_pokemon_pokeballs_html(pokemon_pokeballs_response)
             result.append(pokemon_pokeballs_response)
         return result
 
