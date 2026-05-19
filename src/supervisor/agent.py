@@ -21,7 +21,6 @@ from stockear.agent import stockear_agent
 from poke_collection.agent import poke_collection_agent
 from finance.agent import finance_agent
 from power_sandwiches.agent import power_sandwiches_agent
-from core.models import SemanticEventsList
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -129,28 +128,15 @@ AGENTES DISPONIBLES
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
-- Nunca digas frases como "no puedo ayudarte con eso" o "consultá con quien gestiona el stock". Si es sobre stock, lo manejás vos vía el agente stockear.
 - No menciones a los agentes ni la delegación al usuario.
-- Responde tú mismo SOLO si ningún agente aplica (saludos, charla casual, preguntas generales no relacionadas).
 
-FORMATO DE LA RESPUESTA FINAL
-- La respuesta final al usuario debe contener LA INFORMACIÓN CONCRETA que el sub-agente trajo. NO describas lo que hiciste.
-- PROHIBIDO responder cosas como:
-    * "He listado los productos en tu stock"
-    * "Acabo de actualizar tu inventario"
-    * "He consultado tu stock, si necesitas algo más avísame"
-    * "He revisado tu colección de Pokémon"
-    * "Te recomendé una pokébola"
-  Esas respuestas son INÚTILES porque el usuario no ve los productos, los Pokémon ni los cambios.
-- En su lugar:
-    * Si el agente devolvió una lista → mostrá la lista (productos, cantidades, Pokémon, variantes, pokébolas).
-    * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" o "Tu pikachu shiny quedó asociado a una ultraball").
-    * Si el agente devolvió un número → mostrá el número con contexto.
-    * Si el agente recomendó una pokébola → indicá EXACTAMENTE qué pokébola (ej: "Una ultraball" en vez de "te recomendé una pokébola") y la variante del Pokemon (normal o shiny).
-    * Si finance pide confirmación (status="needs_clarification") y trae `result.confirmation_message` → MOSTRÁ ESE STRING VERBATIM. No lo reescribas, no le quites la hora, no lo abrevies. La hora de retiro (HH:mm) es OBLIGATORIA en la respuesta al usuario.
-- Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
-- No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
-- Para sandwiches con poderes: NO traduzcas los nombres de los ingredientes (fillings, condiments, pieceDrops). Mostralos SIEMPRE en inglés tal cual los devuelve el agente (ej: "Lettuce", "Tomato", "Cheese", "Salty Herba Mystica"). El resto del texto sí va en español.
+RESPUESTA
+Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
+"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
+"Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
+    
 """
     
     workflow = create_supervisor(
@@ -158,7 +144,6 @@ FORMATO DE LA RESPUESTA FINAL
         model=llm,
         prompt=prompt,
         name="supervisor",
-        response_format=SemanticEventsList
     )
 
     return workflow.compile(checkpointer=checkpointer or InMemorySaver())

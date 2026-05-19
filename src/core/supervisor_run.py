@@ -10,10 +10,12 @@ import logging
 from typing import Any, AsyncIterator, Optional, Tuple
 
 from langchain_core.messages import AIMessage, AIMessageChunk, ToolMessage
+from pydantic import ValidationError
 
 from core.chat_history import record_message
 from core.config import config
 from core.langfuse_client import trace_request
+from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
 
 logger = logging.getLogger("consus-ai")
@@ -114,13 +116,16 @@ async def stream_supervisor_events(
 ) -> AsyncIterator[dict]:
     """Stream eventos tipados del supervisor para la UI.
 
-    Yields dicts con `type` en {"phase", "token", "done", "error"}:
+    Yields dicts con `type` en {"phase", "token", "event", "done", "error"}:
     - phase: frase narrativa de progreso (mapeada desde handoffs/tools).
     - token: chunk de texto de la respuesta final del supervisor.
+    - event: SemanticEvent emitido por una tool de un sub-agente, inline a
+      medida que ocurre. El frontend puede renderizar UI blocks reactivos.
     - done: fin del stream.
     - error: error inesperado durante el stream.
     """
     seen_phases: set[str] = set()
+    seen_event_keys: set[str] = set()
     handoff_emitted = False
     final_phase_emitted = False
     collected: list[str] = []
@@ -133,6 +138,24 @@ async def stream_supervisor_events(
             return None
         seen_phases.add(text)
         return {"type": "phase", "text": text}
+
+    def _try_parse_semantic_event(msg: Any) -> Optional[dict]:
+        """Si un ToolMessage trae un SemanticEvent JSON-serializado, devuelve
+        el frame SSE listo para yield. Dedup por tool_call_id."""
+        if not isinstance(msg, ToolMessage):
+            return None
+        key = getattr(msg, "tool_call_id", None) or getattr(msg, "id", None)
+        if key is None or key in seen_event_keys:
+            return None
+        content = getattr(msg, "content", "")
+        if not isinstance(content, str) or not content.lstrip().startswith("{"):
+            return None
+        try:
+            event = SemanticEvent.model_validate_json(content)
+        except ValidationError:
+            return None
+        seen_event_keys.add(key)
+        return {"type": "event", "event": event.model_dump()}
 
     def _subagent_from_namespace(namespace: tuple) -> Optional[str]:
         """Extrae el nombre del sub-agente del namespace de LangGraph.
@@ -170,6 +193,10 @@ async def stream_supervisor_events(
                                 event = _emit_phase(phrase)
                                 if event is not None:
                                     yield event
+                            if subagent is not None:
+                                semantic_event = _try_parse_semantic_event(msg)
+                                if semantic_event is not None:
+                                    yield semantic_event
                             # Capturar el AIMessage final del supervisor como
                             # fallback por si los chunks "messages" no llegan.
                             if (

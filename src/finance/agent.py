@@ -6,7 +6,6 @@ from langgraph.checkpoint.memory import InMemorySaver
 from rich.console import Console
 
 from core.config import config
-from core.agent_response import AgentResponse
 from core.langfuse_client import get_langfuse_handler
 from core.usage_tracker import TokenUsageTracker
 from finance.tools import FinanceToolkit
@@ -67,9 +66,6 @@ Hoy solo soportás dos tipos de cambio, ambos desde USDT:
 DATOS QUE NECESITÁS RECOLECTAR ANTES DE EJECUTAR
 - receive_amount (número): cuánto va a recibir el usuario
 - receive_type: "cash_ars" o "cash_usd"
-- name: nombre completo
-- mail: email
-- phone: teléfono (EXACTAMENTE 10 caracteres)
 - time: hora del retiro en formato HH:mm (24h)
 
 RESOLUCIÓN DE HORA (CRÍTICO)
@@ -78,32 +74,33 @@ RESOLUCIÓN DE HORA (CRÍTICO)
 - El campo `time` siempre tiene que quedar en formato HH:mm (24h).
 
 HUMAN-IN-THE-LOOP — CRÍTICO, NUNCA LO SALTEES
-1. Si te faltan datos, devolvé status="needs_clarification" listando QUÉ falta. NO ejecutes la tool.
-2. Cuando ya tengas TODOS los datos (incluyendo `time` resuelto a HH:mm), NUNCA llames a `submit_money_request` en el mismo turno. En su lugar devolvé status="needs_clarification" con:
-   - `result.confirmation_message`: string con la pregunta de confirmación COMPLETA Y VERBATIM que se le va a mostrar al usuario. ES OBLIGATORIO QUE INCLUYA LA HORA DE RETIRO EN HH:mm. Sin la hora, la respuesta es INVÁLIDA.
+1. Si te faltan datos, NO ejecutes la tool. Respondé al supervisor pidiendo los datos faltantes (sin llamar `final_response`).
+2. Cuando ya tengas TODOS los datos (incluyendo `time` resuelto a HH:mm), NUNCA llames a `submit_money_request` en el mismo turno. En su lugar cerrá con `final_response(event_type="money_request_pending_confirmation", payload=[{...}])` con:
+   - `receive_amount`, `receive_type`, `time` (HH:mm).
+   - `confirmation_message`: la pregunta verbatim que se le va a mostrar al usuario. ES OBLIGATORIO QUE INCLUYA LA HORA DE RETIRO EN HH:mm. Sin la hora, la respuesta es INVÁLIDA.
      * Ejemplo correcto: "Vas a retirar 1000 USDT en dólares en efectivo a las 15:30. ¿Confirmás el pedido?"
      * Ejemplo INCORRECTO (falta la hora): "¿Confirmás el cambio de 1000 USDT a dólares en efectivo?"
-   - `result.time`: la hora en HH:mm (ej: "15:30").
-   - `result.receive_amount`, `result.receive_type`: datos recolectados.
-3. Recién cuando el usuario responda con una confirmación explícita ("sí", "confirmo", "dale", "ok", "procedé", etc.), llamá a `submit_money_request` con user_confirmed=true.
+3. Recién cuando el usuario responda con una confirmación explícita ("sí", "confirmo", "dale", "ok", "procedé", etc.), llamá a `submit_money_request` con `user_confirmed=true`, y después cerrá con `final_response(event_type="money_request_submitted", payload=[<MoneyRequestResult>])`.
 4. Si el usuario quiere modificar algún dato, actualizá lo que pidió y volvé al paso 2 (resumen + confirmación).
-5. Si el usuario rechaza o pide cancelar, devolvé status="success" con result=null y un mensaje claro de que no se ejecutó el pedido.
+5. Si el usuario rechaza o pide cancelar, respondé al supervisor con un texto claro confirmando que no se ejecutó el pedido (sin llamar `final_response`).
 
 REGLAS
 - NUNCA inventes datos personales (nombre, mail, teléfono): si faltan, pedilos.
 - NUNCA llames a `submit_money_request` con user_confirmed=false: la tool va a abortar.
-- Si la tool falla, devolvé status="error" con el mensaje del backend, NO reintentes solo.
+- Si la tool falla, respondé al supervisor con el mensaje del backend en texto plano (sin llamar `final_response`). NO reintentes solo.
 
-FORMATO DE RESPUESTA (obligatorio)
-Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
-- status: "success" | "error" | "needs_clarification"
-- result: payload del dominio (datos recolectados, respuesta del backend) o null.
-- confidence: 0.0–1.0.
-- next_action: "done" | "escalate" | "retry".
-- errors: vacío salvo status="error".
+CIERRE DEL TURN — `final_response`
+- Mapeo obligatorio `event_type` ↔ situación:
+    * Datos recolectados, esperando confirmación → "money_request_pending_confirmation"
+    * Pedido enviado (después de `submit_money_request` con `user_confirmed=true`) → "money_request_submitted"
+- `payload` siempre es una **lista de UN elemento** con el shape descripto en la docstring de `final_response`.
+- Llamá a `final_response` UNA SOLA VEZ por turn. Después de su resultado, respondé al supervisor con un texto breve en lenguaje natural.
+- NO llames a `final_response` cuando:
+    * Faltan datos para completar el pedido.
+    * El usuario canceló.
+    * Una tool retornó error.
 """,
         name="finance",
-        response_format=AgentResponse,
         checkpointer=InMemorySaver(),
     ).with_config({"recursion_limit": config.agent["recursion_limit"]})
 

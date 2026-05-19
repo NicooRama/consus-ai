@@ -210,3 +210,1149 @@ Traceback (most recent call last):
 openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format 'SemanticEventsList': In context=('properties', 'payload'), 'additionalProperties' is required to be supplied and to be false.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
 During task with name 'generate_structured_response' and id '50b0b146-e10a-3c1a-b2f8-17def5d61cd8'
 During task with name 'supervisor' and id '11100d38-7c12-c554-78c3-037079d7e80e'
+2026-05-18 22:46:30,156 [INFO] consus-ai: API shutting down
+2026-05-18 22:46:42,347 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:46:42,354 [INFO] consus-ai: Redis cache online
+2026-05-18 22:46:42,354 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:46:43,252 [INFO] consus-ai: MongoDB online
+2026-05-18 22:46:43,613 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:46:43,614 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:46:44,203 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:46:44,687 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:46:46,969 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2282ms: All connection attempts failed
+2026-05-18 22:46:46,976 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:46:46,982 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (6ms)
+2026-05-18 22:46:47,001 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:46:47,007 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 22:46:47,025 [INFO] consus-ai: API ready
+2026-05-18 22:47:00,959 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:47:04,211 [ERROR] consus-ai: stream_supervisor_events failed: Error code: 400 - {'error': {'message': "Invalid schema for response_format 'SemanticEventsList': In context=('properties', 'payload', 'anyOf', '0'), schema must have a 'type' key.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\prebuilt\chat_agent_executor.py", line 784, in agenerate_structured_response
+    response = await model_with_structured_output.ainvoke(messages, config)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3375, in ainvoke
+    input_ = await coro_with_context(part(), context, create_task=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 5894, in ainvoke
+    return await self.bound.ainvoke(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 497, in ainvoke
+    llm_result = await self.agenerate_prompt(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1834, in agenerate_prompt
+    return await self.agenerate(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1792, in agenerate
+    raise exceptions[0]
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2084, in _agenerate_with_cache
+    async for chunk in self._astream(messages, stop=stop, **kwargs):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 3361, in _astream
+    async for chunk in super()._astream(*args, **kwargs):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1863, in _astream
+    _handle_openai_bad_request(e)
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 548, in _handle_openai_bad_request
+    raise e
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1836, in _astream
+    async with context_manager as response:
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\lib\streaming\chat\_completions.py", line 272, in __aenter__
+    raw_stream = await self.__api_request
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 2739, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\_base_client.py", line 1931, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\openai\_base_client.py", line 1716, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - {'error': {'message': "Invalid schema for response_format 'SemanticEventsList': In context=('properties', 'payload', 'anyOf', '0'), schema must have a 'type' key.", 'type': 'invalid_request_error', 'param': 'response_format', 'code': None}}
+During task with name 'generate_structured_response' and id 'b3a5d47e-6fa6-d81b-6e36-6f4ba3894eae'
+During task with name 'supervisor' and id '36edfc26-831f-fff5-9e57-e064038fae65'
+2026-05-18 22:48:25,987 [INFO] consus-ai: API shutting down
+2026-05-18 22:48:32,973 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:48:32,978 [INFO] consus-ai: Redis cache online
+2026-05-18 22:48:32,978 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:48:33,873 [INFO] consus-ai: MongoDB online
+2026-05-18 22:48:34,235 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:48:34,235 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:48:34,938 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:48:35,419 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:48:37,709 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2289ms: All connection attempts failed
+2026-05-18 22:48:37,715 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:48:37,719 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (4ms)
+2026-05-18 22:48:37,735 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:48:37,740 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 22:48:37,754 [INFO] consus-ai: API ready
+2026-05-18 22:48:45,666 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:49:35,065 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=15 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_VrI61t7Qyjh7CImrp9V9B3cd', 'name': 'transfer_to_poke_collection'}
+2026-05-18 22:49:36,221 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=16 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeballs_for_evolution_line', 'args': {'name': 'charmander', 'variant': 'normal'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:49:36,223 [INFO] poke-collection-ai: [tool:search_best_pokeballs_for_evolution_line] called name='charmander' variant='normal'
+2026-05-18 22:49:36,228 [INFO] consus-ai: Redis cache connected
+2026-05-18 22:49:36,233 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 22:49:36,240 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 22:49:36,252 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 22:49:36,432 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=17 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='normal', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png', pokeballs=[Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)]), PokemonPokeballsResponse(name='charmeleon', number=5, gender='male', variant='normal', form='charmeleon', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png', pokeballs=[Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0), Pokeball(id='691bb698e6fcb9c632b74755', name='Poke Ball', key='poke-ball', image='htt", 'content_len': 1196, 'tool_calls': [], 'tool_call_id': 'call_lnK3wmeZtn72rKto0MflxM6c', 'name': 'search_best_pokeballs_for_evolution_line'}
+2026-05-18 22:49:42,963 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=18 llm_output={'type': 'AIMessage', 'content_preview': '{"type":"pokemon_evolution_pokeballs_found","payload":{"evolution_line":[{"name":"charmander","number":4,"variant":"normal","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},{"name":"charmeleon","number":5,"variant":"normal","form":"charmeleon","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png","pokeballs":[{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"},{"id":"691bb698e6fcb9c632b74755","name":"Poke Ball","key":"poke-ball","image":"https://i.imgur.com/', 'content_len': 1193, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:53:16,041 [INFO] consus-ai: API shutting down
+2026-05-18 22:53:23,029 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:53:23,035 [INFO] consus-ai: Redis cache online
+2026-05-18 22:53:23,035 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:53:23,927 [INFO] consus-ai: MongoDB online
+2026-05-18 22:53:24,307 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:53:24,307 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:53:24,960 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:53:25,462 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:53:27,732 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2270ms: All connection attempts failed
+2026-05-18 22:53:27,738 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:53:27,744 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 22:53:27,760 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:53:27,765 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 22:53:27,780 [INFO] consus-ai: API ready
+2026-05-18 22:53:35,492 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:53:37,096 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=22 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_sv1Ig3LLqdLLtXgAq5loun7m', 'name': 'transfer_to_poke_collection'}
+2026-05-18 22:53:38,778 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=23 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:53:38,779 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 22:53:38,784 [INFO] consus-ai: Redis cache connected
+2026-05-18 22:53:38,791 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 22:53:38,798 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 22:53:38,814 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 22:53:38,985 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 22:53:38,996 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=24 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_AgRcUhxRZcNbB1epap7hXebN', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 22:53:45,543 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 556)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+During task with name 'model' and id '4eb43cef-6258-602f-a486-30d24b7b2c8c'
+During task with name 'poke_collection' and id '4ad357ca-29bc-57b8-6931-214af2845e59'
+2026-05-18 22:56:51,736 [INFO] consus-ai: API shutting down
+2026-05-18 22:57:10,111 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:57:10,117 [INFO] consus-ai: Redis cache online
+2026-05-18 22:57:10,117 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:57:11,111 [INFO] consus-ai: MongoDB online
+2026-05-18 22:57:11,463 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:57:11,463 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:57:12,272 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:57:12,757 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:57:15,056 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2299ms: All connection attempts failed
+2026-05-18 22:57:15,063 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:57:15,068 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 22:57:15,083 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:57:15,089 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (6ms)
+2026-05-18 22:57:15,104 [INFO] consus-ai: API ready
+2026-05-18 22:57:20,233 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 22:57:21,643 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=25 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_cdleaVIwvy7xeMtKDTybaa2K', 'name': 'transfer_to_poke_collection'}
+2026-05-18 22:57:22,738 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=26 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:57:22,740 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 22:57:22,745 [INFO] consus-ai: Redis cache connected
+2026-05-18 22:57:22,745 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 22:57:22,751 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 22:57:22,767 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 22:57:22,936 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 22:57:22,945 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=27 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_gdEHaA3UU0EizBr8SEAjFMp5', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 22:57:26,029 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=28 llm_output={'type': 'AIMessage', 'content_preview': '{"type":"pokemon_pokeballs_found","payload":{"name":"charmander shiny","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},"source":"functions.search_best_pokeball_for_pokemon"}', 'content_len': 555, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 22:59:17,353 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 22:59:17,358 [INFO] consus-ai: Redis cache online
+2026-05-18 22:59:17,358 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 22:59:18,317 [INFO] consus-ai: MongoDB online
+2026-05-18 22:59:18,698 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 22:59:18,698 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 22:59:19,394 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 22:59:19,908 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 22:59:22,184 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2275ms: All connection attempts failed
+2026-05-18 22:59:22,190 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 22:59:22,196 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 22:59:22,211 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 22:59:22,215 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 22:59:22,230 [INFO] consus-ai: API ready
+2026-05-18 22:59:23,024 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:00:21,597 [INFO] consus-ai: API shutting down
+2026-05-18 23:00:27,826 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:00:27,832 [INFO] consus-ai: Redis cache online
+2026-05-18 23:00:27,832 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:00:28,732 [INFO] consus-ai: MongoDB online
+2026-05-18 23:00:29,140 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:00:29,140 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:00:29,783 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:00:30,279 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:00:32,562 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2283ms: All connection attempts failed
+2026-05-18 23:00:32,568 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:00:32,573 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:00:32,588 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:00:32,607 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (19ms)
+2026-05-18 23:00:32,622 [INFO] consus-ai: API ready
+2026-05-18 23:00:37,002 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:00:38,531 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=34 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_W0WXvvuoqwKG6OimcPIxG6Lj', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:00:39,902 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=35 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:00:39,903 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:00:39,909 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:00:39,911 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:00:39,915 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:00:39,931 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:00:40,095 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:00:40,104 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=36 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_CNOpb3HieyRrWjwofIo9P7zp', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:00:50,448 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 556)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+During task with name 'model' and id '5926da36-7ea9-dbf4-5d6d-3a70ae8d828e'
+During task with name 'poke_collection' and id 'de6ba7cb-26df-f98a-2ce4-dbe643e1c10f'
+2026-05-18 23:03:09,877 [INFO] consus-ai: API shutting down
+2026-05-18 23:03:16,490 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:03:16,496 [INFO] consus-ai: Redis cache online
+2026-05-18 23:03:16,496 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:03:17,454 [INFO] consus-ai: MongoDB online
+2026-05-18 23:03:17,853 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:03:17,853 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:03:18,485 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:03:18,974 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:03:21,258 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2284ms: All connection attempts failed
+2026-05-18 23:03:21,265 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:03:21,269 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:03:21,284 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:03:21,288 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:03:21,303 [INFO] consus-ai: API ready
+2026-05-18 23:03:28,323 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:03:29,849 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=37 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_SkZ0mYNTUAp5LyZpeudrMlsb', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:03:31,192 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=38 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:03:31,193 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:03:31,199 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:03:31,204 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:03:31,209 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:03:31,223 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:03:31,390 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:03:31,400 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=39 last={'type': 'ToolMessage', 'content_preview': "source='poke_collection' type='pokemon_pokeballs_found' payload=[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 553, 'tool_calls': [], 'tool_call_id': 'call_XWquuU22VSxgXpyQcklbxkAQ', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:03:37,312 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 556)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+During task with name 'model' and id 'b01274be-5a63-1d83-1878-d4c2b3bbaba2'
+During task with name 'poke_collection' and id '792860a2-f71f-9641-afc2-6654e7f86dc7'
+2026-05-18 23:04:06,320 [INFO] consus-ai: API shutting down
+2026-05-18 23:04:12,739 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:04:12,744 [INFO] consus-ai: Redis cache online
+2026-05-18 23:04:12,744 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:04:13,476 [INFO] consus-ai: MongoDB online
+2026-05-18 23:04:13,881 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:04:13,881 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:04:14,469 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:04:14,954 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:04:17,248 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2295ms: All connection attempts failed
+2026-05-18 23:04:17,254 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:04:17,259 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:04:17,274 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:04:17,278 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:04:17,293 [INFO] consus-ai: API ready
+2026-05-18 23:04:31,949 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:04:33,925 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=40 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_gIKWMdXCAhrbbk1CWTme2n31', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:04:34,891 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=41 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:04:34,893 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:04:34,898 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:04:34,904 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:04:34,909 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:04:34,922 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:04:35,093 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:04:35,103 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=42 last={'type': 'ToolMessage', 'content_preview': "source='poke_collection' type='pokemon_pokeballs_found' payload=[{'name': 'charmander', 'number': 4, 'gender': 'male', 'variant': 'shiny', 'form': 'charmander', 'image': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', 'pokeballs': [{'id': '691bb9c4e6fcb9c632b74829', 'name': 'Level Ball', 'key': 'level-ball', 'image': 'https://i.imgur.com/rJhTvoD.png', '__v': 0}, {'id': '691bb977e6fcb9c632b747f9', 'name': 'Repeat Ball', 'key': 'repeat-ball', 'image': 'https://i.imgur.com/RqSOGo6.png', '__v': 0}]}]", 'content_len': 564, 'tool_calls': [], 'tool_call_id': 'call_TdznGM7uWcBuRPrfFARMfAbT', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:04:42,453 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 556)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+During task with name 'model' and id '3743bdd3-b8f6-4ebc-83b9-c276daa5acdf'
+During task with name 'poke_collection' and id 'f61d6901-cb21-f87f-c0c0-0cc93a3fbc3f'
+2026-05-18 23:05:42,354 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:05:42,359 [INFO] consus-ai: Redis cache online
+2026-05-18 23:05:42,359 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:05:43,224 [INFO] consus-ai: MongoDB online
+2026-05-18 23:05:43,619 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:05:43,620 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:05:44,321 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:05:44,816 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:05:47,089 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2273ms: All connection attempts failed
+2026-05-18 23:05:47,095 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:05:47,100 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:05:47,115 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:05:47,119 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:05:47,134 [INFO] consus-ai: API ready
+2026-05-18 23:05:49,121 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:05:50,458 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=43 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_buv7GAdUR2qzeEYmeyma7dge', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:05:51,589 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=44 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:05:51,591 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:05:51,596 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:05:51,601 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:05:51,606 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:05:51,625 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:05:51,790 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:05:51,799 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=45 last={'type': 'ToolMessage', 'content_preview': "source='poke_collection' type='pokemon_pokeballs_found' payload=[{'name': 'charmander', 'number': 4, 'gender': 'male', 'variant': 'shiny', 'form': 'charmander', 'image': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', 'pokeballs': [{'id': '691bb9c4e6fcb9c632b74829', 'name': 'Level Ball', 'key': 'level-ball', 'image': 'https://i.imgur.com/rJhTvoD.png', '__v': 0}, {'id': '691bb977e6fcb9c632b747f9', 'name': 'Repeat Ball', 'key': 'repeat-ball', 'image': 'https://i.imgur.com/RqSOGo6.png', '__v': 0}]}]", 'content_len': 564, 'tool_calls': [], 'tool_call_id': 'call_4p1A5enrPuoxj65kPQL9qk0g', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:05:59,143 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 556)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 556)..
+During task with name 'model' and id 'a34ef1ba-c435-b27e-d8dd-2ba3e4a291d5'
+During task with name 'poke_collection' and id '4794eb5f-feb3-9b5b-1393-27f8f03bfdd2'
+2026-05-18 23:07:50,530 [INFO] consus-ai: API shutting down
+2026-05-18 23:07:56,736 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:07:56,741 [INFO] consus-ai: Redis cache online
+2026-05-18 23:07:56,741 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:07:57,637 [INFO] consus-ai: MongoDB online
+2026-05-18 23:07:58,040 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:07:58,040 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:07:58,826 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:07:59,325 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:08:01,609 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2283ms: All connection attempts failed
+2026-05-18 23:08:01,618 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:08:01,624 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (6ms)
+2026-05-18 23:08:01,643 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:08:01,647 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:08:01,664 [INFO] consus-ai: API ready
+2026-05-18 23:08:04,891 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:08:06,292 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=46 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_f0ZwUpWPigfdZazRIct4BWYr', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:08:07,842 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=47 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:08:07,843 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:08:07,849 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:08:07,849 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:08:07,854 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:08:07,873 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:08:08,050 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:08:08,062 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=48 last={'type': 'ToolMessage', 'content_preview': 'source=\'poke_collection\' type=\'pokemon_pokeballs_found\' payload=[\'{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png","__v":0},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png","__v":0}]}\']', 'content_len': 534, 'tool_calls': [], 'tool_call_id': 'call_Y7hSbTefzNMsmSmDV9qhP6JJ', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:08:11,526 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=49 llm_output={'type': 'AIMessage', 'content_preview': '{"type":"pokemon_pokeballs_found","payload":{"name":"charmander shiny","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},"source":"functions.search_best_pokeball_for_pokemon"}', 'content_len': 555, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:10:37,799 [INFO] consus-ai: API shutting down
+2026-05-18 23:10:44,202 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:10:44,207 [INFO] consus-ai: Redis cache online
+2026-05-18 23:10:44,208 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:10:45,110 [INFO] consus-ai: MongoDB online
+2026-05-18 23:10:45,495 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:10:45,495 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:10:46,193 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:10:46,686 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:10:48,959 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2273ms: All connection attempts failed
+2026-05-18 23:10:48,964 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:10:48,970 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:10:48,985 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:10:48,990 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:10:49,004 [INFO] consus-ai: API ready
+2026-05-18 23:10:56,332 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:11:17,983 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=55 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_vgOQCHSpSdCSiuMi7rcSZkIp', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:11:19,479 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=56 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander shiny', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:11:19,481 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander shiny' variant='shiny'
+2026-05-18 23:11:19,485 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:11:19,486 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:11:19,491 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:11:19,512 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:11:19,681 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 0 match(es)
+2026-05-18 23:11:19,691 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=57 last={'type': 'ToolMessage', 'content_preview': "source='poke_collection' type='pokemon_pokeballs_found' payload=[]", 'content_len': 66, 'tool_calls': [], 'tool_call_id': 'call_pzbeu3mtZS2y8kcpDilGrd1I', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:11:20,897 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'error', 'payload': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 98, in _parse_with_schema
+    return adapter.validate_python(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\type_adapter.py", line 441, in validate_python
+    return self.validator.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'error', 'payload': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 420, in parse
+    return _parse_with_schema(self.schema, self.schema_kind, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 102, in _parse_with_schema
+    raise ValueError(msg) from e
+ValueError: Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'error', 'payload': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'error', 'payload': None}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+During task with name 'model' and id 'f6d33906-ae85-5ae6-85ff-033278213b14'
+During task with name 'poke_collection' and id '3ed73ad9-a76d-d8e7-28d9-e6cc3603d790'
+2026-05-18 23:12:36,270 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=58 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_WhayhgKULM39uu8N8CIP9bxs', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:12:37,222 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=59 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:12:37,223 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:12:37,228 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:12:37,234 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:12:37,247 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:12:37,425 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:12:37,434 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=60 last={'type': 'ToolMessage', 'content_preview': 'source=\'poke_collection\' type=\'pokemon_pokeballs_found\' payload=[\'{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png","__v":0},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png","__v":0}]}\']', 'content_len': 534, 'tool_calls': [], 'tool_call_id': 'call_ZvJqiv4LKIpewUquBWGkDhn6', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:12:41,403 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=61 llm_output={'type': 'AIMessage', 'content_preview': '{"type":"pokemon_pokeballs_found","payload":{"name":"charmander shiny","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]},"source":"functions.search_best_pokeball_for_pokemon"}', 'content_len': 555, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:12:53,099 [INFO] consus-ai: API shutting down
+2026-05-18 23:13:00,022 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:13:00,027 [INFO] consus-ai: Redis cache online
+2026-05-18 23:13:00,027 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:13:00,862 [INFO] consus-ai: MongoDB online
+2026-05-18 23:13:01,244 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:13:01,244 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:13:01,925 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:13:02,400 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:13:04,684 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2284ms: All connection attempts failed
+2026-05-18 23:13:04,691 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:13:04,696 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:13:04,711 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:13:04,715 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:13:04,731 [INFO] consus-ai: API ready
+2026-05-18 23:14:23,396 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:14:25,093 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=65 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_cuQOQAjafHrzEWiKCYpFIIPF', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:14:26,375 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=66 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:14:26,377 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:14:26,381 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:14:26,383 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:14:26,388 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:14:26,415 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:14:26,606 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:14:26,618 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=67 last={'type': 'ToolMessage', 'content_preview': 'source=\'poke_collection\' type=\'pokemon_pokeballs_found\' payload=[\'{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png","__v":0},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png","__v":0}]}\']', 'content_len': 534, 'tool_calls': [], 'tool_call_id': 'call_s7VbcZp7pn7KIQy0RVbWVR4j', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:14:29,058 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'response', 'pay...l-artwork/shiny/4.png'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 98, in _parse_with_schema
+    return adapter.validate_python(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\pydantic\type_adapter.py", line 441, in validate_python
+    return self.validator.validate_python(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'response', 'pay...l-artwork/shiny/4.png'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 420, in parse
+    return _parse_with_schema(self.schema, self.schema_kind, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 102, in _parse_with_schema
+    raise ValueError(msg) from e
+ValueError: Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'response', 'pay...l-artwork/shiny/4.png'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Failed to parse data to SemanticEvent: 1 validation error for SemanticEvent
+source
+  Field required [type=missing, input_value={'type': 'response', 'pay...l-artwork/shiny/4.png'}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing.
+During task with name 'model' and id '44065fc3-3717-2646-50ca-9c91a21783cb'
+During task with name 'poke_collection' and id '45818cd2-00af-6fa5-c26e-7b625c48c08c'
+2026-05-18 23:17:49,465 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:17:49,470 [INFO] consus-ai: Redis cache online
+2026-05-18 23:17:49,470 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:17:50,414 [INFO] consus-ai: MongoDB online
+2026-05-18 23:17:50,817 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:17:50,817 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:17:51,527 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:17:52,024 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:17:54,299 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2275ms: All connection attempts failed
+2026-05-18 23:17:54,305 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:17:54,310 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:17:54,326 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:17:54,331 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:17:54,345 [INFO] consus-ai: API ready
+2026-05-18 23:17:57,670 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:18:01,044 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=68 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_HpgueFku7igm3YmR7nW8isBo', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:18:02,605 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=69 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:18:02,608 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:18:02,612 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:18:02,612 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:18:02,617 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:18:02,635 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:18:02,802 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:18:02,811 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=70 last={'type': 'ToolMessage', 'content_preview': "source='poke_collection' type='pokemon_pokeballs_found' payload=[{'name': 'charmander', 'number': 4, 'gender': 'male', 'variant': 'shiny', 'form': 'charmander', 'image': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', 'pokeballs': [{'id': '691bb9c4e6fcb9c632b74829', 'name': 'Level Ball', 'key': 'level-ball', 'image': 'https://i.imgur.com/rJhTvoD.png', '__v': 0}, {'id': '691bb977e6fcb9c632b747f9', 'name': 'Repeat Ball', 'key': 'repeat-ball', 'image': 'https://i.imgur.com/RqSOGo6.png', '__v': 0}]}]", 'content_len': 564, 'tool_calls': [], 'tool_call_id': 'call_mCmvgS5q2GdFfzoZN9oUhJRy', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:18:07,244 [ERROR] consus-ai: stream_supervisor_events failed: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 340)..
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 410, in parse
+    data = json.loads(raw_text)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Nico\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2 column 1 (char 340)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1075, in _handle_model_output
+    structured_response = provider_strategy_binding.parse(output)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\structured_output.py", line 417, in parse
+    raise ValueError(msg) from e
+ValueError: Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 340).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Proyectos\consus-ai\src\core\supervisor_run.py", line 151, in stream_supervisor_events
+    async for namespace, mode, data in supervisor.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 557, in atick
+    _panic_or_proceed(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 492, in ainvoke
+    ret = await asyncio.create_task(coro, context=context)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph_supervisor\supervisor.py", line 116, in acall_agent
+    output = await agent.ainvoke(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4057, in ainvoke
+    async for chunk in self.astream(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3407, in astream
+    async for _ in runner.atick(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 396, in atick
+    await arun_with_retry(
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 706, in arun_with_retry
+    return await task.proc.ainvoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 733, in ainvoke
+    input = await asyncio.create_task(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 501, in ainvoke
+    ret = await self.afunc(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1380, in amodel_node
+    model_response = await _execute_model_async(request)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1357, in _execute_model_async
+    handled_output = _handle_model_output(output, effective_response_format)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Proyectos\consus-ai\.venv\Lib\site-packages\langchain\agents\factory.py", line 1081, in _handle_model_output
+    raise validation_error from exc
+langchain.agents.structured_output.StructuredOutputValidationError: Failed to parse structured output for tool 'SemanticEvent': Native structured output expected valid JSON for SemanticEvent, but parsing failed: Extra data: line 2 column 1 (char 340)..
+During task with name 'model' and id 'c81b3306-5d5c-ddeb-d2d4-a86f967a32ba'
+During task with name 'poke_collection' and id '18bd698f-c21c-38d9-f9b2-078fe98f23ca'
+2026-05-18 23:27:27,265 [INFO] consus-ai: API shutting down
+2026-05-18 23:27:33,424 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:27:33,429 [INFO] consus-ai: Redis cache online
+2026-05-18 23:27:33,429 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:27:34,366 [INFO] consus-ai: MongoDB online
+2026-05-18 23:27:34,753 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:27:34,753 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:27:35,391 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:27:35,903 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:27:38,179 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2276ms: All connection attempts failed
+2026-05-18 23:27:38,185 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:27:38,191 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (6ms)
+2026-05-18 23:27:38,206 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:27:38,211 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 23:27:38,225 [INFO] consus-ai: API ready
+2026-05-18 23:27:40,681 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:27:42,517 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=71 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_X8mOjiUOpUs1uLJv9khpGmuG', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:27:44,148 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=72 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:27:44,150 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:27:44,155 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:27:44,155 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:27:44,160 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:27:44,177 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:27:44,340 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:27:44,353 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=73 last={'type': 'ToolMessage', 'content_preview': '{"source":"poke_collection","type":"pokemon_pokeballs_found","payload":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png","__v":0},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png","__v":0}]}]}', 'content_len': 540, 'tool_calls': [], 'tool_call_id': 'call_SVCReurmuO7SLyvv5WtAFh3j', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:27:46,454 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=74 llm_output={'type': 'AIMessage', 'content_preview': 'La mejor pokébola para un Charmander shiny es la **Level Ball** y también puedes usar la **Repeat Ball**.\n\n### Level Ball\n![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n### Repeat Ball\n![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nEstas pokébolas son las más efectivas para capturar a Charmander en su variante shiny.', 'content_len': 321, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:32:07,357 [INFO] consus-ai: API shutting down
+2026-05-18 23:32:13,699 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:32:13,706 [INFO] consus-ai: Redis cache online
+2026-05-18 23:32:13,706 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:32:14,803 [INFO] consus-ai: MongoDB online
+2026-05-18 23:32:15,188 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:32:15,189 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:32:15,956 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:32:16,482 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:32:18,761 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2280ms: All connection attempts failed
+2026-05-18 23:32:18,767 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:32:18,771 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (4ms)
+2026-05-18 23:32:18,786 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:32:18,791 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:32:18,808 [INFO] consus-ai: API ready
+2026-05-18 23:32:22,235 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:32:24,425 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=78 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_45kFtSZArIIDPHEVihZpNMF7', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:32:25,934 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=79 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:32:25,936 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:32:25,941 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:32:25,942 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:32:25,948 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:32:25,965 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:32:26,135 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:32:26,145 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=80 last={'type': 'ToolMessage', 'content_preview': '{"source":"poke_collection","type":"pokemon_pokeballs_found","payload":[{"name":"charmander","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png","__v":0},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png","__v":0}]}]}', 'content_len': 540, 'tool_calls': [], 'tool_call_id': 'call_e38wxzUNTXxPGwEKnjwqcLrz', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:32:28,217 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=81 llm_output={'type': 'AIMessage', 'content_preview': 'La mejor pokébola para un Charmander shiny es la **Level Ball** y también puedes usar la **Repeat Ball**.\n\n### Level Ball\n![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n### Repeat Ball\n![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nEstas pokébolas son las más efectivas para capturar a Charmander en su variante shiny.', 'content_len': 321, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:39:31,932 [INFO] consus-ai: API shutting down
+2026-05-18 23:39:37,991 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:39:37,996 [INFO] consus-ai: Redis cache online
+2026-05-18 23:39:37,996 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:39:38,863 [INFO] consus-ai: MongoDB online
+2026-05-18 23:39:39,233 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:39:39,233 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:39:39,887 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:39:40,377 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:39:42,655 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2278ms: All connection attempts failed
+2026-05-18 23:39:42,662 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:39:42,667 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-18 23:39:42,684 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:39:42,689 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-18 23:39:42,707 [INFO] consus-ai: API ready
+2026-05-18 23:39:48,667 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:39:53,052 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=85 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_BS4tvHOXK3Ke9hyZenlwAvlC', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:39:55,994 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=86 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:39:55,996 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:39:56,000 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:39:56,001 [INFO] poke-collection-ai: Cache MISS poke_collection:pokeballs:list
+2026-05-18 23:39:56,001 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokemon-pokeballs
+2026-05-18 23:39:56,002 [INFO] poke-collection-ai: Cache MISS poke_collection:pokeball_catalog:list
+2026-05-18 23:39:56,002 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokeballs
+2026-05-18 23:39:56,003 [INFO] poke-collection-ai: Cache MISS poke_collection:pokemons:list
+2026-05-18 23:39:56,004 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokes
+2026-05-18 23:39:56,112 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokeballs → 200 (110ms)
+2026-05-18 23:39:56,113 [INFO] poke-collection-ai: Fetched 27 pokeballs
+2026-05-18 23:39:56,505 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokemon-pokeballs → 200 (503ms)
+2026-05-18 23:39:56,517 [INFO] poke-collection-ai: Fetched 2367 pokemon pokeballs
+2026-05-18 23:39:56,589 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/pokes → 200 (585ms)
+2026-05-18 23:39:56,768 [INFO] poke-collection-ai: Fetched 1350 pokemons
+2026-05-18 23:39:56,771 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:39:56,782 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=87 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_jnkep9GU3hK20o7phR7TJNsF', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:40:02,507 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=88 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'final_response', 'args': {'event_type': 'pokemon_pokeballs_found', 'payload': [{'name': 'charmander shiny', 'number': 4, 'gender': 'male', 'variant': 'shiny', 'form': 'charmander', 'image': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', 'pokeballs': [{'id': '691bb9c4e6fcb9c632b74829', 'name': 'Level Ball', 'key': 'level-ball', 'image': 'https://i.imgur.com/rJhTvoD.png'}, {'id': '691bb977e6fcb9c632b747f9', 'name': 'Repeat Ball', 'key': 'repeat-ball', 'image': 'https://i.imgur.com/RqSOGo6.png'}]}]}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:40:02,509 [INFO] poke-collection-ai: [tool:final_response] event_type='pokemon_pokeballs_found' payload_len=1
+2026-05-18 23:40:02,511 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=89 last={'type': 'ToolMessage', 'content_preview': '{"source":"poke_collection","type":"pokemon_pokeballs_found","payload":[{"name":"charmander shiny","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]}]}', 'content_len': 530, 'tool_calls': [], 'tool_call_id': 'call_Sn50f0fXYzgPDp8EDFjERzdw', 'name': 'final_response'}
+2026-05-18 23:40:06,049 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=90 llm_output={'type': 'AIMessage', 'content_preview': 'La mejor pokébola para un Charmander shiny es la **Level Ball** y también puedes usar la **Repeat Ball**.\n\n### Level Ball\n![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n### Repeat Ball\n![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nEstas pokébolas son las más efectivas para capturar a Charmander en su variante shiny.', 'content_len': 321, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:53:29,595 [INFO] consus-ai: API shutting down
+2026-05-18 23:53:50,362 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-18 23:53:50,368 [INFO] consus-ai: Redis cache online
+2026-05-18 23:53:50,368 [INFO] consus-ai: Checking MongoDB...
+2026-05-18 23:53:51,513 [INFO] consus-ai: MongoDB online
+2026-05-18 23:53:51,913 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-18 23:53:51,914 [INFO] consus-ai: Building supervisor agent...
+2026-05-18 23:53:52,682 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-18 23:53:53,231 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-18 23:53:55,513 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2281ms: All connection attempts failed
+2026-05-18 23:53:55,519 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-18 23:53:55,638 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (118ms)
+2026-05-18 23:53:55,653 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-18 23:53:55,657 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-18 23:53:55,684 [INFO] consus-ai: API ready
+2026-05-18 23:53:58,939 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-18 23:54:01,080 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=92 last={'type': 'ToolMessage', 'content_preview': 'Successfully transferred to poke_collection', 'content_len': 43, 'tool_calls': [], 'tool_call_id': 'call_GulNazRdrA53ouwTR2kc1vg9', 'name': 'transfer_to_poke_collection'}
+2026-05-18 23:54:03,952 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=93 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'search_best_pokeball_for_pokemon', 'args': {'pokemon_form_name': 'charmander', 'variant': 'shiny'}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:54:03,954 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] called pokemon_form_name='charmander' variant='shiny'
+2026-05-18 23:54:03,959 [INFO] consus-ai: Redis cache connected
+2026-05-18 23:54:03,960 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeball_catalog:list (27 items)
+2026-05-18 23:54:03,964 [INFO] poke-collection-ai: Cache HIT poke_collection:pokeballs:list (2367 items)
+2026-05-18 23:54:03,982 [INFO] poke-collection-ai: Cache HIT poke_collection:pokemons:list (1350 items)
+2026-05-18 23:54:04,149 [INFO] poke-collection-ai: [tool:search_best_pokeball_for_pokemon] returning 1 match(es)
+2026-05-18 23:54:04,162 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=94 last={'type': 'ToolMessage', 'content_preview': "[PokemonPokeballsResponse(name='charmander', number=4, gender='male', variant='shiny', form='charmander', image='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', pokeballs=[Pokeball(id='691bb9c4e6fcb9c632b74829', name='Level Ball', key='level-ball', image='https://i.imgur.com/rJhTvoD.png', __v=0), Pokeball(id='691bb977e6fcb9c632b747f9', name='Repeat Ball', key='repeat-ball', image='https://i.imgur.com/RqSOGo6.png', __v=0)])]", 'content_len': 489, 'tool_calls': [], 'tool_call_id': 'call_nO9LUxJJ7HPpsbwNUGYkxjX7', 'name': 'search_best_pokeball_for_pokemon'}
+2026-05-18 23:54:07,994 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=95 llm_output={'type': 'AIMessage', 'content_preview': '', 'content_len': 0, 'tool_calls': [{'name': 'final_response', 'args': {'event_type': 'pokemon_pokeballs_found', 'payload': [{'name': 'charmander shiny', 'number': 4, 'gender': 'male', 'variant': 'shiny', 'form': 'charmander', 'image': 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png', 'pokeballs': [{'id': '691bb9c4e6fcb9c632b74829', 'name': 'Level Ball', 'key': 'level-ball', 'image': 'https://i.imgur.com/rJhTvoD.png'}, {'id': '691bb977e6fcb9c632b747f9', 'name': 'Repeat Ball', 'key': 'repeat-ball', 'image': 'https://i.imgur.com/RqSOGo6.png'}]}]}}], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:54:07,996 [INFO] poke-collection-ai: [tool:final_response] event_type='pokemon_pokeballs_found' payload_len=1
+2026-05-18 23:54:07,998 [INFO] poke-collection-ai: [poke_agent:before_model] step msgs=96 last={'type': 'ToolMessage', 'content_preview': '{"source":"poke_collection","type":"pokemon_pokeballs_found","payload":[{"name":"charmander shiny","number":4,"gender":"male","variant":"shiny","form":"charmander","image":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/4.png","pokeballs":[{"id":"691bb9c4e6fcb9c632b74829","name":"Level Ball","key":"level-ball","image":"https://i.imgur.com/rJhTvoD.png"},{"id":"691bb977e6fcb9c632b747f9","name":"Repeat Ball","key":"repeat-ball","image":"https://i.imgur.com/RqSOGo6.png"}]}]}', 'content_len': 530, 'tool_calls': [], 'tool_call_id': 'call_PKdhB4YgBO097sHwcPPydajR', 'name': 'final_response'}
+2026-05-18 23:54:09,795 [INFO] poke-collection-ai: [poke_agent:after_model] step msgs=97 llm_output={'type': 'AIMessage', 'content_preview': 'La mejor pokébola para un Charmander shiny es la **Level Ball** y también puedes usar la **Repeat Ball**.\n\n### Level Ball\n![Level Ball](https://i.imgur.com/rJhTvoD.png)\n\n### Repeat Ball\n![Repeat Ball](https://i.imgur.com/RqSOGo6.png)\n\nEstas pokébolas son las más efectivas para capturar a Charmander en su variante shiny.', 'content_len': 321, 'tool_calls': [], 'tool_call_id': None, 'name': 'poke_collection'}
+2026-05-18 23:59:56,466 [INFO] consus-ai: API shutting down
+2026-05-19 00:00:05,638 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-19 00:00:05,645 [INFO] consus-ai: Redis cache online
+2026-05-19 00:00:05,645 [INFO] consus-ai: Checking MongoDB...
+2026-05-19 00:00:06,563 [INFO] consus-ai: MongoDB online
+2026-05-19 00:00:06,981 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-19 00:00:06,982 [INFO] consus-ai: Building supervisor agent...
+2026-05-19 00:00:07,702 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-19 00:00:08,220 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-19 00:00:10,530 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2310ms: All connection attempts failed
+2026-05-19 00:00:10,538 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-19 00:00:10,544 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-19 00:00:10,561 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-19 00:00:10,566 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (5ms)
+2026-05-19 00:00:10,586 [INFO] consus-ai: API ready
+2026-05-19 00:00:30,676 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-19 00:00:40,219 [INFO] power-sandwiches-ai: [tool:create_sandwiches] called powers=[TargetPowerInput(mealPower='Sparkling', type='Poison', level=3)] multiplayer=False noHerba=False
+2026-05-19 00:00:40,220 [INFO] power-sandwiches-ai: POST http://localhost:9636/sv-sandwiches/api/sandwiches body={'powers': [{'mealPower': 'Sparkling', 'type': 'Poison', 'level': 3}], 'multiplayer': False, 'noHerba': False}
+2026-05-19 00:00:40,426 [INFO] power-sandwiches-ai: POST http://localhost:9636/sv-sandwiches/api/sandwiches → 200 (205ms)
+2026-05-19 00:00:40,426 [INFO] power-sandwiches-ai: Generated 2 sandwich(es) for powers=[{'mealPower': 'Sparkling', 'type': 'Poison', 'level': 3}]
+2026-05-19 00:00:40,426 [INFO] power-sandwiches-ai: [tool:create_sandwiches] returning 2 sandwich(es)
+2026-05-19 00:00:50,904 [INFO] power-sandwiches-ai: [tool:final_response] event_type='sandwiches_created' payload_len=2
+2026-05-19 00:01:54,837 [INFO] power-sandwiches-ai: [tool:create_sandwiches] called powers=[TargetPowerInput(mealPower='Sparkling', type='Poison', level=3)] multiplayer=False noHerba=False
+2026-05-19 00:01:54,837 [INFO] power-sandwiches-ai: POST http://localhost:9636/sv-sandwiches/api/sandwiches body={'powers': [{'mealPower': 'Sparkling', 'type': 'Poison', 'level': 3}], 'multiplayer': False, 'noHerba': False}
+2026-05-19 00:01:54,874 [INFO] power-sandwiches-ai: POST http://localhost:9636/sv-sandwiches/api/sandwiches → 200 (37ms)
+2026-05-19 00:01:54,874 [INFO] power-sandwiches-ai: Generated 2 sandwich(es) for powers=[{'mealPower': 'Sparkling', 'type': 'Poison', 'level': 3}]
+2026-05-19 00:01:54,874 [INFO] power-sandwiches-ai: [tool:create_sandwiches] returning 2 sandwich(es)
+2026-05-19 00:02:03,534 [INFO] power-sandwiches-ai: [tool:final_response] event_type='sandwiches_created' payload_len=2
+2026-05-19 00:06:29,041 [INFO] consus-ai: API shutting down
+2026-05-19 00:06:36,217 [INFO] consus-ai: API starting — checking Redis cache...
+2026-05-19 00:06:36,222 [INFO] consus-ai: Redis cache online
+2026-05-19 00:06:36,222 [INFO] consus-ai: Checking MongoDB...
+2026-05-19 00:06:37,136 [INFO] consus-ai: MongoDB online
+2026-05-19 00:06:37,570 [INFO] consus-ai: Langfuse: ok (http://localhost:3010)
+2026-05-19 00:06:37,571 [INFO] consus-ai: Building supervisor agent...
+2026-05-19 00:06:38,270 [INFO] consus-ai: LangGraph checkpointer: MongoDB (db=consus-ai-dev)
+2026-05-19 00:06:38,823 [INFO] stockear-ai: GET http://localhost:8090/api/health
+2026-05-19 00:06:41,104 [ERROR] stockear-ai: GET http://localhost:8090/api/health failed after 2281ms: All connection attempts failed
+2026-05-19 00:06:41,112 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health
+2026-05-19 00:06:41,118 [INFO] poke-collection-ai: GET http://localhost:9630/poke-collection/api/health → 200 (5ms)
+2026-05-19 00:06:41,134 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/
+2026-05-19 00:06:41,139 [INFO] power-sandwiches-ai: GET http://localhost:9636/sv-sandwiches/api/ → 200 (4ms)
+2026-05-19 00:06:41,156 [INFO] consus-ai: API ready
+2026-05-19 00:06:44,422 [INFO] consus-ai: Mongo connected (db=consus-ai-dev)
+2026-05-19 00:06:54,898 [INFO] finance-ai: [tool:get_current_time] returning 2026-05-19 00:06
+2026-05-19 00:39:26,468 [INFO] consus-ai: API shutting down

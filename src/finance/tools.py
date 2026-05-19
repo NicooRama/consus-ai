@@ -1,14 +1,20 @@
 import logging
 from datetime import datetime
-from typing import Literal
+from typing import List, Literal
 
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
+from core.models import SemanticEvent
 from finance.models import MoneyRequestParams, MoneyRequestResult
 from finance.service import FinanceService
 
 logger = logging.getLogger("finance-ai")
+
+SemanticEventType = Literal[
+    "money_request_pending_confirmation",
+    "money_request_submitted",
+]
 
 
 class SubmitMoneyRequestInput(BaseModel):
@@ -72,4 +78,38 @@ class FinanceToolkit:
             logger.info("[tool:get_current_time] returning %s", formatted)
             return formatted
 
-        return [submit_money_request, get_current_time]
+        @tool
+        async def final_response(
+            event_type: SemanticEventType,
+            payload: List[dict],
+        ) -> str:
+            """
+            USALA SIEMPRE COMO ÚLTIMA TOOL para emitir el evento estructurado al usuario.
+
+            Llamala una sola vez al final del turn. Los eventos posibles son:
+
+            - "money_request_pending_confirmation": cuando ya recolectaste todos los datos
+                y necesitás confirmación explícita del usuario ANTES de ejecutar el pedido.
+                `payload` debe ser una lista de UN elemento con la forma:
+                  [{
+                    "receive_amount": <float>,
+                    "receive_type": "cash_ars" | "cash_usd",
+                    "time": "HH:mm",
+                    "confirmation_message": "<pregunta verbatim, OBLIGATORIO incluir la hora>"
+                  }]
+
+            - "money_request_submitted": cuando ya ejecutaste `submit_money_request`. El
+                `payload` debe ser una lista de UN elemento con el `MoneyRequestResult` que
+                devolvió la tool (con `success`, `message`, etc.), sin recortes ni renombrar.
+
+            NO llames a `final_response` para errores ni para pedir aclaraciones por
+            datos faltantes — para esos casos respondé al supervisor en texto natural.
+            """
+            event = SemanticEvent(
+                source="finance",
+                type=event_type,
+                payload=payload,
+            )
+            return event.model_dump_json()
+
+        return [submit_money_request, get_current_time, final_response]
