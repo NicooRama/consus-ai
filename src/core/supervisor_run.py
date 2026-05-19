@@ -17,6 +17,7 @@ from core.config import config
 from core.langfuse_client import trace_request
 from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
+from poke_collection.ui import pokemonPokeballsToUIBlocks
 
 logger = logging.getLogger("consus-ai")
 
@@ -126,6 +127,7 @@ async def stream_supervisor_events(
     """
     seen_phases: set[str] = set()
     seen_event_keys: set[str] = set()
+    seen_subagents: set[str] = set()
     handoff_emitted = False
     final_phase_emitted = False
     collected: list[str] = []
@@ -138,6 +140,14 @@ async def stream_supervisor_events(
             return None
         seen_phases.add(text)
         return {"type": "phase", "text": text}
+
+    def _semantic_to_ui(event: SemanticEvent) -> dict:
+        """Convierte un SemanticEvent en un UI block."""
+        print(event)
+        if(event.type == "pokemon_pokeballs_found"):
+            blocks = [b.model_dump() for b in pokemonPokeballsToUIBlocks(event.payload)]
+            return {"type": "ui_blocks", "blocks": blocks}
+        return {"type": "event", "event": event.model_dump()}
 
     def _try_parse_semantic_event(msg: Any) -> Optional[dict]:
         """Si un ToolMessage trae un SemanticEvent JSON-serializado, devuelve
@@ -155,7 +165,7 @@ async def stream_supervisor_events(
         except ValidationError:
             return None
         seen_event_keys.add(key)
-        return {"type": "event", "event": event.model_dump()}
+        return _semantic_to_ui(event)
 
     def _subagent_from_namespace(namespace: tuple) -> Optional[str]:
         """Extrae el nombre del sub-agente del namespace de LangGraph.
@@ -178,22 +188,29 @@ async def stream_supervisor_events(
                 subgraphs=True,
             ):
                 subagent = _subagent_from_namespace(namespace)
+                # El handoff phrase se emite cuando el sub-agente realmente
+                # arranca (su namespace aparece en el stream), no cuando el
+                # supervisor declara el tool_call. Esto evita frases fantasma
+                # si el LLM dispara transfers en paralelo o se equivoca de
+                # agente y langgraph no llega a ejecutarlos.
+                if subagent is not None and subagent not in seen_subagents:
+                    seen_subagents.add(subagent)
+                    handoff_phrase = phrase_for_handoff(f"transfer_to_{subagent}")
+                    if handoff_phrase:
+                        handoff_emitted = True
+                        event = _emit_phase(handoff_phrase)
+                        if event is not None:
+                            yield event
                 if mode == "updates":
-                    for node, payload in (data or {}).items():
+                    for _node, payload in (data or {}).items():
                         messages = payload.get("messages", []) if isinstance(payload, dict) else []
                         for msg in messages:
-                            for tc in getattr(msg, "tool_calls", None) or []:
-                                tool_name = tc.get("name")
-                                if subagent is None:
-                                    phrase = phrase_for_handoff(tool_name)
-                                    if phrase:
-                                        handoff_emitted = True
-                                else:
-                                    phrase = phrase_for_tool(subagent, tool_name)
-                                event = _emit_phase(phrase)
-                                if event is not None:
-                                    yield event
                             if subagent is not None:
+                                for tc in getattr(msg, "tool_calls", None) or []:
+                                    phrase = phrase_for_tool(subagent, tc.get("name"))
+                                    event = _emit_phase(phrase)
+                                    if event is not None:
+                                        yield event
                                 semantic_event = _try_parse_semantic_event(msg)
                                 if semantic_event is not None:
                                     yield semantic_event

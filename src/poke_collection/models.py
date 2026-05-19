@@ -14,10 +14,9 @@ class PokemonPokeballs(BaseModel):
 
 class Pokeball(BaseModel):
     model_config = {"populate_by_name": True, "extra": "allow"}
-    id: Optional[str] = Field(default=None, alias="_id")
     name: str
     key: str
-    image: Optional[str] = None
+    image: Optional[str] = ""
 
 class PokemonForm(BaseModel):
     model_config = {"extra": "allow"}
