@@ -17,7 +17,7 @@ from core.config import config
 from core.langfuse_client import trace_request
 from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
-from poke_collection.ui import pokemonPokeballsToUIBlocks
+from poke_collection.ui import pokemon_pokeballs_to_ui_blocks
 
 logger = logging.getLogger("consus-ai")
 
@@ -144,8 +144,8 @@ async def stream_supervisor_events(
     def _semantic_to_ui(event: SemanticEvent) -> dict:
         """Convierte un SemanticEvent en un UI block."""
         print(event)
-        if(event.type == "pokemon_pokeballs_found"):
-            blocks = [b.model_dump() for b in pokemonPokeballsToUIBlocks(event.payload)]
+        if(event.type == "pokemon_pokeballs_found" or event.type == "pokemon_evolution_pokeballs_found"):
+            blocks = [b.model_dump() for b in pokemon_pokeballs_to_ui_blocks(event.payload)]
             return {"type": "ui_blocks", "blocks": blocks}
         return {"type": "event", "event": event.model_dump()}
 
@@ -213,6 +213,14 @@ async def stream_supervisor_events(
                                         yield event
                                 semantic_event = _try_parse_semantic_event(msg)
                                 if semantic_event is not None:
+                                    if semantic_event.get("type") == "ui_blocks":
+                                        await record_message(
+                                            session_id,
+                                            "assistant",
+                                            "",
+                                            trace_name=trace_name,
+                                            blocks=semantic_event["blocks"],
+                                        )
                                     yield semantic_event
                             # Capturar el AIMessage final del supervisor como
                             # fallback por si los chunks "messages" no llegan.

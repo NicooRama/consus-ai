@@ -156,5 +156,5 @@ CIERRE DEL TURN — OBLIGATORIO LLAMAR A `final_response`
 """,
         name="poke_collection",
         checkpointer=InMemorySaver(),
-    ).with_config({"recursion_limit": 20})
+    ).with_config({"recursion_limit": 30})
     return agent

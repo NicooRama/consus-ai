@@ -68,6 +68,7 @@ class PokeCollectionToolkit:
                 name=pokemon.name,
                 number=pokemon.number,
                 gender=match.gender,
+                region=match.region,
                 variant=match.variant,
                 form=match.formName or "",
                 image=image,
