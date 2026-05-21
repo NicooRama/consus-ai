@@ -56,10 +56,12 @@ class ResultPower(BaseModel):
 class IngredientTally(BaseModel):
     id: str
     name: str
+    image: Optional[str] = None
     count: int
 
 
 class Sandwich(BaseModel):
+    image: Optional[str] = None
     fillings: List[IngredientTally]
     condiments: List[IngredientTally]
     powers: List[ResultPower]

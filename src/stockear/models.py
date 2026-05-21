@@ -47,3 +47,13 @@ class ReducedProductStock(BaseModel):
     presentationQuantity: int
     quantity: float
     desiredQuantity: float
+
+
+class UpdatedProductStock(BaseModel):
+    model_config = {"populate_by_name": True}
+    id: str = Field(alias="_id")
+    name: str
+    image: str
+    prevStockQuantity: float
+    newStockQuantity: float
+    desiredQuantity: float

@@ -17,10 +17,13 @@ from core.config import config
 from core.langfuse_client import trace_request
 from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_handoff, phrase_for_tool
-from poke_collection.ui import pokemon_pokeballs_to_ui_blocks
+from poke_collection.ui import poke_collection_ui_blocks
+from power_sandwiches.ui import power_sandwiches_ui_blocks
+from stockear.ui import stockear_ui_blocks
 
 logger = logging.getLogger("consus-ai")
 
+agents_ui_blocks = power_sandwiches_ui_blocks | stockear_ui_blocks | poke_collection_ui_blocks
 
 def _run_config(session_id: str) -> dict:
     return {
@@ -144,10 +147,13 @@ async def stream_supervisor_events(
     def _semantic_to_ui(event: SemanticEvent) -> dict:
         """Convierte un SemanticEvent en un UI block."""
         print(event)
-        if(event.type == "pokemon_pokeballs_found" or event.type == "pokemon_evolution_pokeballs_found"):
-            blocks = [b.model_dump() for b in pokemon_pokeballs_to_ui_blocks(event.payload)]
-            return {"type": "ui_blocks", "blocks": blocks}
-        return {"type": "event", "event": event.model_dump()}
+        ui_blocks = agents_ui_blocks.get(event.type)
+        if not ui_blocks:
+            return {"type": "event", "event": event.model_dump()}
+        
+        blocks = [b.model_dump() for b in ui_blocks(event.payload)]
+        return {"type": "ui_blocks", "blocks": blocks}        
+
 
     def _try_parse_semantic_event(msg: Any) -> Optional[dict]:
         """Si un ToolMessage trae un SemanticEvent JSON-serializado, devuelve

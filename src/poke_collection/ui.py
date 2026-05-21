@@ -38,16 +38,25 @@ def pokemons_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> lis
             UIBlock(
                 component="card",
                 props={
-                    "title": pp.name,
-                    "icon": pp.image,
+                    "title": normalize_pokemon_name(pp.name),
+                    "icon": pp.image.normal,
                     "items": [
                         UIBlock(
                             component="card-row",
-                            props={"title": pb, "icon": pb.image},
-                        )
-                        for pb in pp.pokeballs
+                            props={"title": str(pp.number), "description": "Numero"},
+                        ),
+                        UIBlock(
+                            component="card-row",
+                            props={"title": str(pp.generation), "description": "Generación"},
+                        ),
                     ],
                 },
             )
         )
     return blocks
+
+poke_collection_ui_blocks = {
+    "pokemon_pokeballs_found": pokemon_pokeballs_to_ui_blocks,
+    "pokemon_evolution_pokeballs_found": pokemon_pokeballs_to_ui_blocks,
+    "pokemon_info_found": pokemons_to_ui_blocks,
+}
