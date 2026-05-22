@@ -47,6 +47,26 @@ class Config:
         "local_model": os.getenv("WHISPER_LOCAL_MODEL", "tiny"),
     }
 
+    # "porcupine" (on-device, recommended) | "whisper" (legacy fuzzy-match fallback).
+    wake_word_engine: str = os.getenv("WAKE_WORD_ENGINE", "porcupine").lower()
+
+    porcupine = {
+        "access_key": os.getenv("PORCUPINE_ACCESS_KEY", ""),
+        "keyword_path": os.getenv("PORCUPINE_KEYWORD_PATH", "assets/wake_words/consus.ppn"),
+        "sensitivity": float(os.getenv("PORCUPINE_SENSITIVITY", "0.5")),
+    }
+
+    # "silero" (ML-based VAD, recommended, free) | "cobra" (Picovoice — needs PORCUPINE_ACCESS_KEY) | "energy" (legacy threshold).
+    vad_engine: str = os.getenv("VAD_ENGINE", "silero").lower()
+
+    silero = {
+        "voice_prob_threshold": float(os.getenv("SILERO_VOICE_PROB_THRESHOLD", "0.5")),
+    }
+
+    cobra = {
+        "voice_prob_threshold": float(os.getenv("COBRA_VOICE_PROB_THRESHOLD", "0.5")),
+    }
+
     tts = {
         "provider": os.getenv("TTS_PROVIDER", "pyttsx3"),
         "voice": os.getenv("TTS_VOICE", "default"),
@@ -101,6 +121,16 @@ print("OpenAI model:", config.openai_model)
 print("STT provider:", config.stt["provider"])
 print("Wake-word provider:", config.stt["wake_word_provider"])
 print("Local model:", config.stt["local_model"])
+print("Wake-word engine:", config.wake_word_engine)
+if config.wake_word_engine == "porcupine":
+    print("Porcupine keyword path:", config.porcupine["keyword_path"])
+    print("Porcupine access key:", (config.porcupine["access_key"][:6] + "...") if config.porcupine["access_key"] else "(missing)")
+    print("Porcupine sensitivity:", config.porcupine["sensitivity"])
+print("VAD engine:", config.vad_engine)
+if config.vad_engine == "silero":
+    print("Silero voice prob threshold:", config.silero["voice_prob_threshold"])
+elif config.vad_engine == "cobra":
+    print("Cobra voice prob threshold:", config.cobra["voice_prob_threshold"])
 print("TTS provider:", config.tts["provider"])
 print("TTS voice:", config.tts["voice"])
 print("API key:", config.api["key"][:6] + "...")
