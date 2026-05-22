@@ -57,9 +57,14 @@ async def record_message(
     content: str,
     *,
     trace_name: str = "chat",
+    blocks: Optional[List[dict]] = None,
 ) -> None:
-    """Append a single message to the chat history. No-op if Mongo is off."""
-    if not content:
+    """Append a single message to the chat history. No-op if Mongo is off.
+
+    Pass `blocks` for assistant turns that emit UI blocks instead of (or in
+    addition to) plain text. Stored as-is and replayed by `get_history`.
+    """
+    if not content and not blocks:
         return
     db = await get_db()
     if db is None:
@@ -72,6 +77,8 @@ async def record_message(
         "trace_name": trace_name,
         "created_at": datetime.now(timezone.utc),
     }
+    if blocks:
+        doc["blocks"] = blocks
     try:
         await db[_COLLECTION].insert_one(doc)
     except Exception as e:

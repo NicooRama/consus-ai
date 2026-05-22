@@ -10,7 +10,6 @@ from langgraph.checkpoint.memory import InMemorySaver
 from rich.console import Console
 from rich.markdown import Markdown
 from core.config import config
-from core.agent_response import AgentResponse
 from core.langfuse_client import get_langfuse_handler
 from core.usage_tracker import TokenUsageTracker
 from stockear.tools import StockearToolkit
@@ -51,17 +50,24 @@ async def stockear_agent():
 
 PASOS
 - Para modificar cantidades, primero buscá el product_id con `list_stock_products` y el input del usuario.
-- Si el input es ambiguo (dos productos coinciden o son muy parecidos. ej: te piden que agregues agua y existe un agua de 2 litros y un agua de 1.5 litros), NO ejecutes el cambio: devolvé status="needs_clarification".
+- Si el input es ambiguo (dos productos coinciden o son muy parecidos. ej: te piden que agregues agua y existe un agua de 2 litros y un agua de 1.5 litros), NO ejecutes el cambio: respondé al supervisor pidiendo aclaración (sin llamar `final_response`).
     - Nunca agregues varias unidades a productos diferentes si solo se te especifico un producto, si te pidieron agregar un agua, deberias agregar una unidad A UN SOLO producto NO A TODAS LAS AGUAS.
 
-FORMATO DE RESPUESTA (obligatorio)
-Sos parte de un sistema multiagente. Tu salida final debe ajustarse al schema AgentResponse:
-Responde siempre con un JSON con la respuestas de las tools que invocaste.
+CIERRE DEL TURN — OBLIGATORIO LLAMAR A `final_response`
+- Cada vez que hayas listado o modificado stock, tu ÚLTIMA acción del turn DEBE ser una llamada a `final_response`. Esto emite el evento estructurado que la UI necesita para renderizar.
+- Mapeo obligatorio `event_type` ↔ tool previa:
+    * `list_stock_products`              → "stock_listed"
+    * `update_quantity_to_product_stock` → "stock_updated"
+- `payload` de `final_response` debe ser la **lista literal** que devolvió la tool previa, sin recortes, sin renombrar campos. Si `list_stock_products` devolvió `[]`, pasá `payload=[]`. Para `update_quantity_to_product_stock` (devuelve UN producto), envolvelo en lista de un elemento: `payload=[<producto>]`.
+- Llamá a `final_response` UNA SOLA VEZ por turn. Después de su resultado, respondé al supervisor con un texto breve en lenguaje natural (sin re-listar los datos — la UI ya los va a mostrar).
+- NO llames a `final_response` cuando:
+    * Estés haciendo un paso intermedio (ej: listar para resolver el `product_id` antes de modificar).
+    * La consulta sea ambigua y necesites pedir aclaración al usuario.
+    * Una tool retornó error y no tengas datos válidos para emitir.
 
 CONTENIDO
 - Cuando contestes sobre cantidades, expresalas en unidades. No conviertas a litros, kilos, etc.
 - Usá _id (no productId) para identificar el stock de un producto.
-- No incluyas IDs en `result` salvo que sean parte natural de los datos del backend.
 """,
         name="stockear",
         checkpointer=InMemorySaver(),

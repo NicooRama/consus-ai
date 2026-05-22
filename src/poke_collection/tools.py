@@ -8,19 +8,19 @@ from typing import Any, List, Literal, Optional, Tuple
 from langchain_core.tools import tool
 
 from poke_collection.service import PokeCollectionService
-from poke_collection.models import Pokemon, PokemonPokeballs, PokemonForm, Pokeball
-from pydantic import BaseModel
+from poke_collection.models import Pokemon, PokemonPokeballs, PokemonForm, Pokeball, PokemonPokeballsResponse
+from core.models import SemanticEvent
+
+SemanticEventType = Literal[
+    "pokemon_pokeballs_found",
+    "pokemon_evolution_pokeballs_found",
+    "pokemon_evolution_chain_found",
+    "pokemon_info_found",
+]
 
 logger = logging.getLogger("poke-collection-ai")
 
-class PokemonPokeballsResponse(BaseModel):
-    name: str
-    number: int
-    gender: Optional[Literal["male", "female"]] = None
-    variant: Literal["normal", "shiny"]
-    form: str
-    image: str
-    pokeballs: List[Pokeball]
+
     
 
 class PokeCollectionToolkit:
@@ -64,15 +64,17 @@ class PokeCollectionToolkit:
                 continue
             image = (pokemon.image.shiny if variant == "shiny" else pokemon.image.normal) or ""
             resolved_pokeballs = [pokeball_by_key[k] for k in match.pokeballKeys if k in pokeball_by_key]
-            result.append(PokemonPokeballsResponse(
+            pokemon_pokeballs_response = PokemonPokeballsResponse(
                 name=pokemon.name,
                 number=pokemon.number,
                 gender=match.gender,
+                region=match.region,
                 variant=match.variant,
                 form=match.formName or "",
                 image=image,
                 pokeballs=resolved_pokeballs,
-            ))
+            )
+            result.append(pokemon_pokeballs_response)
         return result
 
     def get_tools(self):
@@ -205,12 +207,43 @@ class PokeCollectionToolkit:
                logger.error("[tool:search_best_pokeballs_for_evolution_line] error: %s", e)
                return []
 
+       @tool
+       async def final_response(
+           event_type: SemanticEventType,
+           payload: List[dict],
+       ) -> str:
+           """
+           USALA SIEMPRE COMO ÚLTIMA TOOL para emitir el evento estructurado al usuario.
+
+           Llamala una sola vez al final del turn, después de haber recolectado la data
+           con las tools de búsqueda. El `payload` debe ser la lista de registros tal
+           cual los devolvió la tool previa (sin agregar/quitar campos), serializada
+           como una lista de objetos JSON.
+
+           `event_type` MAPEO obligatorio según la tool previa:
+           - `search_best_pokeball_for_pokemon` → "pokemon_pokeballs_found"
+           - `search_best_pokeballs_for_evolution_line` → "pokemon_evolution_pokeballs_found"
+           - `search_pokemon_evolutions` → "pokemon_evolution_chain_found"
+           - `search_pokemon` → "pokemon_info_found"
+
+           Si la búsqueda devolvió `[]`, igual llamá a `final_response` con `payload=[]`
+           para que el frontend sepa que no hay resultados.
+           """
+           logger.info("[tool:final_response] event_type=%r payload_len=%d", event_type, len(payload))
+           event = SemanticEvent(
+               source="poke_collection",
+               type=event_type,
+               payload=payload,
+           )
+           return event.model_dump_json()
+
        return [
            search_best_pokeball_for_pokemon,
            list_pokemon_forms,
            search_pokemon,
            search_pokemon_evolutions,
            search_best_pokeballs_for_evolution_line,
+           final_response,
        ]
 
     async def list_pokeballs(self):

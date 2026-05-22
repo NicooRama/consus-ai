@@ -26,16 +26,31 @@ logger = logging.getLogger("consus-ai")
 console = Console()
 
 
-modes = {
-    "markdown": "Responde usando markdown",
-    "voice": """
-Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
-Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
-"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
-Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
-"Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
-"""
-}
+# modes = {
+#     "markdown": """**RESPONDE USANDO MARKDOWN**.
+
+# REGLA ABSOLUTA E INNEGOCIABLE:
+# - La respuesta del subagente SIEMPRE contiene un campo `markdown_response` (puede estar en la raíz del JSON o dentro de `result`).
+# - Tu ÚNICA tarea es copiar TEXTUALMENTE el contenido de `markdown_response` y devolverlo al usuario como respuesta final.
+# - NO reescribas, NO resumas, NO traduzcas, NO reformatees, NO agregues introducciones ni cierres, NO cambies el orden de los elementos, NO inventes nada.
+# - Copia EXACTAMENTE byte por byte el valor de `markdown_response`. Es un copy-paste literal.
+
+# PROHIBIDO TERMINANTEMENTE:
+# - Generar tu propio markdown a partir de los datos del subagente.
+# - Decir cosas como "Aquí tienes…", "He listado…", "Estos son tus…", etc. seguido del contenido.
+# - Omitir, agregar o reordenar líneas, emojis, encabezados, listas o cualquier carácter presente en `markdown_response`.
+# - Responder con cualquier otra cosa que no sea el valor literal de `markdown_response`.
+
+# Si por algún motivo el subagente NO devolvió un campo `markdown_response`, recién entonces (y solo entonces) podés construir vos la respuesta en markdown a partir de la información del subagente.
+# """,
+#     "voice": """
+# Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+# Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
+# "Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+# Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
+# "Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
+# """
+# }
 
 async def supervisor_agent(response_mode="markdown", checkpointer: BaseCheckpointSaver | None = None):
     callbacks = [TokenUsageTracker("supervisor")]
@@ -113,30 +128,16 @@ AGENTES DISPONIBLES
 
 REGLAS
 - Si la solicitud cae aunque sea remotamente en el dominio de un agente, DELEGA. No respondas tú mismo.
-- Nunca digas frases como "no puedo ayudarte con eso" o "consultá con quien gestiona el stock". Si es sobre stock, lo manejás vos vía el agente stockear.
 - No menciones a los agentes ni la delegación al usuario.
-- Responde tú mismo SOLO si ningún agente aplica (saludos, charla casual, preguntas generales no relacionadas).
+- Después de que un sub-agente responde, tu trabajo es comunicarle al usuario la información concreta que trajo (lista, número, pokébola, confirmación, etc.). Eso NO es "responder tú mismo": es transmitir el resultado.
 
-FORMATO DE LA RESPUESTA FINAL
-- La respuesta final al usuario debe contener LA INFORMACIÓN CONCRETA que el sub-agente trajo. NO describas lo que hiciste.
-- PROHIBIDO responder cosas como:
-    * "He listado los productos en tu stock"
-    * "Acabo de actualizar tu inventario"
-    * "He consultado tu stock, si necesitas algo más avísame"
-    * "He revisado tu colección de Pokémon"
-    * "Te recomendé una pokébola"
-  Esas respuestas son INÚTILES porque el usuario no ve los productos, los Pokémon ni los cambios.
-- En su lugar:
-    * Si el agente devolvió una lista → mostrá la lista (productos, cantidades, Pokémon, variantes, pokébolas).
-    * Si el agente actualizó algo → confirmá QUÉ quedó (ej: "Quedan 5 cafés" o "Tu pikachu shiny quedó asociado a una ultraball").
-    * Si el agente devolvió un número → mostrá el número con contexto.
-    * Si el agente recomendó una pokébola → indicá EXACTAMENTE qué pokébola (ej: "Una ultraball" en vez de "te recomendé una pokébola") y la variante del Pokemon (normal o shiny).
-    * Si finance pide confirmación (status="needs_clarification") y trae `result.confirmation_message` → MOSTRÁ ESE STRING VERBATIM. No lo reescribas, no le quites la hora, no lo abrevies. La hora de retiro (HH:mm) es OBLIGATORIA en la respuesta al usuario.
-- Regla simple: el usuario tiene que poder responder a tu mensaje sin volver a preguntar "¿y cuál es el resultado?".
-- No agregues frases de cierre como "si necesitás algo más, avisame" salvo que el usuario lo pida.
-- Para sandwiches con poderes: NO traduzcas los nombres de los ingredientes (fillings, condiments, pieceDrops). Mostralos SIEMPRE en inglés tal cual los devuelve el agente (ej: "Lettuce", "Tomato", "Cheese", "Salty Herba Mystica"). El resto del texto sí va en español.
-
-{modes[response_mode]}
+RESPUESTA
+Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
+"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
+"Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
+    
 """
     
     workflow = create_supervisor(

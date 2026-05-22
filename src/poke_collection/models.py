@@ -1,12 +1,12 @@
 from pydantic import BaseModel, Field
 from typing import Optional, List, Literal
 
-
 class PokemonPokeballs(BaseModel):
     model_config = {"populate_by_name": True}
     id: Optional[str] = Field(default=None, alias="_id")
     pokemonId: int
     gender: Optional[Literal["male", "female"]] = None
+    region: Optional[str] = None
     variant: Literal["normal", "shiny"]
     formName: Optional[str] = None
     pokeballKeys: List[str]
@@ -15,10 +15,9 @@ class PokemonPokeballs(BaseModel):
 
 class Pokeball(BaseModel):
     model_config = {"populate_by_name": True, "extra": "allow"}
-    id: Optional[str] = Field(default=None, alias="_id")
     name: str
     key: str
-    image: Optional[str] = None
+    image: Optional[str] = ""
 
 class PokemonForm(BaseModel):
     model_config = {"extra": "allow"}
@@ -47,7 +46,7 @@ class Pokemon(BaseModel):
     generation: int
     image: PokemonImage
     hasFemaleVariant: bool
-    region: str
+    region: Optional[str] = None
     gender: Literal["male", "female"]
     forms: List[PokemonForm]
     isMega: bool
@@ -59,3 +58,13 @@ class PokemonEvolutionChain(BaseModel):
     model_config = {"populate_by_name": True, "extra": "allow"}
     evolutionChainId: int
     pokemons: List[Pokemon]
+
+class PokemonPokeballsResponse(BaseModel):
+    name: str
+    number: int
+    gender: Optional[Literal["male", "female"]] = None
+    variant: Literal["normal", "shiny"]
+    form: str
+    region: Optional[str] = None
+    image: str
+    pokeballs: List[Pokeball]

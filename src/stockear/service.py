@@ -2,7 +2,7 @@ import logging
 from typing import Optional, List, Dict, Any
 
 from core.api_client import ApiClient
-from stockear.models import ProductStock, ReducedProductStock
+from stockear.models import ProductStock, ReducedProductStock, UpdatedProductStock
 
 logger = logging.getLogger("stockear-ai")
 
@@ -43,12 +43,24 @@ class StockearService:
         logger.info("Fetched %d products", len(reduced))
         return reduced
 
-    async def update_product_stock(self, product_id: str, stock_data: Dict[str, Any]) -> Dict[str, Any]:
-        data = await self.api.patch(
+    async def update_product_stock(self, product_id: str, stock_data: Dict[str, Any]) -> UpdatedProductStock:
+        current = await self.api.get("/api/stock/products")
+        prev_raw = next((p for p in current if p.get("_id") == product_id), None)
+        if prev_raw is None:
+            raise ValueError(f"Product stock {product_id!r} not found")
+        prev = ProductStock(**prev_raw)
+        await self.api.patch(
             f"/api/stock/products/{product_id}", json=stock_data
         )
         logger.info("Stock updated successfully for product %s", product_id)
-        return data
+        return UpdatedProductStock(
+            _id=prev.id,
+            name=prev.product.name,
+            image=prev.product.image,
+            prevStockQuantity=prev.quantity,
+            newStockQuantity=float(stock_data.get("quantity", prev.quantity)),
+            desiredQuantity=prev.desiredQuantity,
+        )
 
     async def list_order_templates(self) -> List[Dict[str, Any]]:
         return await self.api.get("/api/orders/templates", params={"full": "true"})

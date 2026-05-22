@@ -1,8 +1,9 @@
 import logging
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from langchain_core.tools import tool
 
+from core.models import SemanticEvent
 from power_sandwiches.models import (
     SandwichesRequest,
     SandwichesResponse,
@@ -11,6 +12,8 @@ from power_sandwiches.models import (
 from power_sandwiches.service import PowerSandwichesService
 
 logger = logging.getLogger("power-sandwiches-ai")
+
+SemanticEventType = Literal["sandwiches_created"]
 
 
 class PowerSandwichesToolkit:
@@ -56,4 +59,29 @@ class PowerSandwichesToolkit:
             logger.info("[tool:create_sandwiches] returning %d sandwich(es)", result.count)
             return result
 
-        return [create_sandwiches]
+        @tool
+        async def final_response(
+            event_type: SemanticEventType,
+            payload: List[dict],
+        ) -> str:
+            """
+            USALA SIEMPRE COMO ÚLTIMA TOOL para emitir el evento estructurado al usuario.
+
+            Llamala una sola vez al final del turn, después de haber generado los sandwiches.
+            El `payload` debe ser la lista de sandwiches tal cual los devolvió `create_sandwiches.sandwiches`,
+            sin recortes, sin renombrar campos.
+
+            `event_type` MAPEO obligatorio:
+            - `create_sandwiches` → "sandwiches_created"
+
+            Si `create_sandwiches` devolvió `count=0`, igual llamá a `final_response` con `payload=[]`.
+            """
+            logger.info("[tool:final_response] event_type=%r payload_len=%d", event_type, len(payload))
+            event = SemanticEvent(
+                source="power_sandwiches",
+                type=event_type,
+                payload=payload,
+            )
+            return event.model_dump_json()
+
+        return [create_sandwiches, final_response]
