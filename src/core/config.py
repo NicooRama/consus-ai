@@ -60,7 +60,7 @@ class Config:
     vad_engine: str = os.getenv("VAD_ENGINE", "silero").lower()
 
     silero = {
-        "voice_prob_threshold": float(os.getenv("SILERO_VOICE_PROB_THRESHOLD", "0.5")),
+        "voice_prob_threshold": float(os.getenv("SILERO_VOICE_PROB_THRESHOLD", "0.3")),
     }
 
     cobra = {

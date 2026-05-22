@@ -1,9 +1,11 @@
 from .assistant import VoiceAssistant
-from .speech import SpeechToText, TextToSpeech, WakeWordDetector
+from .speech import SpeechToText, WakeWordDetector
+from .tts import TTSProvider, build_tts
 
 __all__ = [
     "VoiceAssistant",
     "SpeechToText",
-    "TextToSpeech",
+    "TTSProvider",
+    "build_tts",
     "WakeWordDetector",
 ]

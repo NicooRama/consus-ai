@@ -1,11 +1,15 @@
 import logging
 from typing import Sequence
 
+from voice.vad.base import VADProvider
+
 logger = logging.getLogger("consus-ai")
 
 
-class CobraVAD:
+class CobraVAD(VADProvider):
     """Picovoice Cobra voice-activity detector. Returns p(voice) per frame."""
+
+    name = "cobra"
 
     def __init__(self, access_key: str, voice_prob_threshold: float = 0.5):
         if not access_key:
@@ -35,9 +39,6 @@ class CobraVAD:
 
     def voice_probability(self, pcm: Sequence[int]) -> float:
         return self._cobra.process(pcm)
-
-    def is_voice(self, pcm: Sequence[int]) -> bool:
-        return self.voice_probability(pcm) >= self.voice_prob_threshold
 
     def cleanup(self) -> None:
         if self._cobra is not None:

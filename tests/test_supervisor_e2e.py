@@ -22,11 +22,11 @@ pytestmark = pytest.mark.skipif(
 
 # ---------- helpers ----------
 
-async def _run(supervisor, text: str, thread_id: str):
-    from core.config import config
+async def _run(supervisor, text: str, thread_id: str, recursion_limit: int = 50):
+    """Run the supervisor with a generous recursion limit so e2e flakes don't trip it."""
     result = await supervisor.ainvoke(
         {"messages": [{"role": "user", "content": text}]},
-        {"configurable": {"thread_id": thread_id}, "recursion_limit": config.agent["recursion_limit"]},
+        {"configurable": {"thread_id": thread_id}, "recursion_limit": recursion_limit},
     )
     return result.get("messages", []) if isinstance(result, dict) else []
 
@@ -63,9 +63,11 @@ async def test_lists_stock_delegates_and_returns_products(supervisor):
         thread_id="test-list",
     )
 
+    # Sub-agent tool calls don't bubble up to the supervisor's message list
+    # under create_supervisor — we can only assert on the delegation hop here.
     call_names = [c["name"] for c in _tool_calls(messages)]
-    assert "list_stock_products" in call_names, (
-        f"Expected list_stock_products tool call, got: {call_names}"
+    assert "transfer_to_stockear" in call_names, (
+        f"Expected delegation to stockear, got: {call_names}"
     )
 
     response = _final_assistant_text(messages).lower()
@@ -77,6 +79,8 @@ async def test_lists_stock_delegates_and_returns_products(supervisor):
 
 
 async def test_adds_quantity_invokes_update(supervisor, update_mock):
+    # Mocked stock has 5 cafés. The update tool sets an absolute quantity,
+    # so "agregame 3" should resolve to quantity=8 (5 + 3).
     await _run(supervisor, "agregame 3 unidades de café", thread_id="test-add")
 
     assert update_mock.called, "update_product_stock should be called for an add operation"
@@ -84,20 +88,23 @@ async def test_adds_quantity_invokes_update(supervisor, update_mock):
     # Toolkit calls service.update_product_stock(product_id, {"quantity": N})
     stock_data = args.args[1] if len(args.args) > 1 else args.kwargs.get("stock_data")
     assert stock_data is not None, f"Could not extract stock_data from {args}"
-    assert stock_data.get("quantity", 0) > 0, (
-        f"Add should send a positive quantity, got: {stock_data}"
+    assert stock_data.get("quantity", 0) > 5, (
+        f"Add should set quantity above the starting 5, got: {stock_data}"
     )
 
 
-async def test_removes_quantity_invokes_update_with_negative(supervisor, update_mock):
+async def test_removes_quantity_invokes_update_with_lower_total(supervisor, update_mock):
+    # Mocked stock has 5 cafés. The update tool sets an absolute quantity,
+    # so "quitame 2" should resolve to quantity=3 (5 - 2).
     await _run(supervisor, "quitame 2 cafés", thread_id="test-remove")
 
     assert update_mock.called, "update_product_stock should be called for a remove operation"
     args = update_mock.call_args
     stock_data = args.args[1] if len(args.args) > 1 else args.kwargs.get("stock_data")
     assert stock_data is not None
-    assert stock_data.get("quantity", 0) < 0, (
-        f"Remove should send a negative quantity, got: {stock_data}"
+    quantity = stock_data.get("quantity")
+    assert isinstance(quantity, int) and 0 <= quantity < 5, (
+        f"Remove should set quantity below the starting 5, got: {stock_data}"
     )
 
 

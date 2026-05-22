@@ -4,20 +4,23 @@ import numpy as np
 from openai import OpenAI
 
 from core.config import config
-from voice.audio_player import AudioPlayer
+from voice.core.audio_player import AudioPlayer
+from voice.tts.base import TTSProvider
 
 logger = logging.getLogger("consus-ai")
 
 SAMPLERATE = 24000
 
 
-class AITextToSpeech:
+class AITextToSpeech(TTSProvider):
     """AI-powered TTS using OpenAI."""
 
+    name = "ai"
+    default_voice = "alloy"
     AVAILABLE_VOICES = ["alloy", "echo", "fable", "onyx", "nova", "shimmer"]
     AVAILABLE_MODELS = ["gpt-4o-mini-tts", "tts-1", "tts-1-hd"]
 
-    def __init__(self, model: str = "gpt-4o-mini-tts", voice: str = "alloy"):
+    def __init__(self, voice: str = "alloy", model: str = "gpt-4o-mini-tts"):
         if not config.openai_api_key:
             raise ValueError("OPENAI_API_KEY is required for AI TTS")
 

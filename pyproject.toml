@@ -51,6 +51,9 @@ dev = [
     "ruff>=0.6.0",
 ]
 
+[project.scripts]
+consus-test = "pytest:console_main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

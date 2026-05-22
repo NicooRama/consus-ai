@@ -1,4 +1,5 @@
 import logging
+from collections import deque
 from typing import Any, Optional
 
 import numpy as np
@@ -14,6 +15,7 @@ CHUNK_DURATION = 0.05  # 50 ms
 CHUNK_SIZE = int(SAMPLE_RATE * CHUNK_DURATION)
 SILENCE_DURATION = 0.6 #1.0
 MAX_PHRASE_DURATION = 15.0
+VAD_PREROLL_DURATION = 0.25  # seconds of audio kept before the first voice frame
 
 
 def calibrate_threshold(duration_s: float = 1.0) -> int:
@@ -69,18 +71,20 @@ def record_phrase(silence_threshold: int) -> Optional[sr.AudioData]:
 def record_phrase_vad(vad: Any) -> Optional[sr.AudioData]:
     """Block until a phrase is detected by VAD and ends with silence; return AudioData or None.
 
+    Keeps a pre-roll buffer of recent silent frames so the attack of the first word
+    isn't lost while the VAD is still warming up.
     `vad` must expose: frame_length, sample_rate, voice_probability(pcm), voice_prob_threshold.
-    Optional: reset() — called once per phrase to clear stateful VAD models (e.g. Silero).
+    Stateful VADs (e.g. Silero) keep their hidden state across calls — do NOT reset between
+    phrases unless the recording context has actually changed.
     """
     frame_length = vad.frame_length
     sample_rate = vad.sample_rate
     frames_per_sec = sample_rate / frame_length
     silent_frames_needed = max(1, int(SILENCE_DURATION * frames_per_sec))
     max_frames = int(MAX_PHRASE_DURATION * frames_per_sec)
+    preroll_frames = max(1, int(VAD_PREROLL_DURATION * frames_per_sec))
 
-    if hasattr(vad, "reset"):
-        vad.reset()
-
+    preroll: deque[np.ndarray] = deque(maxlen=preroll_frames)
     chunks: list[np.ndarray] = []
     silent_frames = 0
     speaking = False
@@ -100,6 +104,9 @@ def record_phrase_vad(vad: Any) -> Optional[sr.AudioData]:
             is_voice = prob >= vad.voice_prob_threshold
 
             if is_voice:
+                if not speaking:
+                    chunks.extend(preroll)  # flush pre-roll on first voice frame
+                    preroll.clear()
                 speaking = True
                 silent_frames = 0
                 chunks.append(frame)
@@ -108,11 +115,16 @@ def record_phrase_vad(vad: Any) -> Optional[sr.AudioData]:
                 silent_frames += 1
                 if silent_frames >= silent_frames_needed:
                     break
+            else:
+                preroll.append(frame)
 
     if not chunks:
         logger.info("no phrase detected by VAD (peak p(voice)=%.2f)", peak_prob)
         return None
 
-    logger.info("phrase captured via VAD: %d frames, peak p(voice)=%.2f", len(chunks), peak_prob)
+    logger.info(
+        "phrase captured via VAD: %d frames (preroll=%d), peak p(voice)=%.2f",
+        len(chunks), preroll_frames, peak_prob,
+    )
     pcm = np.concatenate(chunks).tobytes()
     return sr.AudioData(pcm, sample_rate, SAMPLE_WIDTH)

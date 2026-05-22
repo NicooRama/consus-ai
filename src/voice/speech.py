@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any, Callable, Literal, Optional
+from typing import Any, Callable, Optional
 
 import numpy as np
 import sounddevice as sd
@@ -12,11 +12,17 @@ import speech_recognition as sr
 from openai import OpenAI
 
 from core.config import config
-from voice.audio import calibrate_threshold, record_phrase, record_phrase_vad
-from voice.porcupine_wake import PorcupineWakeWord
-from voice.tts import AITextToSpeech, KokoroTextToSpeech, TraditionalTTS
+from voice.core.audio import record_phrase_vad
+from voice.vad import VADProvider, build_vad
+from voice.wake_word.porcupine import PorcupineWakeWord
 
 logger = logging.getLogger("consus-ai")
+
+WHISPER_PROMPT = (
+    f"Hola {config.assistant_name}. Asistente personal en español argentino "
+    f"(voseo: prendé, andá, mostrame, traé). Dominios: finanzas, pokémon, "
+    f"inventario stockear, sandwiches."
+)
 
 
 class SpeechToText:
@@ -26,26 +32,9 @@ class SpeechToText:
         self.language = language
         self._client: Optional[OpenAI] = None
         self._local_model: Optional[Any] = None
-        self.silence_threshold: int = 500
-        self.vad: Optional[Any] = None
 
         self.list_microphones()
-        if config.vad_engine == "silero":
-            from voice.silero import SileroVAD
-            self.vad = SileroVAD(
-                voice_prob_threshold=config.silero["voice_prob_threshold"],
-            )
-            logger.info("VAD: silero (skipping ambient-noise calibration)")
-        elif config.vad_engine == "cobra":
-            from voice.cobra_vad import CobraVAD
-            self.vad = CobraVAD(
-                access_key=config.porcupine["access_key"],
-                voice_prob_threshold=config.cobra["voice_prob_threshold"],
-            )
-            logger.info("VAD: cobra (skipping ambient-noise calibration)")
-        else:
-            logger.info("VAD: energy (legacy)")
-            self._adjust_for_ambient_noise()
+        self.vad: VADProvider = build_vad()
 
     def _client_lazy(self) -> OpenAI:
         if self._client is None:
@@ -53,11 +42,6 @@ class SpeechToText:
                 raise ValueError("OPENAI_API_KEY is required for Whisper API")
             self._client = OpenAI(api_key=config.openai_api_key)
         return self._client
-
-    def _adjust_for_ambient_noise(self) -> None:
-        logger.info("adjusting for ambient noise...")
-        self.silence_threshold = calibrate_threshold(1.0)
-        logger.info("ambient noise adjustment complete (threshold=%d)", self.silence_threshold)
 
     def preload_local_model(self) -> None:
         """Eagerly load the local Whisper model (otherwise first call pays the cost)."""
@@ -86,7 +70,6 @@ class SpeechToText:
     def set_microphone(self, device_index: int) -> bool:
         try:
             sd.default.device = (device_index, sd.default.device[1])
-            self._adjust_for_ambient_noise()
             logger.info("microphone set to device index: %d", device_index)
             return True
         except Exception as e:
@@ -120,20 +103,16 @@ class SpeechToText:
         """Block until a phrase is captured, then return the raw audio (no transcription)."""
         logger.info("listening for speech...")
         try:
-            if self.vad is not None:
-                return record_phrase_vad(self.vad)
-            return record_phrase(self.silence_threshold)
+            return record_phrase_vad(self.vad)
         except Exception as e:
             logger.error("microphone error: %s", e)
             return None
 
     def close(self) -> None:
-        if self.vad is not None:
-            try:
-                self.vad.cleanup()
-            except Exception as e:
-                logger.warning("VAD cleanup error: %s", e)
-            self.vad = None
+        try:
+            self.vad.cleanup()
+        except Exception as e:
+            logger.warning("VAD cleanup error: %s", e)
 
     def transcribe_api(self, audio: sr.AudioData) -> str:
         buf = io.BytesIO(audio.get_wav_data())
@@ -142,6 +121,7 @@ class SpeechToText:
             model="whisper-1",
             file=buf,
             language=self.language,
+            prompt=WHISPER_PROMPT,
         )
         text = (response.text or "").strip()
         logger.info("api transcribed: %s", text)
@@ -155,6 +135,7 @@ class SpeechToText:
             pcm_float32,
             language=self.language,
             fp16=False,
+            initial_prompt=WHISPER_PROMPT,
         )
         text = (result.get("text") or "").strip()
         logger.info("local transcribed: %s", text)
@@ -170,49 +151,6 @@ class SpeechToText:
         except Exception as e:
             logger.error("STT error: %s", e)
             return None
-
-
-class TextToSpeech:
-    """TTS engine selector: traditional | ai | kokoro."""
-
-    def __init__(
-        self,
-        engine: Literal["traditional", "ai", "kokoro"] = "traditional",
-        voice: str = "alloy",
-    ):
-        self.engine = engine
-        self._traditional = TraditionalTTS()
-        self.ai_tts: Optional[AITextToSpeech] = None
-        self.kokoro_tts: Optional[KokoroTextToSpeech] = None
-
-        if engine == "ai":
-            try:
-                self.ai_tts = AITextToSpeech(voice=voice)
-                logger.info("AI TTS enabled as primary")
-            except Exception as e:
-                logger.warning("failed to initialize AI TTS, falling back to traditional: %s", e)
-                self.engine = "traditional"
-        elif engine == "kokoro":
-            try:
-                self.kokoro_tts = KokoroTextToSpeech(voice=voice)
-                logger.info("Kokoro TTS enabled as primary")
-            except Exception as e:
-                logger.warning("failed to initialize Kokoro TTS, falling back to traditional: %s", e)
-                self.engine = "traditional"
-
-    def speak(self, text: str) -> None:
-        try:
-            if self.engine == "ai" and self.ai_tts:
-                self.ai_tts.speak(text)
-            elif self.engine == "kokoro" and self.kokoro_tts:
-                self.kokoro_tts.speak(text)
-            else:
-                self._traditional.speak(text)
-        except Exception as e:
-            logger.error("TTS error: %s", e)
-            if self.engine != "traditional":
-                logger.info("falling back to traditional TTS")
-                self._traditional.speak(text)
 
 
 class WakeWordDetector:

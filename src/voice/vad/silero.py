@@ -3,6 +3,8 @@ from typing import Sequence
 
 import numpy as np
 
+from voice.vad.base import VADProvider
+
 logger = logging.getLogger("consus-ai")
 
 # Silero VAD requires fixed-size frames at supported sample rates.
@@ -10,8 +12,12 @@ SILERO_FRAME_LENGTH = 512
 SILERO_SAMPLE_RATE = 16000
 
 
-class SileroVAD:
+class SileroVAD(VADProvider):
     """Silero VAD adapter — ML-based, on-device, free (MIT). Returns p(voice) per frame."""
+
+    name = "silero"
+    frame_length = SILERO_FRAME_LENGTH
+    sample_rate = SILERO_SAMPLE_RATE
 
     def __init__(self, voice_prob_threshold: float = 0.5):
         if not 0.0 <= voice_prob_threshold <= 1.0:
@@ -34,8 +40,6 @@ class SileroVAD:
                 f"silero-vad imported but model failed to load. Python: {sys.executable}. "
                 f"Original error: {type(e).__name__}: {e}"
             ) from e
-        self.frame_length = SILERO_FRAME_LENGTH
-        self.sample_rate = SILERO_SAMPLE_RATE
         self.voice_prob_threshold = voice_prob_threshold
         logger.info(
             "silero VAD ready (ONNX): frame_length=%d, sample_rate=%d, threshold=%.2f",
@@ -48,9 +52,6 @@ class SileroVAD:
         arr = np.asarray(pcm, dtype=np.float32) / 32768.0
         tensor = torch.from_numpy(arr)
         return float(self._model(tensor, self.sample_rate).item())
-
-    def is_voice(self, pcm: Sequence[int]) -> bool:
-        return self.voice_probability(pcm) >= self.voice_prob_threshold
 
     def reset(self) -> None:
         """Clear internal hidden state between phrases (Silero is stateful)."""

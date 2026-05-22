@@ -6,7 +6,8 @@ from typing import Any, Callable, Optional
 
 from core.config import config
 from core.supervisor_run import run_supervisor
-from voice.speech import TextToSpeech, WakeWordDetector
+from voice.speech import WakeWordDetector
+from voice.tts import build_tts
 
 logger = logging.getLogger("consus-ai")
 
@@ -26,19 +27,10 @@ class VoiceAssistant:
         self.supervisor = supervisor
         self.wake_word = (wake_word or config.assistant_name).lower()
 
-        provider = config.tts["provider"]
-        configured_voice = config.tts["voice"]
-        if provider in ("ai", "openai"):
-            tts_engine = "ai"
-            tts_voice = configured_voice if configured_voice != "default" else "alloy"
-        elif provider == "kokoro":
-            tts_engine = "kokoro"
-            tts_voice = configured_voice if configured_voice != "default" else "ef_dora"
-        else:
-            tts_engine = "traditional"
-            tts_voice = configured_voice
-        self.tts = TextToSpeech(engine=tts_engine, voice=tts_voice)
-        logger.info("TTS engine: %s", tts_engine)
+        self.tts = build_tts(
+            provider=config.tts["provider"],
+            voice=config.tts["voice"],
+        )
 
         self.wake_detector = WakeWordDetector(wake_word=self.wake_word)
 
