@@ -1,38 +1,49 @@
 import asyncio
+import inspect
 import logging
 import threading
 import time
-from typing import Any, Callable, Optional
+from typing import Any, Awaitable, Callable, Optional, Union
 
-from core.config import config
-from core.supervisor_run import run_supervisor
+from voice.config import VoiceConfig
 from voice.speech import WakeWordDetector
 from voice.tts import build_tts
 
 logger = logging.getLogger("consus-ai")
 
+CommandHandler = Union[
+    Callable[[str], Awaitable[str]],
+    Callable[[str], str],
+]
+
 
 class VoiceAssistant:
-    """Voice frontend for the supervisor agent: wake-word → STT → supervisor → TTS."""
+    """Voice frontend: wake-word → STT → user-provided command_handler → TTS.
+
+    `command_handler` is any callable (sync or async) that takes the transcribed user
+    command (str) and returns the assistant's reply (str). The voice module doesn't
+    know what runs behind it — LLM, rules engine, anything.
+    """
 
     COOLDOWN_SECONDS = 1.0
 
     def __init__(
         self,
-        supervisor: Any,
-        wake_word: Optional[str] = None,
+        cfg: VoiceConfig,
+        command_handler: CommandHandler,
         on_status_change: Optional[Callable[[str], None]] = None,
         on_transcript: Optional[Callable[[str, str], None]] = None,
     ):
-        self.supervisor = supervisor
-        self.wake_word = (wake_word or config.assistant_name).lower()
+        self.cfg = cfg
+        self._command_handler = command_handler
+        self.wake_word = cfg.assistant_name.lower()
 
         self.tts = build_tts(
-            provider=config.tts["provider"],
-            voice=config.tts["voice"],
+            provider=cfg.tts_provider,
+            voice=cfg.tts_voice,
+            api_key=cfg.openai_api_key,
         )
-
-        self.wake_detector = WakeWordDetector(wake_word=self.wake_word)
+        self.wake_detector = WakeWordDetector(cfg=cfg)
 
         self._on_status_change = on_status_change
         self._on_transcript = on_transcript
@@ -129,7 +140,7 @@ class VoiceAssistant:
         self._add_transcript("user", command)
 
         try:
-            response = self._loop.run_until_complete(self._get_ai_response(command))
+            response = self._invoke_handler(command)
             response = response or "No pude generar una respuesta."
             self._add_transcript("assistant", response)
             self._update_status("Hablando...")
@@ -147,8 +158,9 @@ class VoiceAssistant:
             self._update_status(f"Escuchando... Decí '{self.wake_word}' para activar")
             self._is_processing = False
 
-    async def _get_ai_response(self, user_input: str) -> str:
-        _, text = await run_supervisor(
-            self.supervisor, user_input, "voice", trace_name="voice-chat"
-        )
-        return text
+    def _invoke_handler(self, user_input: str) -> str:
+        result: Any = self._command_handler(user_input)
+        if inspect.isawaitable(result):
+            assert self._loop is not None, "VoiceAssistant.start() must run before async handlers"
+            return self._loop.run_until_complete(result)  # type: ignore[arg-type]
+        return result

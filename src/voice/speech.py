@@ -11,36 +11,32 @@ import sounddevice as sd
 import speech_recognition as sr
 from openai import OpenAI
 
-from core.config import config
+from voice.config import VoiceConfig
 from voice.core.audio import record_phrase_vad
 from voice.vad import VADProvider, build_vad
 from voice.wake_word.porcupine import PorcupineWakeWord
 
 logger = logging.getLogger("consus-ai")
 
-WHISPER_PROMPT = (
-    f"Hola {config.assistant_name}. Asistente personal en español argentino "
-    f"(voseo: prendé, andá, mostrame, traé). Dominios: finanzas, pokémon, "
-    f"inventario stockear, sandwiches."
-)
-
 
 class SpeechToText:
     """Captures audio with sounddevice and transcribes via OpenAI Whisper API or local Whisper."""
 
-    def __init__(self, language: str = "es"):
-        self.language = language
+    def __init__(self, cfg: VoiceConfig):
+        self.cfg = cfg
+        self.language = cfg.language
         self._client: Optional[OpenAI] = None
         self._local_model: Optional[Any] = None
+        self._whisper_prompt = cfg.resolved_whisper_prompt()
 
         self.list_microphones()
-        self.vad: VADProvider = build_vad()
+        self.vad: VADProvider = build_vad(cfg)
 
     def _client_lazy(self) -> OpenAI:
         if self._client is None:
-            if not config.openai_api_key:
-                raise ValueError("OPENAI_API_KEY is required for Whisper API")
-            self._client = OpenAI(api_key=config.openai_api_key)
+            if not self.cfg.openai_api_key:
+                raise ValueError("openai_api_key is required for Whisper API")
+            self._client = OpenAI(api_key=self.cfg.openai_api_key)
         return self._client
 
     def preload_local_model(self) -> None:
@@ -48,7 +44,7 @@ class SpeechToText:
         if self._local_model is not None:
             return
         import whisper as _whisper
-        model_name = config.stt.get("local_model", "tiny")
+        model_name = self.cfg.whisper_local_model
         logger.info("loading local whisper model: %s ...", model_name)
         self._local_model = _whisper.load_model(model_name)
         logger.info("local whisper model ready")
@@ -121,7 +117,7 @@ class SpeechToText:
             model="whisper-1",
             file=buf,
             language=self.language,
-            prompt=WHISPER_PROMPT,
+            prompt=self._whisper_prompt,
         )
         text = (response.text or "").strip()
         logger.info("api transcribed: %s", text)
@@ -135,7 +131,7 @@ class SpeechToText:
             pcm_float32,
             language=self.language,
             fp16=False,
-            initial_prompt=WHISPER_PROMPT,
+            initial_prompt=self._whisper_prompt,
         )
         text = (result.get("text") or "").strip()
         logger.info("local transcribed: %s", text)
@@ -167,19 +163,14 @@ class WakeWordDetector:
         ),
     }
 
-    def __init__(
-        self,
-        wake_word: str = "consus",
-        threshold: float = 0.65,
-        variants: Optional[tuple[str, ...]] = None,
-    ):
-        self.wake_word = wake_word.lower()
+    def __init__(self, cfg: VoiceConfig, threshold: float = 0.65):
+        self.cfg = cfg
+        self.wake_word = cfg.assistant_name.lower()
         self.threshold = threshold
-        self.engine = config.wake_word_engine
-        self.stt = SpeechToText()
+        self.engine = cfg.wake_word_engine
+        self.stt = SpeechToText(cfg)
 
-        command_provider = config.stt.get("provider", "openai").lower()
-        self.full_local = command_provider == "local"
+        self.full_local = cfg.stt_provider == "local"
 
         self.porcupine: Optional[PorcupineWakeWord] = None
         self.variants: tuple[str, ...] = (self.wake_word,)
@@ -187,9 +178,9 @@ class WakeWordDetector:
 
         if self.engine == "porcupine":
             self.porcupine = PorcupineWakeWord(
-                access_key=config.porcupine["access_key"],
-                keyword_path=config.porcupine["keyword_path"],
-                sensitivity=config.porcupine["sensitivity"],
+                access_key=cfg.porcupine_access_key,
+                keyword_path=cfg.porcupine_keyword_path,
+                sensitivity=cfg.porcupine_sensitivity,
             )
             if self.full_local:
                 logger.info("STT mode: porcupine wake-word + local whisper (command)")
@@ -198,12 +189,9 @@ class WakeWordDetector:
                 logger.info("STT mode: porcupine wake-word + API whisper (command)")
         else:
             # legacy whisper-based wake-word detection
-            if variants is not None:
-                resolved = tuple(v.lower() for v in variants)
-                source = "argument"
-            elif config.wake_word_variants:
-                resolved = config.wake_word_variants
-                source = "env (WAKE_WORD_VARIANTS)"
+            if cfg.wake_word_variants:
+                resolved = cfg.wake_word_variants
+                source = "config (wake_word_variants)"
             elif self.wake_word in self.BUILTIN_VARIANTS:
                 resolved = self.BUILTIN_VARIANTS[self.wake_word]
                 source = "built-in"
@@ -216,10 +204,7 @@ class WakeWordDetector:
             self.variants = resolved
             logger.info("wake word variants (%s): %s", source, self.variants)
 
-            self.local_filter = (
-                self.full_local
-                or config.stt.get("wake_word_provider", "openai").lower() == "local"
-            )
+            self.local_filter = self.full_local or cfg.wake_word_provider == "local"
             if self.full_local:
                 logger.info("STT mode: full local (wake-word + command)")
             elif self.local_filter:

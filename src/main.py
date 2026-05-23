@@ -1,9 +1,15 @@
+"""Voice-mode CLI entry for consus-ai.
+
+This is the integration layer: wires the portable `voice/` module to the
+consus-ai supervisor and Langfuse tracing. If you want to use voice with a
+different backend, write your own main and provide a different `command_handler`.
+"""
 import asyncio
 import logging
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sounddevice as sd
 from rich.console import Console
@@ -11,7 +17,9 @@ from rich.markdown import Markdown
 
 from core.langfuse_client import startup_check as langfuse_startup_check
 from supervisor.agent import supervisor_agent
+from core.supervisor_run import run_supervisor
 from voice.assistant import VoiceAssistant
+from voice.config import VoiceConfig
 
 logger = logging.getLogger("consus-ai")
 console = Console()
@@ -29,7 +37,7 @@ def _on_transcript(role: str, text: str) -> None:
 
 
 def _setup_logging() -> None:
-    log_path = Path(__file__).resolve().parents[2] / "logs" / "consus.log"
+    log_path = Path(__file__).resolve().parents[1] / "logs" / "consus.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=logging.INFO,
@@ -77,8 +85,16 @@ def main() -> None:
     finally:
         bootstrap_loop.close()
 
+    async def command_handler(user_input: str) -> str:
+        _, text = await run_supervisor(
+            supervisor, user_input, "voice", trace_name="voice-chat"
+        )
+        return text
+
+    cfg = VoiceConfig.from_env()
     assistant = VoiceAssistant(
-        supervisor=supervisor,
+        cfg=cfg,
+        command_handler=command_handler,
         on_status_change=_on_status_change,
         on_transcript=_on_transcript,
     )
