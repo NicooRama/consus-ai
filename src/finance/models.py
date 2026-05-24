@@ -21,3 +21,12 @@ class MoneyRequestResult(BaseModel):
     confirmation_url: Optional[str] = Field(default=None, alias="confirmationUrl")
 
     model_config = {"populate_by_name": True}
+
+
+class ArcaBillingParams(BaseModel):
+    amount: float = Field(description="Monto a facturar en pesos argentinos")
+
+
+class ArcaBillingResult(BaseModel):
+    success: bool
+    message: Optional[str] = None

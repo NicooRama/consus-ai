@@ -2,7 +2,7 @@ import logging
 from typing import Optional
 
 from core.api_client import ApiClient
-from finance.models import MoneyRequestParams, MoneyRequestResult
+from finance.models import ArcaBillingParams, ArcaBillingResult, MoneyRequestParams, MoneyRequestResult
 
 logger = logging.getLogger("finance-ai")
 
@@ -36,3 +36,11 @@ class FinanceService:
         }
         data = await self.api.post("/api/velc/request", json=payload, timeout=300.0)
         return MoneyRequestResult(**data)
+
+    async def create_arca_billing(self, params: ArcaBillingParams, submit: bool) -> ArcaBillingResult:
+        payload = {
+            "amount": params.amount,
+            "submit": submit,
+        }
+        data = await self.api.post("/api/arca/billing", json=payload, timeout=300.0)
+        return ArcaBillingResult(**data)

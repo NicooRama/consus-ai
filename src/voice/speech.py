@@ -4,16 +4,17 @@ import re
 from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
-from typing import Any, Callable, Literal, Optional
+from typing import Any, Callable, Optional
 
 import numpy as np
 import sounddevice as sd
 import speech_recognition as sr
 from openai import OpenAI
 
-from core.config import config
-from voice.audio import calibrate_threshold, record_phrase
-from voice.tts import AITextToSpeech, KokoroTextToSpeech, TraditionalTTS
+from voice.config import VoiceConfig
+from voice.core.audio import record_phrase_vad
+from voice.vad import VADProvider, build_vad
+from voice.wake_word.porcupine import PorcupineWakeWord
 
 logger = logging.getLogger("consus-ai")
 
@@ -21,33 +22,29 @@ logger = logging.getLogger("consus-ai")
 class SpeechToText:
     """Captures audio with sounddevice and transcribes via OpenAI Whisper API or local Whisper."""
 
-    def __init__(self, language: str = "es"):
-        self.language = language
+    def __init__(self, cfg: VoiceConfig):
+        self.cfg = cfg
+        self.language = cfg.language
         self._client: Optional[OpenAI] = None
         self._local_model: Optional[Any] = None
-        self.silence_threshold: int = 500
+        self._whisper_prompt = cfg.resolved_whisper_prompt()
 
         self.list_microphones()
-        self._adjust_for_ambient_noise()
+        self.vad: VADProvider = build_vad(cfg)
 
     def _client_lazy(self) -> OpenAI:
         if self._client is None:
-            if not config.openai_api_key:
-                raise ValueError("OPENAI_API_KEY is required for Whisper API")
-            self._client = OpenAI(api_key=config.openai_api_key)
+            if not self.cfg.openai_api_key:
+                raise ValueError("openai_api_key is required for Whisper API")
+            self._client = OpenAI(api_key=self.cfg.openai_api_key)
         return self._client
-
-    def _adjust_for_ambient_noise(self) -> None:
-        logger.info("adjusting for ambient noise...")
-        self.silence_threshold = calibrate_threshold(1.0)
-        logger.info("ambient noise adjustment complete (threshold=%d)", self.silence_threshold)
 
     def preload_local_model(self) -> None:
         """Eagerly load the local Whisper model (otherwise first call pays the cost)."""
         if self._local_model is not None:
             return
         import whisper as _whisper
-        model_name = config.stt.get("local_model", "tiny")
+        model_name = self.cfg.whisper_local_model
         logger.info("loading local whisper model: %s ...", model_name)
         self._local_model = _whisper.load_model(model_name)
         logger.info("local whisper model ready")
@@ -69,7 +66,6 @@ class SpeechToText:
     def set_microphone(self, device_index: int) -> bool:
         try:
             sd.default.device = (device_index, sd.default.device[1])
-            self._adjust_for_ambient_noise()
             logger.info("microphone set to device index: %d", device_index)
             return True
         except Exception as e:
@@ -103,10 +99,16 @@ class SpeechToText:
         """Block until a phrase is captured, then return the raw audio (no transcription)."""
         logger.info("listening for speech...")
         try:
-            return record_phrase(self.silence_threshold)
+            return record_phrase_vad(self.vad)
         except Exception as e:
             logger.error("microphone error: %s", e)
             return None
+
+    def close(self) -> None:
+        try:
+            self.vad.cleanup()
+        except Exception as e:
+            logger.warning("VAD cleanup error: %s", e)
 
     def transcribe_api(self, audio: sr.AudioData) -> str:
         buf = io.BytesIO(audio.get_wav_data())
@@ -115,6 +117,7 @@ class SpeechToText:
             model="whisper-1",
             file=buf,
             language=self.language,
+            prompt=self._whisper_prompt,
         )
         text = (response.text or "").strip()
         logger.info("api transcribed: %s", text)
@@ -128,6 +131,7 @@ class SpeechToText:
             pcm_float32,
             language=self.language,
             fp16=False,
+            initial_prompt=self._whisper_prompt,
         )
         text = (result.get("text") or "").strip()
         logger.info("local transcribed: %s", text)
@@ -145,49 +149,6 @@ class SpeechToText:
             return None
 
 
-class TextToSpeech:
-    """TTS engine selector: traditional | ai | kokoro."""
-
-    def __init__(
-        self,
-        engine: Literal["traditional", "ai", "kokoro"] = "traditional",
-        voice: str = "alloy",
-    ):
-        self.engine = engine
-        self._traditional = TraditionalTTS()
-        self.ai_tts: Optional[AITextToSpeech] = None
-        self.kokoro_tts: Optional[KokoroTextToSpeech] = None
-
-        if engine == "ai":
-            try:
-                self.ai_tts = AITextToSpeech(voice=voice)
-                logger.info("AI TTS enabled as primary")
-            except Exception as e:
-                logger.warning("failed to initialize AI TTS, falling back to traditional: %s", e)
-                self.engine = "traditional"
-        elif engine == "kokoro":
-            try:
-                self.kokoro_tts = KokoroTextToSpeech(voice=voice)
-                logger.info("Kokoro TTS enabled as primary")
-            except Exception as e:
-                logger.warning("failed to initialize Kokoro TTS, falling back to traditional: %s", e)
-                self.engine = "traditional"
-
-    def speak(self, text: str) -> None:
-        try:
-            if self.engine == "ai" and self.ai_tts:
-                self.ai_tts.speak(text)
-            elif self.engine == "kokoro" and self.kokoro_tts:
-                self.kokoro_tts.speak(text)
-            else:
-                self._traditional.speak(text)
-        except Exception as e:
-            logger.error("TTS error: %s", e)
-            if self.engine != "traditional":
-                logger.info("falling back to traditional TTS")
-                self._traditional.speak(text)
-
-
 class WakeWordDetector:
     """Listens for a wake word and extracts the trailing command."""
 
@@ -202,49 +163,56 @@ class WakeWordDetector:
         ),
     }
 
-    def __init__(
-        self,
-        wake_word: str = "consus",
-        threshold: float = 0.65,
-        variants: Optional[tuple[str, ...]] = None,
-    ):
-        self.wake_word = wake_word.lower()
+    def __init__(self, cfg: VoiceConfig, threshold: float = 0.65):
+        self.cfg = cfg
+        self.wake_word = cfg.assistant_name.lower()
         self.threshold = threshold
-        if variants is not None:
-            resolved = tuple(v.lower() for v in variants)
-            source = "argument"
-        elif config.wake_word_variants:
-            resolved = config.wake_word_variants
-            source = "env (WAKE_WORD_VARIANTS)"
-        elif self.wake_word in self.BUILTIN_VARIANTS:
-            resolved = self.BUILTIN_VARIANTS[self.wake_word]
-            source = "built-in"
+        self.engine = cfg.wake_word_engine
+        self.stt = SpeechToText(cfg)
+
+        self.full_local = cfg.stt_provider == "local"
+
+        self.porcupine: Optional[PorcupineWakeWord] = None
+        self.variants: tuple[str, ...] = (self.wake_word,)
+        self.local_filter = False
+
+        if self.engine == "porcupine":
+            self.porcupine = PorcupineWakeWord(
+                access_key=cfg.porcupine_access_key,
+                keyword_path=cfg.porcupine_keyword_path,
+                sensitivity=cfg.porcupine_sensitivity,
+            )
+            if self.full_local:
+                logger.info("STT mode: porcupine wake-word + local whisper (command)")
+                self.stt.preload_local_model()
+            else:
+                logger.info("STT mode: porcupine wake-word + API whisper (command)")
         else:
-            resolved = (self.wake_word,)
-            source = "wake-word only"
+            # legacy whisper-based wake-word detection
+            if cfg.wake_word_variants:
+                resolved = cfg.wake_word_variants
+                source = "config (wake_word_variants)"
+            elif self.wake_word in self.BUILTIN_VARIANTS:
+                resolved = self.BUILTIN_VARIANTS[self.wake_word]
+                source = "built-in"
+            else:
+                resolved = (self.wake_word,)
+                source = "wake-word only"
 
-        if self.wake_word not in resolved:
-            resolved = (self.wake_word,) + resolved
-        self.variants = resolved
-        logger.info("wake word variants (%s): %s", source, self.variants)
-        self.stt = SpeechToText()
+            if self.wake_word not in resolved:
+                resolved = (self.wake_word,) + resolved
+            self.variants = resolved
+            logger.info("wake word variants (%s): %s", source, self.variants)
 
-        command_provider = config.stt.get("provider", "openai").lower()
-        self.full_local = command_provider == "local"
-        self.local_filter = (
-            self.full_local
-            or config.stt.get("wake_word_provider", "openai").lower() == "local"
-        )
-
-        if self.full_local:
-            logger.info("STT mode: full local (wake-word + command)")
-        elif self.local_filter:
-            logger.info("STT mode: local whisper (filter) + API (command)")
-        else:
-            logger.info("STT mode: API only")
-
-        if self.local_filter:
-            self.stt.preload_local_model()
+            self.local_filter = self.full_local or cfg.wake_word_provider == "local"
+            if self.full_local:
+                logger.info("STT mode: full local (wake-word + command)")
+            elif self.local_filter:
+                logger.info("STT mode: local whisper (filter) + API (command)")
+            else:
+                logger.info("STT mode: API only")
+            if self.local_filter:
+                self.stt.preload_local_model()
 
         self._running = False
         self._callback: Optional[Callable[[str], None]] = None
@@ -256,12 +224,52 @@ class WakeWordDetector:
 
     def stop(self) -> None:
         self._running = False
+        if self.porcupine is not None:
+            self.porcupine.cleanup()
+            self.porcupine = None
+        self.stt.close()
         logger.info("wake word detector stopped")
 
     def listen_once(self) -> Optional[str]:
         if not self._running:
             return None
+        if self.engine == "porcupine":
+            return self._listen_once_porcupine()
+        return self._listen_once_whisper()
 
+    def _listen_once_porcupine(self) -> Optional[str]:
+        assert self.porcupine is not None
+        detected = self.porcupine.wait_for_wake_word(should_continue=lambda: self._running)
+        if not detected:
+            return None
+
+        logger.info("recording command after wake word...")
+        audio = self.stt.capture()
+        if audio is None:
+            logger.info("no command captured after wake word")
+            return None
+
+        try:
+            text = (
+                self.stt.transcribe_local(audio)
+                if self.full_local
+                else self.stt.transcribe_api(audio)
+            )
+        except Exception as e:
+            logger.error("STT error: %s", e)
+            return None
+
+        command = (text or "").strip()
+        if not command:
+            return None
+
+        logger.info("command: %r", command)
+        self._save_debug_audio(audio, command)
+        if self._callback:
+            self._callback(command)
+        return command
+
+    def _listen_once_whisper(self) -> Optional[str]:
         audio = self.stt.capture()
         if audio is None:
             return None

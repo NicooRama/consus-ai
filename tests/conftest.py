@@ -2,6 +2,12 @@ import sys
 from pathlib import Path
 from unittest.mock import AsyncMock
 
+from dotenv import load_dotenv
+
+# Load .env before any test module evaluates os.getenv(...) at import time
+# (e.g. the pytestmark skip in test_supervisor_e2e.py).
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import pytest

@@ -1,7 +1,7 @@
 import logging
 from typing import Optional
 
-from finance.models import MoneyRequestParams, MoneyRequestResult
+from finance.models import ArcaBillingParams, ArcaBillingResult, MoneyRequestParams, MoneyRequestResult
 
 logger = logging.getLogger("finance-ai")
 
@@ -41,4 +41,23 @@ class MockFinanceService:
                 f"{params.receive_amount} → {params.receive_type} a las {params.time} para {params.name}."
             ),
             confirmationUrl="https://velcfinanzas.com/mock-confirmation/abc123",
+        )
+
+    async def create_arca_billing(self, params: ArcaBillingParams, submit: bool) -> ArcaBillingResult:
+        logger.info(
+            "[mock-finance] create_arca_billing submit=%s payload=%s",
+            submit,
+            params.model_dump(),
+        )
+        if params.amount == 500:
+            return ArcaBillingResult(
+                success=False,
+                message="Mock failure triggered by amount=500.",
+            )
+        return ArcaBillingResult(
+            success=True,
+            message=(
+                f"Mock OK — factura {'emitida en ARCA' if submit else 'preparada'} "
+                f"por ${params.amount}."
+            ),
         )

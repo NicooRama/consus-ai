@@ -34,6 +34,7 @@ _TOOL_PHRASES: dict[tuple[str, str], str] = {
     ("poke_collection", "search_pokemon_evolutions"): "Trazando la línea evolutiva…",
     ("poke_collection", "search_best_pokeballs_for_evolution_line"): "Buscando pokébolas de la línea evolutiva…",
     ("finance", "submit_money_request"): "Enviando pedido a VELC…",
+    ("finance", "submit_arca_billing"): "Emitiendo factura en ARCA…",
     ("finance", "get_current_time"): "Consultando la hora actual…",
     ("power_sandwiches", "create_sandwiches"): "Generando recetas de sandwich…",
 }

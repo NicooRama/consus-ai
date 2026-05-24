@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from poke_collection.models import PokemonPokeballs
+from poke_collection.models import Pokeball, Pokemon, PokemonImage, PokemonPokeballs
 from poke_collection.service import PokeCollectionService
 from poke_collection.tools import PokeCollectionToolkit
 
@@ -43,9 +43,55 @@ def sample_pokeballs():
 
 
 @pytest.fixture
-def mock_service(sample_pokeballs):
+def sample_pokeball_catalog():
+    return [
+        Pokeball(name="Poké Ball", key="pokeball", image=""),
+        Pokeball(name="Great Ball", key="greatball", image=""),
+        Pokeball(name="Ultra Ball", key="ultraball", image=""),
+        Pokeball(name="Master Ball", key="masterball", image=""),
+    ]
+
+
+@pytest.fixture
+def sample_pokemons():
+    return [
+        Pokemon(
+            id=25,
+            number=25,
+            name="Pikachu",
+            specieId=25,
+            evolutionChainId=10,
+            generation=1,
+            image=PokemonImage(normal="pikachu.png", shiny="pikachu-shiny.png"),
+            hasFemaleVariant=True,
+            gender="male",
+            forms=[],
+            isMega=False,
+            isGigantamax=False,
+        ),
+        Pokemon(
+            id=4,
+            number=4,
+            name="Charmander",
+            specieId=4,
+            evolutionChainId=2,
+            generation=1,
+            image=PokemonImage(normal="charmander.png", shiny="charmander-shiny.png"),
+            hasFemaleVariant=False,
+            gender="male",
+            forms=[],
+            isMega=False,
+            isGigantamax=False,
+        ),
+    ]
+
+
+@pytest.fixture
+def mock_service(sample_pokeballs, sample_pokemons, sample_pokeball_catalog):
     service = AsyncMock(spec=PokeCollectionService)
     service.list_pokemon_pokeballs = AsyncMock(return_value=sample_pokeballs)
+    service.list_pokemons = AsyncMock(return_value=sample_pokemons)
+    service.list_pokeballs = AsyncMock(return_value=sample_pokeball_catalog)
     return service
 
 
@@ -79,9 +125,9 @@ async def test_search_returns_match_for_known_pokemon(toolkit, mock_service):
 
     mock_service.list_pokemon_pokeballs.assert_awaited()
     assert len(result) == 1
-    assert result[0].formName == "pikachu"
+    assert result[0].form == "pikachu"
     assert result[0].variant == "normal"
-    assert "pokeball" in result[0].pokeballKeys
+    assert any(pb.key == "pokeball" for pb in result[0].pokeballs)
 
 
 async def test_search_filters_by_variant(toolkit):
@@ -91,7 +137,7 @@ async def test_search_filters_by_variant(toolkit):
 
     assert len(result) == 1
     assert result[0].variant == "shiny"
-    assert "ultraball" in result[0].pokeballKeys
+    assert any(pb.key == "ultraball" for pb in result[0].pokeballs)
 
 
 async def test_search_is_case_insensitive_on_form_name(toolkit):
@@ -100,7 +146,7 @@ async def test_search_is_case_insensitive_on_form_name(toolkit):
     result = await tool.ainvoke({"pokemon_form_name": "PIKACHU", "variant": "normal"})
 
     assert len(result) == 1
-    assert result[0].formName == "pikachu"
+    assert result[0].form == "pikachu"
 
 
 async def test_search_defaults_to_normal_variant(toolkit):

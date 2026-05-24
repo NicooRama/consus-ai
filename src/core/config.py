@@ -1,18 +1,18 @@
-"""Application settings, loaded from environment variables / .env."""
+"""Application settings, loaded from environment variables / .env.
+
+Voice-module settings (TTS/STT/VAD/wake-word/etc.) live in voice/config.py.
+This file holds only the consus-ai app concerns (backends, mongo, langfuse, API).
+"""
 from dotenv import load_dotenv
 import os
 load_dotenv()
 
+
 def divider():
-    print("="*100)
+    print("=" * 100)
+
 
 class Config:
-    assistant_name: str = os.getenv("ASSISTANT_NAME", "consus")
-    wake_word_variants: tuple = tuple(
-        v.strip().lower()
-        for v in os.getenv("WAKE_WORD_VARIANTS", "").split(",")
-        if v.strip()
-    )
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     openai_model: str = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     stockear = {
@@ -36,20 +36,6 @@ class Config:
         "tracing": os.getenv("LANGCHAIN_TRACING_V2", "false").lower() == "true",
         "api_key": os.getenv("LANGCHAIN_API_KEY", ""),
         "project": os.getenv("LANGCHAIN_PROJECT", "consus-ai"),
-    }
-
-    stt = {
-        # Final command transcription engine: "openai" (Whisper API) | "local" (local whisper).
-        # "whisper" kept as a backwards-compatible alias for "openai".
-        "provider": os.getenv("STT_PROVIDER", "openai"),
-        # Wake-word pre-filter engine: "openai" | "local". Ignored when provider="local".
-        "wake_word_provider": os.getenv("WAKE_WORD_PROVIDER", "openai"),
-        "local_model": os.getenv("WHISPER_LOCAL_MODEL", "tiny"),
-    }
-
-    tts = {
-        "provider": os.getenv("TTS_PROVIDER", "pyttsx3"),
-        "voice": os.getenv("TTS_VOICE", "default"),
     }
 
     api = {
@@ -84,6 +70,7 @@ class Config:
         "host": os.getenv("LANGFUSE_BASE_URL", "") or os.getenv("LANGFUSE_HOST", ""),
     }
 
+
 config = Config()
 
 divider()
@@ -95,14 +82,7 @@ print("Redis URL:", config.redis["url"])
 print("Mongo URL:", (config.mongo["url"][:24] + "...") if config.mongo["url"] else "(disabled)", "- DB:", config.mongo["db"])
 divider()
 print("OpenAI config:", config.openai_api_key[:6] + "...")
-print("Assistant name:", config.assistant_name)
-print("Wake word variants:", config.wake_word_variants)
 print("OpenAI model:", config.openai_model)
-print("STT provider:", config.stt["provider"])
-print("Wake-word provider:", config.stt["wake_word_provider"])
-print("Local model:", config.stt["local_model"])
-print("TTS provider:", config.tts["provider"])
-print("TTS voice:", config.tts["voice"])
 print("API key:", config.api["key"][:6] + "...")
 print("API host:", config.api["host"])
 print("API port:", config.api["port"])

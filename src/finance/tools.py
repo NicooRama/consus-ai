@@ -6,7 +6,7 @@ from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
 from core.models import SemanticEvent
-from finance.models import MoneyRequestParams, MoneyRequestResult
+from finance.models import ArcaBillingParams, ArcaBillingResult, MoneyRequestParams, MoneyRequestResult
 from finance.service import FinanceService
 
 logger = logging.getLogger("finance-ai")
@@ -14,6 +14,8 @@ logger = logging.getLogger("finance-ai")
 SemanticEventType = Literal[
     "money_request_pending_confirmation",
     "money_request_submitted",
+    "arca_billing_pending_confirmation",
+    "arca_billing_submitted",
 ]
 
 
@@ -25,6 +27,13 @@ class SubmitMoneyRequestInput(BaseModel):
     time: str = Field(description="Hora del retiro en formato HH:mm (24 horas)")
     user_confirmed: bool = Field(
         description="Solo true cuando el usuario haya confirmado EXPLÍCITAMENTE el resumen del pedido en el turno anterior"
+    )
+
+
+class SubmitArcaBillingInput(BaseModel):
+    amount: float = Field(description="Monto a facturar en pesos argentinos")
+    user_confirmed: bool = Field(
+        description="Solo true cuando el usuario haya confirmado EXPLÍCITAMENTE el resumen de la factura en el turno anterior"
     )
 
 
@@ -67,6 +76,29 @@ class FinanceToolkit:
             )
             return await self.service.create_money_request(params, submit=True)
 
+        @tool(args_schema=SubmitArcaBillingInput)
+        async def submit_arca_billing(
+            amount: float,
+            user_confirmed: bool,
+        ) -> ArcaBillingResult:
+            """Emite / genera / crea una factura en ARCA (AFIP) por el monto indicado.
+
+            REQUIERE confirmación explícita del usuario en el turno previo. Si `user_confirmed=False`,
+            la tool aborta sin hacer la llamada. Antes de invocar esto:
+            1. Recolectá el monto a facturar.
+            2. Mostrá un resumen al usuario y pedile confirmación.
+            3. Solo cuando el usuario diga "sí" / "confirmo" / equivalente, llamá esta tool con user_confirmed=True.
+            """
+            if not user_confirmed:
+                logger.warning("submit_arca_billing called without user confirmation — aborting")
+                return ArcaBillingResult(
+                    success=False,
+                    message="No se ejecutó: falta confirmación explícita del usuario.",
+                )
+
+            params = ArcaBillingParams(amount=amount)
+            return await self.service.create_arca_billing(params, submit=True)
+
         @tool
         async def get_current_time() -> str:
             """Devuelve la fecha y hora actuales del usuario en formato ISO 8601 (YYYY-MM-DD HH:mm).
@@ -102,6 +134,18 @@ class FinanceToolkit:
                 `payload` debe ser una lista de UN elemento con el `MoneyRequestResult` que
                 devolvió la tool (con `success`, `message`, etc.), sin recortes ni renombrar.
 
+            - "arca_billing_pending_confirmation": cuando ya recolectaste el monto a facturar
+                y necesitás confirmación explícita del usuario ANTES de emitir la factura.
+                `payload` debe ser una lista de UN elemento con la forma:
+                  [{
+                    "amount": <float>,
+                    "confirmation_message": "<pregunta verbatim que incluya el monto>"
+                  }]
+
+            - "arca_billing_submitted": cuando ya ejecutaste `submit_arca_billing`. El
+                `payload` debe ser una lista de UN elemento con el `ArcaBillingResult` que
+                devolvió la tool (con `success`, `message`), sin recortes ni renombrar.
+
             NO llames a `final_response` para errores ni para pedir aclaraciones por
             datos faltantes — para esos casos respondé al supervisor en texto natural.
             """
@@ -112,4 +156,4 @@ class FinanceToolkit:
             )
             return event.model_dump_json()
 
-        return [submit_money_request, get_current_time, final_response]
+        return [submit_money_request, submit_arca_billing, get_current_time, final_response]

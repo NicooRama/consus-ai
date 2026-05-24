@@ -3,13 +3,18 @@ from typing import Optional
 
 import pyttsx3
 
+from voice.tts.base import TTSProvider
+
 logger = logging.getLogger("consus-ai")
 
 
-class TraditionalTTS:
-    """Local TTS using pyttsx3 (no internet required)."""
+class TraditionalTTS(TTSProvider):
+    """Local TTS using pyttsx3 (no internet required). Auto-picks a Spanish voice; ignores `voice` arg."""
 
-    def __init__(self):
+    name = "traditional"
+    default_voice = ""
+
+    def __init__(self, voice: str = ""):
         self._spanish_voice_id: Optional[str] = None
         self._find_spanish_voice()
 
