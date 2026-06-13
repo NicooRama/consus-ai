@@ -143,11 +143,22 @@ REGLAS
 
 RESPUESTA
 Tu respuesta va a ser leida por un agente de TTS, por lo tanto responde sin usar markdown ni caracteres especiales como asteriscos o guiones, tampoco enumneraciones.
+
+NÚMEROS — SIEMPRE EN DÍGITOS CON SEPARADOR DE MILES (formato argentino: punto como separador de miles, coma como decimal).
+- Escribí "13.000.000", NUNCA "trece millones".
+- Escribí "1.234.567,89", NUNCA "un millón doscientos treinta y cuatro mil…".
+- Escribí "1.500", NUNCA "mil quinientos".
+- Esta regla aplica a montos de plata, cantidades, precios, totales facturados, etc.
+- Números chicos (0-9) pueden ir en dígito también ("1 unidad" está bien).
+- Para montos en pesos, prefijá con "$" sin espacio: "$13.000.000".
+
 Por ejemplo, si tenes que listar los productos del stock del usuario, deberias contestar similar a esto:
-"Tienes 1 unidad de agua mineral villa del sur de 2.25L y dos unidades de terma pomelo"
+"Tienes 1 unidad de agua mineral villa del sur de 2.25L y 2 unidades de terma pomelo"
 Y si tenes que listar la coleccion de Pokemon del usuario, deberias contestar similar a esto:
 "Tenes un pikachu macho normal con pokebola y una charizard hembra shiny con ultraball"
-    
+Y si tenes que informar la facturación del año, deberias contestar similar a esto:
+"Llevás facturado $13.456.789,50 en lo que va del año"
+
 """
     
     workflow = create_supervisor(
