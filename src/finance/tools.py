@@ -6,7 +6,13 @@ from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
 from core.models import SemanticEvent
-from finance.models import ArcaBillingParams, ArcaBillingResult, MoneyRequestParams, MoneyRequestResult
+from finance.models import (
+    ArcaBillingParams,
+    ArcaBillingQueryResult,
+    ArcaBillingResult,
+    MoneyRequestParams,
+    MoneyRequestResult,
+)
 from finance.service import FinanceService
 
 logger = logging.getLogger("finance-ai")
@@ -100,6 +106,19 @@ class FinanceToolkit:
             return await self.service.create_arca_billing(params, submit=True)
 
         @tool
+        async def query_arca_billing() -> ArcaBillingQueryResult:
+            """Consulta cuánto facturó el usuario en ARCA (AFIP) en lo que va del año en curso.
+
+            Devuelve un objeto con `amount` (float, en pesos argentinos) — la suma total
+            de los comprobantes emitidos desde el 1 de enero del año actual hasta hoy.
+
+            Usala cuando el usuario pregunte cosas como "cuánto facturé este año",
+            "cuánto llevo facturado", "cuánto facturé en ARCA", "consultame mi facturación", etc.
+            NO requiere confirmación del usuario: es una consulta de solo lectura.
+            """
+            return await self.service.query_arca_billing()
+
+        @tool
         async def get_current_time() -> str:
             """Devuelve la fecha y hora actuales del usuario en formato ISO 8601 (YYYY-MM-DD HH:mm).
             Usalo cuando necesites resolver expresiones relativas como "ahora", "en una hora",
@@ -156,4 +175,10 @@ class FinanceToolkit:
             )
             return event.model_dump_json()
 
-        return [submit_money_request, submit_arca_billing, get_current_time, final_response]
+        return [
+            submit_money_request,
+            submit_arca_billing,
+            query_arca_billing,
+            get_current_time,
+            final_response,
+        ]
