@@ -75,6 +75,11 @@ OPERACIONES DISPONIBLES
    Datos que necesitás recolectar antes de ejecutar:
    - amount (número): monto a facturar en ARS.
 
+3. CONSULTAR EL TOTAL FACTURADO EN EL AÑO (tool `query_arca_billing`)
+   Devuelve el total acumulado facturado por el usuario en ARCA desde el 1 de enero del año en curso, en pesos argentinos.
+   Es una consulta de SOLO LECTURA: NO requiere confirmación humana ni `final_response`.
+   Después de llamar a la tool, respondé al supervisor en texto natural informando el monto (por ejemplo: "Llevás facturado $1.234.567,89 en lo que va del año.").
+
 RESOLUCIÓN DE HORA (CRÍTICO, solo aplica a pedidos de cambio)
 - Si el usuario expresa la hora en forma relativa ("ahora", "en una hora", "en 30 minutos", "esta tarde", etc.), DEBÉS llamar a `get_current_time` PRIMERO y calcular el `time` final en HH:mm. NUNCA inventes la hora.
 - Si el usuario dio una hora absoluta ("a las 15:30"), usá esa directamente.

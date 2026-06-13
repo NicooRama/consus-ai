@@ -1,7 +1,13 @@
 import logging
 from typing import Optional
 
-from finance.models import ArcaBillingParams, ArcaBillingResult, MoneyRequestParams, MoneyRequestResult
+from finance.models import (
+    ArcaBillingParams,
+    ArcaBillingQueryResult,
+    ArcaBillingResult,
+    MoneyRequestParams,
+    MoneyRequestResult,
+)
 
 logger = logging.getLogger("finance-ai")
 
@@ -61,3 +67,7 @@ class MockFinanceService:
                 f"por ${params.amount}."
             ),
         )
+
+    async def query_arca_billing(self) -> ArcaBillingQueryResult:
+        logger.info("[mock-finance] query_arca_billing → 1234567.89")
+        return ArcaBillingQueryResult(amount=1234567.89)

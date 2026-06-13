@@ -30,3 +30,7 @@ class ArcaBillingParams(BaseModel):
 class ArcaBillingResult(BaseModel):
     success: bool
     message: Optional[str] = None
+
+
+class ArcaBillingQueryResult(BaseModel):
+    amount: float = Field(description="Monto total facturado en el año en curso, en pesos argentinos")
