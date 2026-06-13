@@ -1,8 +1,22 @@
 import logging
+import os
 import wave
 from pathlib import Path
 
 import numpy as np
+
+# Must be set before misaki/kokoro import so the espeak-ng C library finds its data
+# even when the compiled-in default path (e.g. a CI build dir) doesn't exist at runtime.
+try:
+    import espeakng_loader
+    _data = espeakng_loader.get_data_path()
+    # C library reads ESPEAK_DATA_PATH; phonemizer Python reads PHONEMIZER_ESPEAK_DATA_PATH
+    os.environ.setdefault("ESPEAK_DATA_PATH", _data)
+    os.environ.setdefault("PHONEMIZER_ESPEAK_DATA_PATH", _data)
+    os.environ.setdefault("PHONEMIZER_ESPEAK_LIBRARY", espeakng_loader.get_library_path())
+    espeakng_loader.make_library_available()
+except Exception:
+    pass
 
 from voice.core.audio_player import AudioPlayer
 from voice.tts.base import TTSProvider
