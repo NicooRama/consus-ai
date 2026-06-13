@@ -17,6 +17,9 @@ services:
       # Use container names instead of localhost (overrides .env for Docker context)
       STOCKEAR_API_BASE_URL: "http://stockear-app:8080"
       POKE_COLLECTION_API_BASE_URL: "http://poke-collection-app:8080/poke-collection"
+      POWER_SANDWICHES_API_BASE_URL: "http://sv-sandwich-api:8080/sv-sandwiches/api"
+      FINANCE_API_BASE_URL: "http://consus-automation-app:8080/consus-automation"
+      LANGFUSE_BASE_URL: "http://langfuse-langfuse-web-1:3000"
     volumes:
       - ./logs:/app/logs
     networks:
