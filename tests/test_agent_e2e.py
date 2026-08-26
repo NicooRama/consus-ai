@@ -1,0 +1,123 @@
+"""End-to-end tests del agente único.
+
+Ejercitan el agente completo contra la API real de OpenAI, pero con las tools
+del MCP de stockear reemplazadas por fakes (mismo nombre y mismo shape de
+respuesta). Cada test cuesta fracciones de centavo y tarda unos segundos.
+
+Se saltean solos si no hay OPENAI_API_KEY.
+
+    pytest tests/test_agent_e2e.py -v
+"""
+import os
+
+import pytest
+from langchain_core.messages import AIMessage
+
+pytestmark = pytest.mark.skipif(
+    not os.getenv("OPENAI_API_KEY"),
+    reason="OPENAI_API_KEY not set — e2e tests need real OpenAI access",
+)
+
+
+# ---------- helpers ----------
+
+async def _run(agent, text: str, thread_id: str, recursion_limit: int = 50):
+    """Corre el agente con un recursion limit generoso para que no floten los e2e."""
+    result = await agent.ainvoke(
+        {"messages": [{"role": "user", "content": text}]},
+        {"configurable": {"thread_id": thread_id}, "recursion_limit": recursion_limit},
+    )
+    return result.get("messages", []) if isinstance(result, dict) else []
+
+
+def _final_assistant_text(messages) -> str:
+    """Último AIMessage con contenido y sin tool_calls pendientes."""
+    for msg in reversed(messages):
+        if isinstance(msg, AIMessage) and msg.content and not msg.tool_calls:
+            return msg.content
+    return ""
+
+
+def _called(tool_calls, name: str) -> list[dict]:
+    return [args for called_name, args in tool_calls if called_name == name]
+
+
+# ---------- tests ----------
+
+async def test_lists_stock_calls_the_mcp_tool(agent, tool_calls):
+    messages = await _run(agent, "listame todos los productos en mi stock", "test-list")
+
+    assert _called(tool_calls, "list_stock_products"), (
+        f"Se esperaba una llamada a list_stock_products, hubo: {tool_calls}"
+    )
+
+    response = _final_assistant_text(messages).lower()
+    assert response, "Se esperaba una respuesta no vacía"
+    assert any(name in response for name in ["café", "cafe", "agua", "servilletas"]), (
+        f"La respuesta debería mencionar algún producto, fue: {response}"
+    )
+
+
+async def test_adds_quantity_invokes_update(agent, tool_calls):
+    # El stock fake tiene 5 cafés. La tool setea la cantidad absoluta,
+    # así que "agregame 3" tiene que resolver a quantity=8.
+    await _run(agent, "agregame 3 unidades de café", "test-add")
+
+    updates = _called(tool_calls, "update_quantity_to_product_stock")
+    assert updates, f"Se esperaba un update, hubo: {tool_calls}"
+    assert updates[-1]["quantity"] > 5, f"Agregar debería subir de 5, fue: {updates[-1]}"
+
+
+async def test_removes_quantity_invokes_update_with_lower_total(agent, tool_calls):
+    # El stock fake tiene 5 cafés: "quitame 2" tiene que resolver a quantity=3.
+    await _run(agent, "quitame 2 cafés", "test-remove")
+
+    updates = _called(tool_calls, "update_quantity_to_product_stock")
+    assert updates, f"Se esperaba un update, hubo: {tool_calls}"
+    quantity = updates[-1]["quantity"]
+    assert 0 <= quantity < 5, f"Quitar debería bajar de 5, fue: {updates[-1]}"
+
+
+async def test_unrelated_query_does_not_touch_stock(agent, tool_calls):
+    messages = await _run(agent, "hola, ¿qué tal tu día?", "test-hello")
+
+    assert not tool_calls, f"Un saludo no debería invocar tools, hubo: {tool_calls}"
+    assert _final_assistant_text(messages), "Se esperaba una respuesta al saludo"
+
+
+async def test_response_does_not_meta_summarize(agent):
+    """Valida la regla del prompt: pasar los datos, no narrar que se ejecutó una tool."""
+    messages = await _run(agent, "listame mi stock", "test-no-meta")
+    response = _final_assistant_text(messages).lower()
+
+    forbidden = [
+        "he listado los productos",
+        "acabo de listar",
+        "he consultado tu stock",
+        "he actualizado tu inventario",
+    ]
+    found = [phrase for phrase in forbidden if phrase in response]
+    assert not found, f"Frases meta prohibidas encontradas: {found}\nRespuesta: {response}"
+
+
+async def test_response_is_tts_friendly(agent):
+    """La salida la lee un TTS: nada de markdown ni listas."""
+    messages = await _run(agent, "listame mi stock", "test-voice")
+    response = _final_assistant_text(messages)
+
+    forbidden = ["**", "##", "* ", "- ", "_"]
+    found = [c for c in forbidden if c in response]
+    assert not found, f"La respuesta no debería traer markdown, encontrado: {found}\n{response}"
+
+
+async def test_memory_persists_across_turns(agent):
+    """Mismo thread_id → el segundo turno conoce el contexto del primero."""
+    thread = "test-memory"
+
+    await _run(agent, "listame mi stock", thread)
+    second = await _run(agent, "¿cuántos cafés tenía?", thread)
+    response = _final_assistant_text(second).lower()
+
+    assert "5" in response or "cinco" in response, (
+        f"El segundo turno debería recordar los 5 cafés, fue: {response}"
+    )

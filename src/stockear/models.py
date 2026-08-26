@@ -39,14 +39,17 @@ class ProductStock(BaseModel):
         return [t["name"] if isinstance(t, dict) else t for t in v]
 
 class ReducedProductStock(BaseModel):
-    model_config = {"populate_by_name": True}
+    model_config = {"populate_by_name": True, "extra": "allow"}
     id: str = Field(alias="_id")
     name: str
     image: str
-    unit: str
-    presentationQuantity: int
+    # El backend manda presentaciones fraccionarias (1.35 L, 0.35 kg) y `unit`
+    # vacío para los productos que se cuentan por unidad.
+    unit: Optional[str] = ""
+    presentationQuantity: float = 0
     quantity: float
     desiredQuantity: float
+    stockLevel: Optional[str] = None
 
 
 class UpdatedProductStock(BaseModel):
@@ -57,3 +60,55 @@ class UpdatedProductStock(BaseModel):
     prevStockQuantity: float
     newStockQuantity: float
     desiredQuantity: float
+
+class RefundLimit(BaseModel):
+    model_config = {"populate_by_name": True, "extra": "allow"}
+    value: float
+    type: Optional[str] = None
+
+
+class Discount(BaseModel):
+    """Descuento vigente de supermercado devuelto por `search_discounts`."""
+
+    model_config = {"populate_by_name": True, "extra": "allow"}
+    id: Optional[str] = Field(default=None, alias="_id")
+    name: str
+    shopId: str
+    description: Optional[str] = None
+    value: Optional[float] = None
+    type: Optional[str] = None
+    weekDays: List[str] = []
+    channels: List[str] = []
+    bank: Optional[str] = None
+    benefit: Optional[str] = None
+    paymentMethods: List[str] = []
+    refundLimit: Optional[RefundLimit] = None
+    conditions: List[str] = []
+
+
+class CheapestPrice(BaseModel):
+    model_config = {"extra": "allow"}
+    shopId: str
+    price: float
+
+
+class ShopPrice(BaseModel):
+    model_config = {"extra": "allow"}
+    shopId: str
+    name: Optional[str] = None
+    # Los productos discontinuados vienen SIN `price` (sólo `listPrice: 0`).
+    price: Optional[float] = None
+    listPrice: Optional[float] = None
+    available: Optional[bool] = None
+    url: Optional[str] = None
+
+
+class ProductPriceComparison(BaseModel):
+    """Precio de un producto en cada super, devuelto por `compare_product_prices`."""
+
+    model_config = {"extra": "allow"}
+    name: str
+    ean: Optional[str] = None
+    image: Optional[str] = None
+    cheapest: Optional[CheapestPrice] = None
+    shops: List[ShopPrice] = []

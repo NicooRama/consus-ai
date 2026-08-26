@@ -14,10 +14,11 @@ services:
       API_BASE_PATH: "/consus-ai/api"
       # Point Redis at the redis service
       REDIS_URL: "redis://redis:6379/0"
-      # Use container names instead of localhost (overrides .env for Docker context)
-      STOCKEAR_API_BASE_URL: "http://stockear-app:8080"
-      POKE_COLLECTION_API_BASE_URL: "http://poke-collection-app:8080/poke-collection"
-      POWER_SANDWICHES_API_BASE_URL: "http://sv-sandwich-api:8080/sv-sandwiches/api"
+      # Las URLs de los MCP salen del .env. Si los MCP corren en esta misma
+      # red de Docker, descomentar y usar los nombres de contenedor:
+      # SV_SANDWICH_MCP_URL: "http://sv-sandwich-api-mcp:8080/mcp"
+      # POKE_COLLECTION_MCP_URL: "http://poke-collection-mcp:8080/mcp"
+      # Finance sigue siendo REST (tools locales) hasta que tenga su MCP
       FINANCE_API_BASE_URL: "http://consus-automation-app:8080/consus-automation"
       LANGFUSE_BASE_URL: "http://langfuse-langfuse-web-1:3000"
     volumes:

@@ -11,13 +11,13 @@ from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes import router as chat_router
+from assistant.agent import build_agent
+from core import mcp
 from core.cache import check_redis
 from core.checkpointer import build_checkpointer
 from core.config import config
 from core.langfuse_client import flush as langfuse_flush, startup_check as langfuse_startup_check
 from core.mongo import check_mongo, close_mongo
-from stockear.service import StockearService
-from supervisor.agent import supervisor_agent
 
 logger = logging.getLogger("consus-ai")
 
@@ -54,12 +54,10 @@ async def lifespan(app: FastAPI):
         logger.warning("MongoDB configured but unreachable — running without persistence")
     langfuse_status = langfuse_startup_check()
     logger.info("Langfuse: %s", langfuse_status)
-    logger.info("Building supervisor agent...")
+    logger.info("Building agent (loading MCP tools)...")
     checkpointer, mongo_checkpoint_client = build_checkpointer()
     app.state.mongo_checkpoint_client = mongo_checkpoint_client
-    app.state.supervisor = await supervisor_agent(
-        response_mode="markdown", checkpointer=checkpointer
-    )
+    app.state.agent = await build_agent(checkpointer=checkpointer)
     logger.info("API ready")
     yield
     logger.info("API shutting down")
@@ -106,21 +104,12 @@ async def health(
     else:
         request_api_key = "invalid"
 
-    # Stockear backend reachability
-    try:
-        service = StockearService(
-            base_url=config.stockear["base_url"],
-            api_key=config.stockear["api_key"],
-        )
-        stockear_alive = await service.health_check()
-    except Exception as e:
-        logger.warning("stockear health check failed: %s", e)
-        stockear_alive = False
+    # MCP servers reachability
+    mcp_status = await mcp.ping()
 
     openai_configured = bool(config.openai_api_key)
-    supervisor_loaded = (
-        hasattr(request.app.state, "supervisor")
-        and request.app.state.supervisor is not None
+    agent_loaded = (
+        hasattr(request.app.state, "agent") and request.app.state.agent is not None
     )
     server_api_key_configured = bool(config.api["key"])
 
@@ -138,9 +127,9 @@ async def health(
 
     critical_ok = (
         openai_configured
-        and supervisor_loaded
-        and stockear_alive
+        and agent_loaded
         and server_api_key_configured
+        and all(mcp_status.values())
     )
 
     return {
@@ -149,8 +138,11 @@ async def health(
             "request_api_key": request_api_key,
             "server_api_key_configured": server_api_key_configured,
             "openai_api_key_configured": openai_configured,
-            "supervisor_loaded": supervisor_loaded,
-            "stockear_backend": "alive" if stockear_alive else "unreachable",
+            "agent_loaded": agent_loaded,
+            "mcp_servers": {
+                name: "alive" if alive else "unreachable"
+                for name, alive in mcp_status.items()
+            },
             "redis_cache": redis_status,
             "mongo": mongo_status,
         },

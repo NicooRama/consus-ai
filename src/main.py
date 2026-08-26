@@ -1,7 +1,7 @@
 """Voice-mode CLI entry for consus-ai.
 
 This is the integration layer: wires the portable `voice/` module to the
-consus-ai supervisor and Langfuse tracing. If you want to use voice with a
+agente de consus-ai y el tracing de Langfuse. If you want to use voice with a
 different backend, write your own main and provide a different `command_handler`.
 """
 import asyncio
@@ -16,8 +16,8 @@ from rich.console import Console
 from rich.markdown import Markdown
 
 from core.langfuse_client import startup_check as langfuse_startup_check
-from supervisor.agent import supervisor_agent
-from core.supervisor_run import run_supervisor
+from assistant.agent import build_agent
+from core.agent_run import run_agent
 from voice.assistant import VoiceAssistant
 from voice.config import VoiceConfig
 
@@ -69,8 +69,8 @@ def _log_active_mic(console: Console) -> None:
         logger.error("could not query audio devices: %s", e)
 
 
-async def _build_supervisor():
-    return await supervisor_agent(response_mode="voice")
+async def _build_agent():
+    return await build_agent()
 
 
 def main() -> None:
@@ -81,13 +81,13 @@ def main() -> None:
 
     bootstrap_loop = asyncio.new_event_loop()
     try:
-        supervisor = bootstrap_loop.run_until_complete(_build_supervisor())
+        agent = bootstrap_loop.run_until_complete(_build_agent())
     finally:
         bootstrap_loop.close()
 
     async def command_handler(user_input: str) -> str:
-        _, text = await run_supervisor(
-            supervisor, user_input, "voice", trace_name="voice-chat"
+        _, text = await run_agent(
+            agent, user_input, "voice", trace_name="voice-chat"
         )
         return text
 

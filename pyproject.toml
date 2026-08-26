@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "consus-ai"
 version = "0.1.0"
-description = "Multi-agent voice assistant built with LangChain and LangGraph."
+description = "Voice assistant built with LangChain/LangGraph on top of MCP servers."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Nicolas Rama", email = "nicolas.rama@blaze.com" }]
@@ -19,7 +19,7 @@ dependencies = [
     "langgraph>=1.1.0",
     "langgraph-checkpoint>=4.0.0",
     "langgraph-prebuilt>=1.0.0",
-    "langgraph-supervisor>=0.0.20",
+    "langchain-mcp-adapters>=0.3.2",
     "langsmith>=0.8.0",
     "langfuse>=4.6.0",
     "openai>=2.0.0",

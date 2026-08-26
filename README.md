@@ -1,6 +1,6 @@
 # consus-ai
 
-Multi-agent voice assistant built with LangChain and LangGraph.
+Voice assistant built with LangChain and LangGraph on top of MCP servers.
 
 ## Docker config
 ```
@@ -17,25 +17,60 @@ sudo apt-get install -y espeak-ng libportaudio2 ffmpeg portaudio19-dev
 
 ## Overview
 
-`consus-ai` is a Python project that orchestrates multiple specialized AI agents to act as a voice assistant. It uses:
+`consus-ai` is a single LLM agent that gets all of its capabilities from remote
+**MCP servers**. There is no supervisor and there are no sub-agents: one agent,
+one prompt, one flat list of tools. It uses:
 
-- **LangChain** — LLM abstractions, tools, and integrations.
-- **LangGraph** — agent orchestration as a state graph (supervisor + worker agents).
+- **LangChain / LangGraph** — the agent loop, checkpointed memory per session.
+- **langchain-mcp-adapters** — loads the MCP servers' tools as LangChain tools.
 - **OpenAI** — default LLM provider (swappable).
-- **SpeechRecognition / pyttsx3** — voice input and text-to-speech output.
+- **SpeechRecognition / Whisper / Kokoro** — voice input and text-to-speech output.
+
+### MCP servers
+
+| Server | What it does | Env var |
+|---|---|---|
+| stockear | stock, shopping list, supermarket discounts, price comparison | `STOCKEAR_MCP_URL` (+ `STOCKEAR_MCP_API_KEY`) |
+| sv-sandwich | Scarlet/Violet sandwiches, official recipes, restaurant meals | `SV_SANDWICH_MCP_URL` |
+| poke-collection | Pokémon info, evolution lines, recommended pokéballs | `POKE_COLLECTION_MCP_URL` |
+| finance | *not available yet* — runs as local tools while `FINANCE_MCP_URL` is empty | `FINANCE_MCP_URL` |
+
+Leaving a server's URL empty disables it: the agent boots without its tools
+instead of failing.
+
+### From tool result to UI
+
+The Android client consumes an SSE stream of typed frames (`phase`, `ui_blocks`,
+`event`, `token`, `done`, `error`). Nothing about that contract changed with the
+move to MCP — but the frames are now derived **deterministically** from the tool
+results instead of asking the LLM to emit them:
+
+```
+MCP tool result (raw JSON)
+   → core/tool_events.py     TOOL_EVENTS[tool_name] → SemanticEvent
+   → <module>/ui.py          SemanticEvent → UIBlock list
+   → SSE  event: ui_blocks
+```
+
+`core/phase_messages.py` does the same for progress phrases: one tool name, one
+phrase. To give a new tool a card in the app, add an entry to `TOOL_EVENTS` and a
+builder in the matching `ui.py` — no prompt changes involved.
 
 ## Project layout
 
 ```
 consus-ai/
-├── src/consus_ai/
-│   ├── agents/      # Individual agent definitions
-│   ├── graph/       # LangGraph state graphs (supervisor, multi-agent)
-│   ├── tools/       # Tools agents can call
-│   ├── voice/       # STT / TTS adapters
-│   └── config.py    # Settings loaded from env
+├── src/
+│   ├── assistant/          # the agent: prompt.py, agent.py, cli.py
+│   ├── core/               # mcp.py, tool_events.py, agent_run.py, config, tracing, history
+│   ├── stockear/           # models + ui blocks (tools live in the MCP server)
+│   ├── poke_collection/    # models + ui blocks
+│   ├── power_sandwiches/   # models + ui blocks
+│   ├── finance/            # local tools + REST client, until its MCP exists
+│   ├── api/                # FastAPI: /chat, /chat/stream, /health, sessions
+│   ├── dsl/                # UIBlock schema shared with the client
+│   └── voice/              # STT / TTS / VAD / wake word
 ├── examples/
-│   └── simple_agent.py   # Single-file OpenAI agent example
 ├── tests/
 ├── requirements.txt
 ├── pyproject.toml
@@ -78,26 +113,21 @@ copy .env.example .env
 
 ## Run modes
 
-There are four entry points. Pick the one you need.
+There are three entry points. Pick the one you need.
 
-### Text REPL — supervisor (orchestrates all sub-agents)
+### Text REPL
 
 ```powershell
-py src/supervisor/agent.py
+py src/assistant/cli.py
 ```
 
-Interactive prompt. Type `salir` / `exit` / `quit` or Ctrl+C to leave.
+Interactive prompt; it prints which MCP servers answered on boot. Type `salir` /
+`exit` / `quit` or Ctrl+C to leave.
 
-### Text REPL — stockear agent only (isolated testing)
-
-```powershell
-py src/stockear/agent.py
-```
-
-### Voice mode (wake word + supervisor + TTS)
+### Voice mode (wake word + agent + TTS)
 
 ```powershell
-py src/voice/main.py
+py src/main.py
 ```
 
 Listens continuously. Say the wake word (default `consus`) followed by your question. Ctrl+C to leave.
@@ -160,11 +190,11 @@ correctly.
 
 | Method | Path | Body (multipart/form-data) | Response |
 |---|---|---|---|
-| `GET` | `/health` | — | `{"status":"ok"}` (no auth) |
+| `GET` | `/health` | — | `{"status":"ok"}` plus per-MCP-server reachability (no auth) |
 | `POST` | `/chat` | `text` *or* `audio`, `session_id?` | JSON `{response, session_id}` (markdown) |
 | `POST` | `/chat/stream` | same | `text/markdown` chunked stream |
 
-`session_id` maps to the supervisor's checkpointer thread, so subsequent calls with the same id share conversational memory.
+`session_id` maps to the agent's checkpointer thread, so subsequent calls with the same id share conversational memory.
 
 **Examples:**
 

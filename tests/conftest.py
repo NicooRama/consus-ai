@@ -1,94 +1,106 @@
+import json
 import sys
 from pathlib import Path
-from unittest.mock import AsyncMock
 
 from dotenv import load_dotenv
 
 # Load .env before any test module evaluates os.getenv(...) at import time
-# (e.g. the pytestmark skip in test_supervisor_e2e.py).
+# (e.g. the pytestmark skip in test_agent_e2e.py).
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import pytest
 import pytest_asyncio
+from langchain_core.tools import tool
 
 
 @pytest.fixture
 def sample_products_payload():
-    """Raw dicts matching the ProductStock schema. Used to build mock return values."""
+    """Shape que devuelve `list_stock_products` del MCP de stockear."""
     return [
         {
             "_id": "stock-cafe",
-            "productId": "prod-cafe",
+            "name": "Café molido marca X 500g",
+            "image": "",
+            "unit": "un",
+            "presentationQuantity": 1,
             "quantity": 5.0,
             "desiredQuantity": 10.0,
-            "tags": [],
-            "product": {
-                "_id": "prod-cafe",
-                "name": "Café molido marca X 500g",
-                "image": "",
-                "identifications": [],
-                "categories": [],
-            },
         },
         {
             "_id": "stock-agua",
-            "productId": "prod-agua",
+            "name": "Agua mineral villa del sur 2.25L",
+            "image": "",
+            "unit": "un",
+            "presentationQuantity": 1,
             "quantity": 3.0,
             "desiredQuantity": 6.0,
-            "tags": [],
-            "product": {
-                "_id": "prod-agua",
-                "name": "Agua mineral villa del sur 2.25L",
-                "image": "",
-                "identifications": [],
-                "categories": [],
-            },
         },
         {
             "_id": "stock-servilletas",
-            "productId": "prod-servilletas",
+            "name": "Servilletas blancas",
+            "image": "",
+            "unit": "un",
+            "presentationQuantity": 1,
             "quantity": 12.0,
             "desiredQuantity": 24.0,
-            "tags": [],
-            "product": {
-                "_id": "prod-servilletas",
-                "name": "Servilletas blancas",
-                "image": "",
-                "identifications": [],
-                "categories": [],
-            },
         },
     ]
 
 
 @pytest.fixture
-def update_mock():
-    """Mock for StockearService.update_product_stock — exposed so tests can assert on calls."""
-    return AsyncMock(return_value={"ok": True})
+def tool_calls():
+    """Registro de las tool calls que hizo el agente durante el test."""
+    return []
 
 
-@pytest.fixture(autouse=True)
-def mock_stockear_service(monkeypatch, sample_products_payload, update_mock):
-    """Patch every StockearService method so tests don't hit the real backend."""
-    from stockear.models import ProductStock
-    from stockear.service import StockearService
+@pytest.fixture
+def fake_mcp_tools(sample_products_payload, tool_calls):
+    """Tools que imitan a las del MCP de stockear (mismo nombre, mismo shape).
 
-    products = [ProductStock(**p) for p in sample_products_payload]
+    Devuelven JSON como string, igual que el server MCP real, para que
+    `core.tool_events` las traduzca a UI blocks exactamente igual.
+    """
 
-    monkeypatch.setattr(StockearService, "health_check", AsyncMock(return_value=True))
-    monkeypatch.setattr(StockearService, "list_stock_products", AsyncMock(return_value=products))
-    monkeypatch.setattr(StockearService, "update_product_stock", update_mock)
+    @tool
+    async def list_stock_products(stock_level: str | None = None) -> str:
+        """Lista los productos del stock del usuario. Por defecto devuelve TODOS."""
+        tool_calls.append(("list_stock_products", {"stock_level": stock_level}))
+        return json.dumps(sample_products_payload, ensure_ascii=False)
+
+    @tool
+    async def update_quantity_to_product_stock(product_id: str, quantity: float) -> str:
+        """Modifica la cantidad de un producto en el stock.
+
+        `product_id` es el `_id` que devuelve `list_stock_products`.
+        """
+        tool_calls.append(
+            ("update_quantity_to_product_stock", {"product_id": product_id, "quantity": quantity})
+        )
+        previous = next(
+            (p for p in sample_products_payload if p["_id"] == product_id),
+            sample_products_payload[0],
+        )
+        return json.dumps(
+            [
+                {
+                    "_id": product_id,
+                    "name": previous["name"],
+                    "image": previous["image"],
+                    "prevStockQuantity": previous["quantity"],
+                    "newStockQuantity": quantity,
+                    "desiredQuantity": previous["desiredQuantity"],
+                }
+            ],
+            ensure_ascii=False,
+        )
+
+    return [list_stock_products, update_quantity_to_product_stock]
 
 
 @pytest_asyncio.fixture
-async def supervisor():
-    from supervisor.agent import supervisor_agent
-    return await supervisor_agent(response_mode="markdown")
+async def agent(fake_mcp_tools):
+    from assistant.agent import build_agent
 
-
-@pytest_asyncio.fixture
-async def supervisor_voice():
-    from supervisor.agent import supervisor_agent
-    return await supervisor_agent(response_mode="voice")
+    return await build_agent(tools=fake_mcp_tools)

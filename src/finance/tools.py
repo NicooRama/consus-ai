@@ -1,43 +1,61 @@
+"""Tools locales de finanzas.
+
+Son las únicas que todavía no viven en un server MCP. Siguen el mismo contrato
+que las tools MCP: devuelven JSON como string, y `core.tool_events` se encarga
+de traducir ese resultado al evento estructurado que consume la app.
+
+El flujo es siempre `prepare_*` (arma y devuelve el resumen a confirmar) →
+el usuario confirma → `submit_*` (ejecuta). El resumen lo construye Python, no
+el LLM, así el monto y la hora del mensaje de confirmación no se pueden
+inventar. Cuando exista el MCP de finanzas debería exponer el mismo par de
+tools por operación.
+"""
+import json
 import logging
 from datetime import datetime
-from typing import List, Literal
 
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
-from core.models import SemanticEvent
+from core.formatting import format_amount
 from finance.models import (
     ArcaBillingParams,
-    ArcaBillingQueryResult,
-    ArcaBillingResult,
     MoneyRequestParams,
-    MoneyRequestResult,
+    ReceiveType,
 )
 from finance.service import FinanceService
 
 logger = logging.getLogger("finance-ai")
 
-SemanticEventType = Literal[
-    "money_request_pending_confirmation",
-    "money_request_submitted",
-    "arca_billing_pending_confirmation",
-    "arca_billing_submitted",
-]
+_RECEIVE_TYPE_LABELS: dict[str, str] = {
+    "cash_ars": "pesos en efectivo",
+    "cash_usd": "dólares en efectivo",
+}
 
 
-class SubmitMoneyRequestInput(BaseModel):
+def _json(payload: list[dict]) -> str:
+    return json.dumps(payload, ensure_ascii=False)
+
+
+class PrepareMoneyRequestInput(BaseModel):
     receive_amount: float = Field(description="Monto que el usuario va a recibir")
-    receive_type: Literal["cash_ars", "cash_usd"] = Field(
+    receive_type: ReceiveType = Field(
         description="cash_ars (pesos argentinos en efectivo) o cash_usd (dólares en efectivo)"
     )
     time: str = Field(description="Hora del retiro en formato HH:mm (24 horas)")
+
+
+class SubmitMoneyRequestInput(PrepareMoneyRequestInput):
     user_confirmed: bool = Field(
         description="Solo true cuando el usuario haya confirmado EXPLÍCITAMENTE el resumen del pedido en el turno anterior"
     )
 
 
-class SubmitArcaBillingInput(BaseModel):
+class PrepareArcaBillingInput(BaseModel):
     amount: float = Field(description="Monto a facturar en pesos argentinos")
+
+
+class SubmitArcaBillingInput(PrepareArcaBillingInput):
     user_confirmed: bool = Field(
         description="Solo true cuando el usuario haya confirmado EXPLÍCITAMENTE el resumen de la factura en el turno anterior"
     )
@@ -50,26 +68,58 @@ class FinanceToolkit:
         self.service = service
 
     def get_tools(self):
+        @tool(args_schema=PrepareMoneyRequestInput)
+        async def prepare_money_request(
+            receive_amount: float,
+            receive_type: ReceiveType,
+            time: str,
+        ) -> str:
+            """Arma el resumen de un pedido de cambio (USDT → ARS o USD en efectivo) para que el usuario lo confirme.
+
+            LLAMALA SIEMPRE antes de `submit_money_request`, apenas tengas los tres
+            datos. NO ejecuta el pedido: sólo devuelve el resumen y es lo que hace
+            que la app le muestre al usuario el pedido a confirmar.
+            """
+            symbol = "$" if receive_type == "cash_ars" else "US$"
+            label = _RECEIVE_TYPE_LABELS[receive_type]
+            message = (
+                f"Vas a retirar {format_amount(receive_amount, symbol)} en {label} "
+                f"a las {time}. ¿Confirmás el pedido?"
+            )
+            logger.info("[tool:prepare_money_request] %s", message)
+            return _json(
+                [
+                    {
+                        "receive_amount": receive_amount,
+                        "receive_type": receive_type,
+                        "time": time,
+                        "confirmation_message": message,
+                    }
+                ]
+            )
+
         @tool(args_schema=SubmitMoneyRequestInput)
         async def submit_money_request(
             receive_amount: float,
-            receive_type: Literal["cash_ars", "cash_usd"],
+            receive_type: ReceiveType,
             time: str,
             user_confirmed: bool,
-        ) -> MoneyRequestResult:
-            """Envía el pedido de cambio (USDT → ARS efectivo o USDT → USD efectivo) a la plataforma de VELC.
+        ) -> str:
+            """Envía el pedido de cambio a la plataforma de VELC. EJECUTA la operación.
 
-            REQUIERE confirmación explícita del usuario en el turno previo. Si `user_confirmed=False`,
-            la tool aborta sin hacer la llamada. Antes de invocar esto:
-            1. Recolectá todos los datos.
-            2. Mostrá un resumen al usuario y pedile confirmación.
-            3. Solo cuando el usuario diga "sí" / "confirmo" / equivalente, llamá esta tool con user_confirmed=True.
+            REQUIERE que el usuario haya confirmado explícitamente el resumen que
+            devolvió `prepare_money_request` en el turno anterior. Si
+            `user_confirmed=False`, la tool aborta sin llamar al backend.
             """
             if not user_confirmed:
                 logger.warning("submit_money_request called without user confirmation — aborting")
-                return MoneyRequestResult(
-                    success=False,
-                    message="No se ejecutó: falta confirmación explícita del usuario.",
+                return _json(
+                    [
+                        {
+                            "success": False,
+                            "message": "No se ejecutó: falta confirmación explícita del usuario.",
+                        }
+                    ]
                 )
 
             params = MoneyRequestParams(
@@ -80,105 +130,72 @@ class FinanceToolkit:
                 phone="1141712591",
                 time=time,
             )
-            return await self.service.create_money_request(params, submit=True)
+            result = await self.service.create_money_request(params, submit=True)
+            return _json([result.model_dump(by_alias=True)])
+
+        @tool(args_schema=PrepareArcaBillingInput)
+        async def prepare_arca_billing(amount: float) -> str:
+            """Arma el resumen de una factura de ARCA (AFIP) para que el usuario la confirme.
+
+            LLAMALA SIEMPRE antes de `submit_arca_billing`, apenas sepas el monto.
+            NO emite la factura: sólo devuelve el resumen y es lo que hace que la
+            app le muestre al usuario la factura a confirmar.
+            """
+            message = f"Vas a emitir una factura por {format_amount(amount)} en ARCA. ¿Confirmás?"
+            logger.info("[tool:prepare_arca_billing] %s", message)
+            return _json([{"amount": amount, "confirmation_message": message}])
 
         @tool(args_schema=SubmitArcaBillingInput)
-        async def submit_arca_billing(
-            amount: float,
-            user_confirmed: bool,
-        ) -> ArcaBillingResult:
-            """Emite / genera / crea una factura en ARCA (AFIP) por el monto indicado.
+        async def submit_arca_billing(amount: float, user_confirmed: bool) -> str:
+            """Emite la factura en ARCA (AFIP). EJECUTA la operación.
 
-            REQUIERE confirmación explícita del usuario en el turno previo. Si `user_confirmed=False`,
-            la tool aborta sin hacer la llamada. Antes de invocar esto:
-            1. Recolectá el monto a facturar.
-            2. Mostrá un resumen al usuario y pedile confirmación.
-            3. Solo cuando el usuario diga "sí" / "confirmo" / equivalente, llamá esta tool con user_confirmed=True.
+            REQUIERE que el usuario haya confirmado explícitamente el resumen que
+            devolvió `prepare_arca_billing` en el turno anterior. Si
+            `user_confirmed=False`, la tool aborta sin llamar al backend.
             """
             if not user_confirmed:
                 logger.warning("submit_arca_billing called without user confirmation — aborting")
-                return ArcaBillingResult(
-                    success=False,
-                    message="No se ejecutó: falta confirmación explícita del usuario.",
+                return _json(
+                    [
+                        {
+                            "success": False,
+                            "message": "No se ejecutó: falta confirmación explícita del usuario.",
+                        }
+                    ]
                 )
 
-            params = ArcaBillingParams(amount=amount)
-            return await self.service.create_arca_billing(params, submit=True)
+            result = await self.service.create_arca_billing(ArcaBillingParams(amount=amount), submit=True)
+            return _json([result.model_dump()])
 
         @tool
-        async def query_arca_billing() -> ArcaBillingQueryResult:
+        async def query_arca_billing() -> str:
             """Consulta cuánto facturó el usuario en ARCA (AFIP) en lo que va del año en curso.
 
-            Devuelve un objeto con `amount` (float, en pesos argentinos) — la suma total
-            de los comprobantes emitidos desde el 1 de enero del año actual hasta hoy.
+            Devuelve `amount` (float, en pesos argentinos): la suma de los comprobantes
+            emitidos desde el 1 de enero del año actual hasta hoy.
 
-            Usala cuando el usuario pregunte cosas como "cuánto facturé este año",
-            "cuánto llevo facturado", "cuánto facturé en ARCA", "consultame mi facturación", etc.
-            NO requiere confirmación del usuario: es una consulta de solo lectura.
+            Usala para "cuánto facturé este año", "cuánto llevo facturado", "mi
+            facturación en ARCA", etc. Es SOLO LECTURA: no requiere confirmación.
             """
-            return await self.service.query_arca_billing()
+            result = await self.service.query_arca_billing()
+            return _json([result.model_dump()])
 
         @tool
         async def get_current_time() -> str:
-            """Devuelve la fecha y hora actuales del usuario en formato ISO 8601 (YYYY-MM-DD HH:mm).
-            Usalo cuando necesites resolver expresiones relativas como "ahora", "en una hora",
-            "en 30 minutos", "esta tarde", etc., para calcular el campo `time` (HH:mm) del pedido.
+            """Devuelve la fecha y hora actuales del usuario en formato YYYY-MM-DD HH:mm.
+
+            Usala para resolver expresiones relativas como "ahora", "en una hora",
+            "en 30 minutos" o "esta tarde", y calcular el campo `time` (HH:mm) del pedido.
             """
-            now = datetime.now()
-            formatted = now.strftime("%Y-%m-%d %H:%M")
+            formatted = datetime.now().strftime("%Y-%m-%d %H:%M")
             logger.info("[tool:get_current_time] returning %s", formatted)
             return formatted
 
-        @tool
-        async def final_response(
-            event_type: SemanticEventType,
-            payload: List[dict],
-        ) -> str:
-            """
-            USALA SIEMPRE COMO ÚLTIMA TOOL para emitir el evento estructurado al usuario.
-
-            Llamala una sola vez al final del turn. Los eventos posibles son:
-
-            - "money_request_pending_confirmation": cuando ya recolectaste todos los datos
-                y necesitás confirmación explícita del usuario ANTES de ejecutar el pedido.
-                `payload` debe ser una lista de UN elemento con la forma:
-                  [{
-                    "receive_amount": <float>,
-                    "receive_type": "cash_ars" | "cash_usd",
-                    "time": "HH:mm",
-                    "confirmation_message": "<pregunta verbatim, OBLIGATORIO incluir la hora>"
-                  }]
-
-            - "money_request_submitted": cuando ya ejecutaste `submit_money_request`. El
-                `payload` debe ser una lista de UN elemento con el `MoneyRequestResult` que
-                devolvió la tool (con `success`, `message`, etc.), sin recortes ni renombrar.
-
-            - "arca_billing_pending_confirmation": cuando ya recolectaste el monto a facturar
-                y necesitás confirmación explícita del usuario ANTES de emitir la factura.
-                `payload` debe ser una lista de UN elemento con la forma:
-                  [{
-                    "amount": <float>,
-                    "confirmation_message": "<pregunta verbatim que incluya el monto>"
-                  }]
-
-            - "arca_billing_submitted": cuando ya ejecutaste `submit_arca_billing`. El
-                `payload` debe ser una lista de UN elemento con el `ArcaBillingResult` que
-                devolvió la tool (con `success`, `message`), sin recortes ni renombrar.
-
-            NO llames a `final_response` para errores ni para pedir aclaraciones por
-            datos faltantes — para esos casos respondé al supervisor en texto natural.
-            """
-            event = SemanticEvent(
-                source="finance",
-                type=event_type,
-                payload=payload,
-            )
-            return event.model_dump_json()
-
         return [
+            prepare_money_request,
             submit_money_request,
+            prepare_arca_billing,
             submit_arca_billing,
             query_arca_billing,
             get_current_time,
-            final_response,
         ]

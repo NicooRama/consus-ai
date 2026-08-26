@@ -17,7 +17,7 @@ from api.schemas import (
 )
 from core.chat_history import delete_session, get_history, list_sessions
 from core.config import config
-from core.supervisor_run import run_supervisor, stream_supervisor_events
+from core.agent_run import run_agent, stream_agent_events
 
 logger = logging.getLogger("consus-ai")
 
@@ -67,11 +67,11 @@ async def chat(
     session_id: str = Form("api"),
 ):
     user_input = await _resolve_input(text, audio)
-    supervisor = request.app.state.supervisor
+    agent = request.app.state.agent
 
     print("USER INPUT:", user_input)
 
-    _, final_text = await run_supervisor(supervisor, user_input, session_id, trace_name="chat")
+    _, final_text = await run_agent(agent, user_input, session_id, trace_name="chat")
     return ChatResponse(response=final_text, session_id=session_id)
 
 
@@ -97,10 +97,10 @@ async def chat_stream(
     session_id: str = Form("api"),
 ):
     user_input = await _resolve_input(text, audio)
-    supervisor = request.app.state.supervisor
+    agent = request.app.state.agent
 
-    events = stream_supervisor_events(
-        supervisor, user_input, session_id, trace_name="chat-stream"
+    events = stream_agent_events(
+        agent, user_input, session_id, trace_name="chat-stream"
     )
     return StreamingResponse(
         _sse_stream(events),
@@ -139,8 +139,8 @@ async def get_session_detail(session_id: str):
 async def remove_session(request: Request, session_id: str):
     deleted = await delete_session(session_id)
     checkpoint_cleared = False
-    supervisor = getattr(request.app.state, "supervisor", None)
-    checkpointer = getattr(supervisor, "checkpointer", None)
+    agent = getattr(request.app.state, "agent", None)
+    checkpointer = getattr(agent, "checkpointer", None)
     if checkpointer is not None and hasattr(checkpointer, "adelete_thread"):
         try:
             await checkpointer.adelete_thread(session_id)

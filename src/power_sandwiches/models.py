@@ -79,3 +79,16 @@ class SandwichesRequest(BaseModel):
 class SandwichesResponse(BaseModel):
     count: int
     sandwiches: List[Sandwich]
+
+
+class Recipe(BaseModel):
+    """Receta oficial de Scarlet/Violet devuelta por `find_recipes`."""
+
+    number: Optional[str] = None
+    name: str
+    fillings: List[IngredientTally]
+    condiments: List[IngredientTally]
+    powers: List[ResultPower]
+    imagePath: Optional[str] = None
+    gameLocation: Optional[str] = None
+    score: Optional[float] = None
