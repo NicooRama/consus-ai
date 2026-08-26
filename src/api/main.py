@@ -125,10 +125,13 @@ async def health(
     else:
         mongo_status = "alive" if await check_mongo() else "unreachable"
 
+    # Sin ningún MCP configurado el agente arranca igual pero se queda sin
+    # capacidades: eso NO es un deploy sano.
     critical_ok = (
         openai_configured
         and agent_loaded
         and server_api_key_configured
+        and bool(mcp_status)
         and all(mcp_status.values())
     )
 
@@ -142,7 +145,8 @@ async def health(
             "mcp_servers": {
                 name: "alive" if alive else "unreachable"
                 for name, alive in mcp_status.items()
-            },
+            }
+            or "none_configured",
             "redis_cache": redis_status,
             "mongo": mongo_status,
         },
