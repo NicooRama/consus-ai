@@ -277,3 +277,151 @@ def test_price_comparison_handles_shops_without_price():
         "$5.600 (sin stock)",
         "Sin precio",
     ]
+
+
+# ---------- pokemon-go: CP de captura de incursiones ----------
+
+def test_raid_catch_cp_shows_both_max_values():
+    payload = {
+        "resolved": True,
+        "pokemon": {
+            "formId": "LUGIA",
+            "name": "Lugia",
+            "nameEs": "Lugia",
+            "formKind": "base",
+            "dexNr": 249,
+            "types": ["Psychic", "Flying"],
+            "stats": {"attack": 193, "defense": 310, "stamina": 235},
+        },
+        "catchPokemon": None,
+        "catchCp": {
+            "min": 2028,
+            "max": 2115,
+            "minBoosted": 2535,
+            "maxBoosted": 2645,
+            "level": 20,
+            "boostedLevel": 25,
+            "ivFloor": 10,
+        },
+        "bossCp": None,
+        "otherForms": [],
+    }
+    event = event_for_tool_result("get_raid_catch_cp", _mcp_content(payload))
+
+    assert event is not None
+    assert event.source == "pokemon_go"
+    assert event.type == "raid_catch_cp_found"
+
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["title"] == "Lugia"
+    assert props["description"] == "Psychic · Flying"
+    assert props["icon"].endswith("/249.png")
+    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
+        ("2.115", "CP máximo"),
+        ("2.645", "CP máximo con clima potenciado"),
+    ]
+
+
+def test_mega_raid_card_is_titled_by_the_pokemon_you_catch():
+    """En una raid mega el jefe es la mega, pero se captura la forma base."""
+    payload = {
+        "resolved": True,
+        "pokemon": {
+            "formId": "CHARIZARD_MEGA_X",
+            "name": "Mega Charizard X",
+            "nameEs": "Mega-Charizard X",
+            "formKind": "mega",
+            "dexNr": 6,
+            "types": ["Fire", "Dragon"],
+        },
+        "catchPokemon": {
+            "formId": "CHARIZARD",
+            "name": "Charizard",
+            "nameEs": "Charizard",
+            "formKind": "base",
+            "dexNr": 6,
+            "types": ["Fire", "Flying"],
+        },
+        "catchCp": {"min": 1574, "max": 1651, "minBoosted": 1968, "maxBoosted": 2064},
+        "bossCp": {"tier": "mega", "tierLabel": "Mega", "cp": 53260},
+    }
+    event = event_for_tool_result("get_raid_catch_cp", _mcp_content(payload))
+
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["title"] == "Charizard"
+    assert props["description"] == "Captura de Mega-Charizard X"
+    rows = [(r["props"]["title"], r["props"]["description"]) for r in props["items"]]
+    assert rows == [
+        ("1.651", "CP máximo"),
+        ("2.064", "CP máximo con clima potenciado"),
+        ("53.260", "CP del jefe en la incursión (Mega)"),
+    ]
+
+
+def test_regional_form_gets_no_sprite():
+    """Los sprites se indexan por dexNr: el de Ninetales de Alola sería el común."""
+    payload = {
+        "resolved": True,
+        "pokemon": {
+            "formId": "NINETALES_ALOLA",
+            "name": "Alolan Ninetales",
+            "nameEs": "Ninetales de Alola",
+            "formKind": "regional",
+            "dexNr": 38,
+            "types": ["Ice", "Fairy"],
+        },
+        "catchCp": {"min": 1235, "max": 1302, "minBoosted": 1544, "maxBoosted": 1628},
+    }
+    event = event_for_tool_result("get_raid_catch_cp", _mcp_content(payload))
+
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["title"] == "Ninetales de Alola"
+    assert props["icon"] is None
+
+
+def test_unresolved_pokemon_produces_no_card():
+    payload = {
+        "resolved": False,
+        "found": False,
+        "message": "No hay ningun Pokemon que coincida con 'mewthree'.",
+        "suggestions": [],
+    }
+    event = event_for_tool_result("get_raid_catch_cp", _mcp_content(payload))
+
+    # El evento existe pero no hay CP que mostrar: no se emiten bloques.
+    assert event is not None
+    assert _semantic_to_ui(event)["blocks"] == []
+
+
+def test_current_raid_bosses_unwrap_and_render():
+    envelope = {
+        "count": 1,
+        "fetchedAt": "2026-08-27T00:42:39.892Z",
+        "stale": False,
+        "bosses": [
+            {
+                "tier": "lvl5",
+                "tierLabel": "Tier 5 (legendaria)",
+                "shadow": False,
+                "formId": "LUNALA",
+                "name": "Lunala",
+                "nameEs": "Lunala",
+                "types": ["Psychic", "Ghost"],
+                "shiny": False,
+                "weatherBoost": ["windy", "fog"],
+                "catchCp": {"min": 2219, "max": 2310, "minBoosted": 2774, "maxBoosted": 2887},
+                "bossCp": 47461,
+            }
+        ],
+    }
+    event = event_for_tool_result("get_current_raid_bosses", _mcp_content(envelope))
+
+    assert event is not None and event.type == "raid_bosses_found"
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["title"] == "Lunala"
+    assert props["description"] == "Tier 5 (legendaria)"
+    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
+        ("2.310", "CP máximo"),
+        ("2.887", "CP máximo con clima potenciado"),
+        ("47.461", "CP del jefe en la incursión"),
+    ]

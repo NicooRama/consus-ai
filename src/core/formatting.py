@@ -2,15 +2,20 @@
 from __future__ import annotations
 
 
-def format_amount(amount: float, symbol: str = "$") -> str:
+def format_number(value: float) -> str:
     """Formato argentino: punto para miles, coma para decimales.
 
-    Los decimales en cero se recortan: 18400.0 -> "$18.400".
+    Los decimales en cero se recortan: 18400.0 -> "18.400".
     """
-    formatted = f"{amount:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
+    formatted = f"{value:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
     if formatted.endswith(",00"):
         formatted = formatted[:-3]
-    return f"{symbol}{formatted}"
+    return formatted
+
+
+def format_amount(amount: float, symbol: str = "$") -> str:
+    """`format_number` con símbolo de moneda pegado: 18400.0 -> "$18.400"."""
+    return f"{symbol}{format_number(amount)}"
 
 
 _SHOP_LABELS: dict[str, str] = {

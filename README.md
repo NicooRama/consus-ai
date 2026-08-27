@@ -33,6 +33,7 @@ one prompt, one flat list of tools. It uses:
 | stockear | stock, shopping list, supermarket discounts, price comparison | `STOCKEAR_MCP_URL` (+ `STOCKEAR_MCP_API_KEY`) |
 | sv-sandwich | Scarlet/Violet sandwiches, official recipes, restaurant meals | `SV_SANDWICH_MCP_URL` |
 | poke-collection | Pokémon info, evolution lines, recommended pokéballs | `POKE_COLLECTION_MCP_URL` |
+| pokemon-go | raid catch CP (normal / weather boosted), active raid bosses, IV check | `POKEMON_GO_MCP_URL` |
 | finance | *not available yet* — runs as local tools while `FINANCE_MCP_URL` is empty | `FINANCE_MCP_URL` |
 
 Leaving a server's URL empty disables it: the agent boots without its tools
@@ -65,6 +66,7 @@ consus-ai/
 │   ├── core/               # mcp.py, tool_events.py, agent_run.py, config, tracing, history
 │   ├── stockear/           # models + ui blocks (tools live in the MCP server)
 │   ├── poke_collection/    # models + ui blocks
+│   ├── pokemon_go/         # models + ui blocks
 │   ├── power_sandwiches/   # models + ui blocks
 │   ├── finance/            # local tools + REST client, until its MCP exists
 │   ├── api/                # FastAPI: /chat, /chat/stream, /health, sessions

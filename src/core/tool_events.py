@@ -62,6 +62,9 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     ),
     "search_pokemon": ToolEventSpec("poke_collection", "pokemon_info_found"),
     "search_pokemon_evolutions": ToolEventSpec("poke_collection", "pokemon_info_found"),
+    # pokemon-go
+    "get_raid_catch_cp": ToolEventSpec("pokemon_go", "raid_catch_cp_found"),
+    "get_current_raid_bosses": ToolEventSpec("pokemon_go", "raid_bosses_found", _field("bosses")),
     # sv-sandwich
     "build_sandwich": ToolEventSpec("power_sandwiches", "sandwiches_created", _field("sandwiches")),
     "find_recipes": ToolEventSpec("power_sandwiches", "recipes_found", _field("recipes")),

@@ -28,6 +28,12 @@ _TOOL_PHRASES: dict[str, str] = {
     "list_pokemon_forms": "Identificando el Pokémon…",
     "search_pokemon": "Buscando información del Pokémon…",
     "search_pokemon_evolutions": "Trazando la línea evolutiva…",
+    # pokemon-go
+    "get_raid_catch_cp": "Calculando el CP de captura…",
+    "get_current_raid_bosses": "Buscando las incursiones activas…",
+    "check_raid_catch_cp": "Chequeando los IV de esa captura…",
+    "find_pokemon": "Identificando el Pokémon…",
+    "get_raid_tiers": "Repasando los tiers de incursión…",
     # sv-sandwich
     "build_sandwich": "Armando tu sandwich con poderes…",
     "find_recipes": "Buscando recetas del juego…",

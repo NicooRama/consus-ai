@@ -19,12 +19,18 @@ from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_tool
 from core.tool_events import event_for_tool_result
 from poke_collection.ui import poke_collection_ui_blocks
+from pokemon_go.ui import pokemon_go_ui_blocks
 from power_sandwiches.ui import power_sandwiches_ui_blocks
 from stockear.ui import stockear_ui_blocks
 
 logger = logging.getLogger("consus-ai")
 
-agents_ui_blocks = power_sandwiches_ui_blocks | stockear_ui_blocks | poke_collection_ui_blocks
+agents_ui_blocks = (
+    power_sandwiches_ui_blocks
+    | stockear_ui_blocks
+    | poke_collection_ui_blocks
+    | pokemon_go_ui_blocks
+)
 
 
 def _run_config(session_id: str) -> dict:

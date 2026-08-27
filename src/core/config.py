@@ -36,6 +36,10 @@ class Config:
             os.getenv("POKE_COLLECTION_MCP_URL", ""),
             {"x-api-key": os.getenv("POKE_COLLECTION_MCP_API_KEY", "")},
         ),
+        "pokemon_go": _mcp_server(
+            os.getenv("POKEMON_GO_MCP_URL", ""),
+            {"x-api-key": os.getenv("POKEMON_GO_MCP_API_KEY", "")},
+        ),
         "finance": _mcp_server(
             os.getenv("FINANCE_MCP_URL", ""),
             {"x-api-key": os.getenv("FINANCE_MCP_API_KEY", "")},
