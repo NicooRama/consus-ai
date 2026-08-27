@@ -14,6 +14,8 @@ import pytest
 import pytest_asyncio
 from langchain_core.tools import tool
 
+from stockear.tools import filter_products
+
 
 @pytest.fixture
 def sample_products_payload():
@@ -64,10 +66,21 @@ def fake_mcp_tools(sample_products_payload, tool_calls):
     """
 
     @tool
-    async def list_stock_products(stock_level: str | None = None) -> str:
-        """Lista los productos del stock del usuario. Por defecto devuelve TODOS."""
-        tool_calls.append(("list_stock_products", {"stock_level": stock_level}))
-        return json.dumps(sample_products_payload, ensure_ascii=False)
+    async def list_stock_products(
+        search: str | None = None, stock_level: str | None = None
+    ) -> str:
+        """Lista los productos del stock del usuario.
+
+        Usá `search` (nombre o parte del nombre) para acotar el listado a los
+        productos que le interesan al usuario; sin él se devuelve todo el stock.
+        """
+        tool_calls.append(
+            ("list_stock_products", {"search": search, "stock_level": stock_level})
+        )
+        # Mismo filtro que aplica el adaptador real sobre la tool del MCP.
+        return json.dumps(
+            filter_products(sample_products_payload, search), ensure_ascii=False
+        )
 
     @tool
     async def update_quantity_to_product_stock(product_id: str, quantity: float) -> str:

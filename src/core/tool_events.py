@@ -62,6 +62,10 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     ),
     "search_pokemon": ToolEventSpec("poke_collection", "pokemon_info_found"),
     "search_pokemon_evolutions": ToolEventSpec("poke_collection", "pokemon_info_found"),
+    "list_user_collections": ToolEventSpec("poke_collection", "user_collections_listed"),
+    "search_pokemon_in_collection": ToolEventSpec(
+        "poke_collection", "collection_line_found", _field("pokemons")
+    ),
     # pokemon-go
     "get_raid_catch_cp": ToolEventSpec("pokemon_go", "raid_catch_cp_found"),
     "get_current_raid_bosses": ToolEventSpec("pokemon_go", "raid_bosses_found", _field("bosses")),
@@ -76,7 +80,7 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
 }
 
 
-def _tool_text(content: Any) -> Optional[str]:
+def tool_text(content: Any) -> Optional[str]:
     """Extrae el texto de un ToolMessage.
 
     Las tools MCP devuelven `[{"type": "text", "text": "<json>"}]`; las locales
@@ -107,7 +111,7 @@ def event_for_tool_result(tool_name: Optional[str], content: Any) -> Optional[Se
     if spec is None:
         return None
 
-    text = _tool_text(content)
+    text = tool_text(content)
     if not text or text.lstrip()[:1] not in ("{", "["):
         return None
 

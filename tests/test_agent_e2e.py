@@ -121,3 +121,34 @@ async def test_memory_persists_across_turns(agent):
     assert "5" in response or "cinco" in response, (
         f"El segundo turno debería recordar los 5 cafés, fue: {response}"
     )
+
+
+async def test_specific_product_question_narrows_the_listing(agent, tool_calls):
+    """Preguntar por un producto puntual no debe traer el stock entero.
+
+    Las tarjetas de la app se derivan del resultado de la tool: si el agente
+    lista sin `search`, el usuario ve todo su stock para una sola pregunta.
+    """
+    await _run(agent, "¿cuántos cafés tengo?", "test-search")
+
+    lists = _called(tool_calls, "list_stock_products")
+    assert lists, f"Se esperaba un listado, hubo: {tool_calls}"
+    assert lists[-1]["search"], (
+        f"Una pregunta por un producto concreto debería usar search, fue: {lists[-1]}"
+    )
+
+
+async def test_follow_up_question_calls_the_tool_again(agent, tool_calls):
+    """Un turno nuevo tiene que volver a consultar, no responder de memoria.
+
+    Sin tool call no hay tool result, y sin tool result la app no dibuja tarjetas.
+    """
+    thread = "test-followup"
+    await _run(agent, "¿cuántos cafés tengo?", thread)
+    calls_after_first = len(_called(tool_calls, "list_stock_products"))
+
+    await _run(agent, "¿y cuántas aguas?", thread)
+
+    assert len(_called(tool_calls, "list_stock_products")) > calls_after_first, (
+        f"La pregunta de seguimiento debería volver a listar, hubo: {tool_calls}"
+    )

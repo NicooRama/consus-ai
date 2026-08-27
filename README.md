@@ -32,7 +32,7 @@ one prompt, one flat list of tools. It uses:
 |---|---|---|
 | stockear | stock, shopping list, supermarket discounts, price comparison | `STOCKEAR_MCP_URL` (+ `STOCKEAR_MCP_API_KEY`) |
 | sv-sandwich | Scarlet/Violet sandwiches, official recipes, restaurant meals | `SV_SANDWICH_MCP_URL` |
-| poke-collection | Pokémon info, evolution lines, recommended pokéballs | `POKE_COLLECTION_MCP_URL` |
+| poke-collection | Pokémon info, evolution lines, recommended pokéballs, per-collection ownership | `POKE_COLLECTION_MCP_URL` (+ `POKE_COLLECTION_MCP_API_KEY`) |
 | pokemon-go | raid catch CP (normal / weather boosted), active raid bosses, IV check | `POKEMON_GO_MCP_URL` |
 | finance | *not available yet* — runs as local tools while `FINANCE_MCP_URL` is empty | `FINANCE_MCP_URL` |
 
@@ -56,6 +56,13 @@ MCP tool result (raw JSON)
 `core/phase_messages.py` does the same for progress phrases: one tool name, one
 phrase. To give a new tool a card in the app, add an entry to `TOOL_EVENTS` and a
 builder in the matching `ui.py` — no prompt changes involved.
+
+`core/tool_overrides.py` wraps a few MCP tools before handing them to the agent,
+for the cases the server can't cover on its own: `list_stock_products` gains a
+`search` filter (otherwise one question about one product paints the whole
+stock), and `search_pokemon_in_collection` gets its payload trimmed to identity
++ ownership (the full records buried `collected` deep enough that the model
+misread it). Each override disappears the day the server does it itself.
 
 ## Project layout
 
@@ -221,6 +228,34 @@ curl -X POST http://localhost:8000/chat \
   -H "X-API-Key: tu-clave-secreta" \
   -F "audio=@grabacion.wav"
 ```
+
+## Remote deploy
+
+The remote host is `consus@192.168.1.38`, project at `~/Projects/consus-ai`.
+Both scripts do the same thing: `git pull origin master` and then rebuild —
+`./rebuild.sh` for everything, or `docker compose build/up` for the services you
+name (`api`, `redis`).
+
+```powershell
+# Windows (needs plink: winget install PuTTY.PuTTY)
+.\deploy-remote.ps1 -Password "<pwd>"
+.\deploy-remote.ps1 -Password "<pwd>" -Service api
+```
+
+```bash
+# Cross-platform (needs paramiko: pip install paramiko)
+python deploy-remote.py <pwd>
+python deploy-remote.py <pwd> api
+SSH_PASSWORD=<pwd> python deploy-remote.py api
+```
+
+An unknown service name is rejected against `docker-compose.yml` before the SSH
+session is even opened.
+
+> The remote `.env` is not in git. If you added variables (a new MCP server, for
+> instance), update it on the host **before** deploying — a missing
+> `*_MCP_URL` silently disables that server, and `/health` will report
+> `degraded`.
 
 ## Logs
 

@@ -425,3 +425,188 @@ def test_current_raid_bosses_unwrap_and_render():
         ("2.887", "CP máximo con clima potenciado"),
         ("47.461", "CP del jefe en la incursión"),
     ]
+
+
+# ---------- filtro local de productos ----------
+
+def test_search_filter_narrows_to_matching_products(sample_products_payload):
+    from stockear.tools import filter_products
+
+    result = filter_products(sample_products_payload, "cafe")
+    assert [p["name"] for p in result] == ["Café molido marca X 500g"]
+
+
+def test_search_filter_ignores_accents_and_case(sample_products_payload):
+    from stockear.tools import filter_products
+
+    assert filter_products(sample_products_payload, "CAFÉ") == filter_products(
+        sample_products_payload, "cafe"
+    )
+
+
+def test_search_filter_requires_all_terms_when_possible(sample_products_payload):
+    from stockear.tools import filter_products
+
+    # "agua mineral" describe al producto aunque su nombre no diga "mineral":
+    # el filtro estricto no deja nada, así que cae al que sí matchea "agua".
+    result = filter_products(sample_products_payload, "agua mineral")
+    assert [p["name"] for p in result] == ["Agua mineral villa del sur 2.25L"]
+
+
+def test_search_filter_without_search_returns_everything(sample_products_payload):
+    from stockear.tools import filter_products
+
+    assert filter_products(sample_products_payload, None) == sample_products_payload
+    assert filter_products(sample_products_payload, "   ") == sample_products_payload
+
+
+def test_search_filter_returns_empty_when_nothing_matches(sample_products_payload):
+    from stockear.tools import filter_products
+
+    assert filter_products(sample_products_payload, "quinoa") == []
+
+
+# ---------- poke-collection: estado dentro de una colección ----------
+
+def _collection_entry(name: str, number: int, collected: dict | None) -> dict:
+    return {
+        "id": number,
+        "number": number,
+        "name": name,
+        "image": {
+            "normal": f"https://sprites/{number}.png",
+            "shiny": f"https://sprites/shiny/{number}.png",
+        },
+        "collected": collected,
+    }
+
+
+def test_collection_line_marks_owned_and_missing():
+    envelope = {
+        "evolutionChainId": 2,
+        "pokemons": [
+            _collection_entry(
+                "charmander",
+                4,
+                {"status": "owned", "variant": "shiny", "variants": {"home": "owned"}},
+            ),
+            _collection_entry("charmeleon", 5, None),
+        ],
+    }
+    event = event_for_tool_result("search_pokemon_in_collection", _mcp_content(envelope))
+
+    assert event is not None
+    assert event.source == "poke_collection"
+    assert event.type == "collection_line_found"
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    owned, missing = blocks[0]["props"], blocks[1]["props"]
+
+    assert owned["title"] == "Charmander"
+    assert owned["description"] == "Lo tenés · shiny"
+    # Si lo tiene shiny, la tarjeta muestra el sprite shiny.
+    assert owned["icon"] == "https://sprites/shiny/4.png"
+    assert owned["items"][0]["props"] == {"title": "Home", "description": "Lo tenés"}
+
+    assert missing["title"] == "Charmeleon"
+    assert missing["description"] == "Te falta"
+    assert missing["icon"] == "https://sprites/5.png"
+    assert missing["items"] == []
+
+
+def test_collection_line_with_nothing_collected():
+    """El caso que hacía alucinar al modelo: la línea entera sin coleccionar."""
+    envelope = {
+        "evolutionChainId": 67,
+        "pokemons": [
+            _collection_entry("eevee", 133, None),
+            _collection_entry("vaporeon", 134, None),
+        ],
+    }
+    event = event_for_tool_result("search_pokemon_in_collection", _mcp_content(envelope))
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [b["props"]["description"] for b in blocks] == ["Te falta", "Te falta"]
+
+
+def test_collection_line_keeps_unknown_status_verbatim():
+    envelope = {
+        "pokemons": [
+            _collection_entry("eevee-gmax", 10205, {"status": "shipped", "variant": "shiny"}),
+            _collection_entry("sylveon", 700, {"status": "algo-nuevo", "variant": "normal"}),
+        ]
+    }
+    event = event_for_tool_result("search_pokemon_in_collection", _mcp_content(envelope))
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert blocks[0]["props"]["description"] == "Enviado · shiny"
+    # Un estado que no conocemos se muestra tal cual antes que traducirlo mal.
+    assert blocks[1]["props"]["description"] == "Algo-nuevo · normal"
+
+
+def test_empty_collection_line_produces_no_blocks():
+    envelope = {"evolutionChainId": None, "pokemons": []}
+    assert event_for_tool_result("search_pokemon_in_collection", _mcp_content(envelope)) is None
+
+
+def test_user_collections_map_to_cards():
+    payload = [
+        {"_id": "6610d82dfeb8ccffa1b93cc0", "name": "Pokemon GO"},
+        {"_id": "6a8e20a7a24bfe7a8786c232", "name": "Pokemon Legacy Gen I"},
+    ]
+    event = event_for_tool_result("list_user_collections", _mcp_content(payload))
+
+    assert event is not None and event.type == "user_collections_listed"
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [b["props"]["title"] for b in blocks] == ["Pokemon GO", "Pokemon Legacy Gen I"]
+
+
+# ---------- recorte del payload de colección ----------
+
+def test_slim_collection_line_drops_noise_but_keeps_collected():
+    from poke_collection.tools import slim_collection_line
+
+    raw = {
+        "evolutionChainId": 2,
+        "pokemons": [
+            {
+                "id": 4,
+                "number": 4,
+                "name": "charmander",
+                "specieId": 4,
+                "generation": 1,
+                "region": "original",
+                "forms": [{"name": "charmander", "url": "https://..."}],
+                "pokedexNumbers": [{"entryNumber": 4, "pokedex": {"name": "national"}}] * 10,
+                "image": {"normal": "n.png", "shiny": "s.png"},
+                "collected": {
+                    "_id": "66115d4d98cfb2ec9fe54f28",
+                    "userId": "62a0c623bbf5e50016db77ab",
+                    "collectionId": "6610d82dfeb8ccffa1b93cc0",
+                    "__v": 0,
+                    "observations": [],
+                    "status": "owned",
+                    "variant": "shiny",
+                    "variants": {"home": "owned"},
+                    "gender": "male",
+                    "quantity": 0,
+                },
+            }
+        ],
+    }
+    slim = slim_collection_line(raw)
+    entry = slim["pokemons"][0]
+
+    assert set(entry) == {"id", "number", "name", "image", "collected"}
+    assert set(entry["collected"]) == {"status", "variant", "variants", "gender", "quantity"}
+    assert entry["image"] == {"normal": "n.png", "shiny": "s.png"}
+
+
+def test_slim_collection_line_preserves_null_collected():
+    from poke_collection.tools import slim_collection_line
+
+    raw = {"pokemons": [{"id": 133, "number": 133, "name": "eevee", "collected": None}]}
+    entry = slim_collection_line(raw)["pokemons"][0]
+
+    # Perder este null sería peor que el ruido que sacamos: es "te falta".
+    assert "collected" in entry and entry["collected"] is None

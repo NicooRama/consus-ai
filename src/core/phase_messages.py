@@ -28,6 +28,8 @@ _TOOL_PHRASES: dict[str, str] = {
     "list_pokemon_forms": "Identificando el Pokémon…",
     "search_pokemon": "Buscando información del Pokémon…",
     "search_pokemon_evolutions": "Trazando la línea evolutiva…",
+    "list_user_collections": "Buscando tus colecciones…",
+    "search_pokemon_in_collection": "Revisando tu colección…",
     # pokemon-go
     "get_raid_catch_cp": "Calculando el CP de captura…",
     "get_current_raid_bosses": "Buscando las incursiones activas…",

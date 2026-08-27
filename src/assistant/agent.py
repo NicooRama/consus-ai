@@ -21,6 +21,7 @@ from assistant.prompt import SYSTEM_PROMPT
 from core import mcp
 from core.config import config
 from core.langfuse_client import get_langfuse_handler
+from core.tool_overrides import apply_local_overrides
 from core.usage_tracker import TokenUsageTracker
 
 logger = logging.getLogger("consus-ai")
@@ -76,7 +77,7 @@ async def build_agent(
 ):
     """Compila el agente. `tools` permite inyectar tools falsas en tests."""
     if tools is None:
-        tools = await mcp.load_tools() + _local_tools()
+        tools = apply_local_overrides(await mcp.load_tools()) + _local_tools()
 
     logger.info("Agente armado con %d tools: %s", len(tools), ", ".join(t.name for t in tools))
 
