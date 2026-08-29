@@ -172,6 +172,21 @@ API_BASE_PATH=                      # optional — set to /consus/api when front
 
 CORS is open to all origins (dev mode). Authentication is via the `X-API-Key` header.
 
+#### Audio input and silence
+
+`/chat` and `/chat/stream` take either `text` or `audio` (multipart). Audio is
+transcribed with `whisper-1` before it reaches the agent.
+
+Whisper does not return nothing when handed silence — it **invents** speech, usually
+subtitle boilerplate from its training data ("Subtítulos realizados por…", "Gracias por
+ver el video"). Left alone, the agent answers that phantom text. So `_transcribe` asks for
+`verbose_json` and drops the take when Whisper's own per-segment confidence says there was
+no speech (`no_speech_prob > 0.6` **and** `avg_logprob < -0.6` on every segment), with a
+short phrase blocklist as a second net.
+
+A rejected take returns **422** `{"detail": "No se detectó voz en el audio"}` instead of
+running the agent. Clients should show that sentence rather than retrying.
+
 #### Behind nginx at `/consus/api`
 
 In production the API is exposed under the `/consus/api` base path. nginx strips

@@ -37,25 +37,85 @@ def _client() -> AsyncOpenAI:
     return _openai_client
 
 
+# Handed silence, Whisper does not return nothing — it invents speech. The phantom
+# lines come from its subtitle-heavy training data ("Subtítulos realizados por…",
+# "Gracias por ver el video"), and the agent then answers that instead of the user.
+#
+# The reliable gate is Whisper's own per-segment confidence, using the same thresholds
+# the model applies internally. The phrase list is only a second net for the cases that
+# slip through with deceptively high confidence.
+_SILENCE_NO_SPEECH_PROB = 0.6
+_SILENCE_AVG_LOGPROB = -0.6
+
+_HALLUCINATION_SNIPPETS = (
+    "subtitulos realizados por",
+    "subtitulos por la comunidad",
+    "amaraorg",
+    "gracias por ver el video",
+    "suscribete al canal",
+    "no olvides suscribirte",
+)
+
+
+def _segment_value(segment, field: str, default: float) -> float:
+    """Reads a field off a Whisper segment, which may be a model or a plain dict."""
+    value = (
+        segment.get(field)
+        if isinstance(segment, dict)
+        else getattr(segment, field, None)
+    )
+    return default if value is None else float(value)
+
+
+def _is_silent_segment(segment) -> bool:
+    """Whisper's own rule: no confidence in speech AND low token probability."""
+    return (
+        _segment_value(segment, "no_speech_prob", 0.0) > _SILENCE_NO_SPEECH_PROB
+        and _segment_value(segment, "avg_logprob", 0.0) < _SILENCE_AVG_LOGPROB
+    )
+
+
+def _looks_hallucinated(text: str, segments) -> bool:
+    if not text:
+        return True
+    if segments and all(_is_silent_segment(s) for s in segments):
+        return True
+    normalized = "".join(c for c in text.lower() if c.isalnum() or c.isspace())
+    normalized = " ".join(normalized.split())
+    return any(snippet in normalized for snippet in _HALLUCINATION_SNIPPETS)
+
+
+async def _transcribe(audio: UploadFile) -> str:
+    audio_bytes = await audio.read()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="Empty audio upload")
+
+    buf = io.BytesIO(audio_bytes)
+    buf.name = audio.filename or "audio.wav"
+    response = await _client().audio.transcriptions.create(
+        model="whisper-1",
+        file=buf,
+        language="es",
+        # verbose_json is what exposes per-segment no_speech_prob / avg_logprob.
+        response_format="verbose_json",
+        temperature=0,
+    )
+
+    transcript = (response.text or "").strip()
+    segments = getattr(response, "segments", None) or []
+    if _looks_hallucinated(transcript, segments):
+        logger.info("API discarded silent/hallucinated audio: %r", transcript)
+        raise HTTPException(status_code=422, detail="No se detectó voz en el audio")
+
+    logger.info("API transcribed audio: %s", transcript)
+    return transcript
+
+
 async def _resolve_input(text: Optional[str], audio: Optional[UploadFile]) -> str:
     if text and text.strip():
         return text.strip()
     if audio is not None:
-        wav_bytes = await audio.read()
-        if not wav_bytes:
-            raise HTTPException(status_code=400, detail="Empty audio upload")
-        buf = io.BytesIO(wav_bytes)
-        buf.name = audio.filename or "audio.wav"
-        response = await _client().audio.transcriptions.create(
-            model="whisper-1",
-            file=buf,
-            language="es",
-        )
-        transcript = (response.text or "").strip()
-        if not transcript:
-            raise HTTPException(status_code=400, detail="Could not transcribe audio")
-        logger.info("API transcribed audio: %s", transcript)
-        return transcript
+        return await _transcribe(audio)
     raise HTTPException(status_code=400, detail="Provide either 'text' or 'audio'")
 
 
