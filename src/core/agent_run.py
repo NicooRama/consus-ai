@@ -18,6 +18,7 @@ from core.langfuse_client import trace_request
 from core.models import SemanticEvent
 from core.phase_messages import FINAL_PHRASE, phrase_for_tool
 from core.tool_events import event_for_tool_result
+from movie_fetch.ui import movie_fetch_ui_blocks
 from poke_collection.ui import poke_collection_ui_blocks
 from pokemon_go.ui import pokemon_go_ui_blocks
 from power_sandwiches.ui import power_sandwiches_ui_blocks
@@ -30,6 +31,7 @@ agents_ui_blocks = (
     | stockear_ui_blocks
     | poke_collection_ui_blocks
     | pokemon_go_ui_blocks
+    | movie_fetch_ui_blocks
 )
 
 

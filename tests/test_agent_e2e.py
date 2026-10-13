@@ -152,3 +152,39 @@ async def test_follow_up_question_calls_the_tool_again(agent, tool_calls):
     assert len(_called(tool_calls, "list_stock_products")) > calls_after_first, (
         f"La pregunta de seguimiento debería volver a listar, hubo: {tool_calls}"
     )
+
+
+# ---------- descargas (movie-fetch) ----------
+
+async def test_download_unambiguous_movie_searches_and_downloads(movie_agent, tool_calls):
+    await _run(movie_agent, "Quiero descargar Interstellar", "test-movie-download")
+
+    searches = _called(tool_calls, "buscar")
+    assert searches, f"Se esperaba una búsqueda, hubo: {tool_calls}"
+    assert "interstellar" in searches[0]["nombre"].lower()
+    assert searches[0]["tipo"] == "pelicula"
+    assert _called(tool_calls, "descargar"), f"Se esperaba que arranque la descarga, hubo: {tool_calls}"
+    assert not _called(tool_calls, "estado"), "No debería consultar el estado recién arrancada"
+
+
+async def test_download_series_uses_series_type_and_original_title(movie_agent, tool_calls):
+    await _run(movie_agent, "Descargá la serie Los Soprano", "test-series-download")
+
+    searches = _called(tool_calls, "buscar")
+    assert searches, f"Se esperaba una búsqueda, hubo: {tool_calls}"
+    assert searches[0]["tipo"] == "serie"
+    assert "sopranos" in searches[0]["nombre"].lower()
+
+
+async def test_ambiguous_title_asks_before_downloading(movie_agent, tool_calls):
+    messages = await _run(movie_agent, "Descargame batman", "test-movie-ambiguous")
+
+    assert not _called(tool_calls, "descargar"), f"Batman es ambiguo, no debería descargar: {tool_calls}"
+    assert "?" in _final_assistant_text(messages), "Debería preguntar cuál Batman"
+
+
+async def test_download_status_question_calls_estado(movie_agent, tool_calls):
+    await _run(movie_agent, "¿cómo va la descarga?", "test-movie-status")
+
+    assert _called(tool_calls, "estado"), f"Se esperaba una consulta de estado, hubo: {tool_calls}"
+    assert not _called(tool_calls, "buscar")

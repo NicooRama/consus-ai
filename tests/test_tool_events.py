@@ -610,3 +610,90 @@ def test_slim_collection_line_preserves_null_collected():
 
     # Perder este null sería peor que el ruido que sacamos: es "te falta".
     assert "collected" in entry and entry["collected"] is None
+
+
+# ---------- movie-fetch ----------
+
+def _download(**overrides) -> dict:
+    """Shape real de `estado` / `descargar` del MCP de movie-fetch."""
+    return {
+        "hash": "53666f631ce2281ad3ec397f843a62f82d65887a",
+        "nombre": "Night of the Living Dead 1968 Remastered 720p BluRay x264",
+        "tipo": "pelicula",
+        "progreso": "45.3%",
+        "tamano_gb": 0.97,
+        "velocidad_mb_s": 3.2,
+        "seeders": 12,
+        "eta_min": 4,
+        "estado_qbittorrent": "downloading",
+        "organizado": False,
+        **overrides,
+    }
+
+
+def test_search_results_map_to_cards():
+    payload = [
+        {"id": "abc123", "nombre": "Interstellar 2014 1080p", "tamano_gb": 2.4,
+         "seeders": 1500, "fuente": "piratebay"},
+        {"id": "def456", "nombre": "Interstellar 2014 2160p", "tamano_gb": 60.0, "seeders": 80},
+    ]
+    event = event_for_tool_result("buscar", _mcp_content(payload))
+
+    assert event is not None
+    assert event.source == "movie_fetch" and event.type == "torrents_found"
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [(b["props"]["title"], b["props"]["description"]) for b in blocks] == [
+        ("Interstellar 2014 1080p", "2,4 GB · 1.500 seeders · piratebay"),
+        ("Interstellar 2014 2160p", "60 GB · 80 seeders"),
+    ]
+
+
+def test_empty_search_produces_no_event():
+    assert event_for_tool_result("buscar", _mcp_content([])) is None
+
+
+def test_download_started_shows_progress_speed_and_eta():
+    payload = {"ya_existia": False, **_download()}
+    event = event_for_tool_result("descargar", _mcp_content(payload))
+
+    assert event is not None and event.type == "download_started"
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["description"] == "Película · Descargando"
+    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
+        ("45,3%", "Progreso"),
+        ("0,97 GB", "Tamaño"),
+        ("3,2 MB/s", "Velocidad"),
+        ("4 min", "Tiempo restante"),
+    ]
+
+
+def test_organized_download_says_it_is_in_jellyfin():
+    payload = [_download(progreso="100.0%", organizado=True, estado_qbittorrent="stalledUP",
+                         destino="/home/consus/Media/Movies", eta_min=None)]
+    event = event_for_tool_result("estado", _mcp_content(payload))
+
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["description"] == "Película · Lista en Jellyfin"
+    # Terminada: no tiene sentido mostrar velocidad ni tiempo restante
+    assert [r["props"]["description"] for r in props["items"]] == ["Progreso", "Tamaño"]
+
+
+def test_stalled_download_without_seeders_says_no_sources():
+    payload = [_download(tipo="serie", estado_qbittorrent="stalledDL", seeders=0, eta_min=None)]
+    props = _semantic_to_ui(event_for_tool_result("estado", _mcp_content(payload)))["blocks"][0]["props"]
+
+    assert props["description"] == "Serie · Sin fuentes"
+
+
+def test_download_with_organize_error_shows_it():
+    payload = [_download(progreso="100.0%", error="Permission denied")]
+    props = _semantic_to_ui(event_for_tool_result("estado", _mcp_content(payload)))["blocks"][0]["props"]
+
+    assert props["description"] == "Película · Error al organizarla"
+    assert props["items"][-1]["props"] == {"title": "Permission denied", "description": "Error"}
+
+
+def test_cancelar_has_no_ui():
+    payload = {"cancelado": "Interstellar 2014 1080p", "archivos_borrados": True}
+    assert event_for_tool_result("cancelar", _mcp_content(payload)) is None

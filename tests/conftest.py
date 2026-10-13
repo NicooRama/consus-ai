@@ -117,3 +117,57 @@ async def agent(fake_mcp_tools):
     from assistant.agent import build_agent
 
     return await build_agent(tools=fake_mcp_tools)
+
+
+@pytest.fixture
+def fake_movie_tools(tool_calls):
+    """Tools que imitan a las del MCP de movie-fetch (mismo nombre, mismo shape)."""
+    from typing import Literal
+
+    @tool
+    async def buscar(
+        nombre: str, tipo: Literal["pelicula", "serie"] = "pelicula", limite: int = 10
+    ) -> str:
+        """Busca torrents de una película o serie. Devuelve resultados ordenados por
+        seeders, cada uno con un `id` para pasarle a `descargar`.
+
+        Películas: nombre + año. Series: nombre + temporada. Usala cuando el usuario
+        quiere bajar algo nuevo; para ver descargas en curso está `estado`.
+        """
+        tool_calls.append(("buscar", {"nombre": nombre, "tipo": tipo}))
+        title = nombre.strip()
+        return json.dumps(
+            [
+                {"id": "r1", "nombre": f"{title} 1080p BluRay x264", "tamano_gb": 2.4,
+                 "seeders": 1500, "fuente": "piratebay"},
+                {"id": "r2", "nombre": f"{title} 720p WEB", "tamano_gb": 1.1,
+                 "seeders": 400, "fuente": "piratebay"},
+            ],
+            ensure_ascii=False,
+        )
+
+    @tool
+    async def descargar(id: str, tipo: Literal["pelicula", "serie"] | None = None) -> str:
+        """Empieza a descargar un resultado de `buscar` usando su `id`. Vuelve enseguida
+        con el `hash` de la descarga; cuando termina se organiza sola para Jellyfin."""
+        tool_calls.append(("descargar", {"id": id, "tipo": tipo}))
+        return json.dumps({
+            "ya_existia": False, "hash": "h1", "nombre": "descarga", "tipo": tipo or "pelicula",
+            "progreso": "0.0%", "tamano_gb": 2.4, "velocidad_mb_s": 0.0, "seeders": 0,
+            "eta_min": None, "estado_qbittorrent": "metaDL", "organizado": False,
+        })
+
+    @tool
+    async def estado(hash: str | None = None) -> str:
+        """Estado de las descargas: progreso, velocidad, ETA y si ya está en Jellyfin."""
+        tool_calls.append(("estado", {"hash": hash}))
+        return "[]"
+
+    return [buscar, descargar, estado]
+
+
+@pytest_asyncio.fixture
+async def movie_agent(fake_movie_tools):
+    from assistant.agent import build_agent
+
+    return await build_agent(tools=fake_movie_tools)

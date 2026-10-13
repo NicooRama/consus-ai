@@ -43,6 +43,11 @@ _TOOL_PHRASES: dict[str, str] = {
     "list_ingredients": "Revisando los ingredientes…",
     "get_ingredient": "Mirando el detalle del ingrediente…",
     "list_meal_powers_and_types": "Chequeando poderes y tipos…",
+    # movie-fetch
+    "buscar": "Buscando opciones para descargar…",
+    "descargar": "Arrancando la descarga…",
+    "estado": "Revisando tus descargas…",
+    "cancelar": "Cancelando la descarga…",
     # finance (tools locales hasta que exista su MCP)
     "prepare_money_request": "Armando tu pedido de plata…",
     "submit_money_request": "Enviando pedido a VELC…",

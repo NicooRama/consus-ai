@@ -72,6 +72,10 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     # sv-sandwich
     "build_sandwich": ToolEventSpec("power_sandwiches", "sandwiches_created", _field("sandwiches")),
     "find_recipes": ToolEventSpec("power_sandwiches", "recipes_found", _field("recipes")),
+    # movie-fetch
+    "buscar": ToolEventSpec("movie_fetch", "torrents_found"),
+    "descargar": ToolEventSpec("movie_fetch", "download_started"),
+    "estado": ToolEventSpec("movie_fetch", "downloads_status"),
     # finance — tools locales hasta que exista su MCP
     "prepare_money_request": ToolEventSpec("finance", "money_request_pending_confirmation"),
     "submit_money_request": ToolEventSpec("finance", "money_request_submitted"),

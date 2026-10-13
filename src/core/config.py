@@ -40,6 +40,8 @@ class Config:
             os.getenv("POKEMON_GO_MCP_URL", ""),
             {"x-api-key": os.getenv("POKEMON_GO_MCP_API_KEY", "")},
         ),
+        # Sin auth: sólo escucha en la LAN del servidor de medios
+        "movie_fetch": _mcp_server(os.getenv("MOVIE_FETCH_MCP_URL", "")),
         "finance": _mcp_server(
             os.getenv("FINANCE_MCP_URL", ""),
             {"x-api-key": os.getenv("FINANCE_MCP_API_KEY", "")},
