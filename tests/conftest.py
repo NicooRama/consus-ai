@@ -163,7 +163,34 @@ def fake_movie_tools(tool_calls):
         tool_calls.append(("estado", {"hash": hash}))
         return "[]"
 
-    return [buscar, descargar, estado]
+    @tool
+    async def biblioteca(tipo: Literal["pelicula", "serie"] | None = None, buscar: str | None = None) -> str:
+        """Lista las películas o series que ya están en la biblioteca de Jellyfin. `buscar` filtra
+        por palabras del nombre. Usala para conseguir el `nombre` exacto antes de `eliminar`."""
+        tool_calls.append(("biblioteca", {"tipo": tipo, "buscar": buscar}))
+        items = [
+            {"nombre": "Interstellar.2014.1080p.BluRay", "tipo": "pelicula", "tamano_gb": 2.4},
+            {"nombre": "The Sopranos (1999)", "tipo": "serie", "tamano_gb": 48.0, "temporadas": [1, 2, 3]},
+        ]
+        terms = (buscar or "").lower().split()
+        return json.dumps([i for i in items if all(t in i["nombre"].lower() for t in terms)
+                           and (tipo is None or i["tipo"] == tipo)])
+
+    from movie_fetch.tools import apply_local_overrides
+
+    @tool
+    async def eliminar(
+        nombre: str, tipo: Literal["pelicula", "serie"], temporada: int | None = None,
+        borrar_descarga: bool = True,
+    ) -> str:
+        """Elimina de la biblioteca de Jellyfin una película, una serie o una temporada. `nombre`
+        es el nombre EXACTO que devuelve `biblioteca`. No se puede deshacer: confirmá antes."""
+        tool_calls.append(("eliminar", {"nombre": nombre, "tipo": tipo, "temporada": temporada}))
+        return json.dumps({"eliminado": nombre, "tipo": tipo, "temporada": temporada,
+                           "tamano_gb": 2.4, "descargas_borradas": [nombre]})
+
+    # El gate de confirmación real, igual que con las tools del MCP
+    return apply_local_overrides([buscar, descargar, estado, biblioteca, eliminar])
 
 
 @pytest_asyncio.fixture

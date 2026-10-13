@@ -43,3 +43,32 @@ def test_other_tools_pass_through_untouched():
         return "[]"
 
     assert apply_local_overrides([buscar]) == [buscar]
+
+
+def _fake_eliminar(calls: list):
+    @tool
+    async def eliminar(nombre: str, tipo: str, temporada: int | None = None, borrar_descarga: bool = True) -> str:
+        """Elimina de Jellyfin."""
+        calls.append({"nombre": nombre, "tipo": tipo, "temporada": temporada, "borrar_descarga": borrar_descarga})
+        return json.dumps({"eliminado": nombre})
+
+    return eliminar
+
+
+async def test_eliminar_without_confirmation_does_not_reach_the_server():
+    calls: list = []
+    [wrapped] = apply_local_overrides([_fake_eliminar(calls)])
+
+    result = json.loads(await wrapped.ainvoke({"nombre": "Dune", "tipo": "pelicula", "user_confirmed": False}))
+
+    assert result["success"] is False
+    assert calls == []
+
+
+async def test_eliminar_with_confirmation_forwards_every_argument():
+    calls: list = []
+    [wrapped] = apply_local_overrides([_fake_eliminar(calls)])
+
+    await wrapped.ainvoke({"nombre": "The Sopranos (1999)", "tipo": "serie", "temporada": 2, "user_confirmed": True})
+
+    assert calls == [{"nombre": "The Sopranos (1999)", "tipo": "serie", "temporada": 2, "borrar_descarga": True}]

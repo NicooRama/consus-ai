@@ -697,3 +697,36 @@ def test_download_with_organize_error_shows_it():
 def test_cancelar_has_no_ui():
     payload = {"cancelado": "Interstellar 2014 1080p", "archivos_borrados": True}
     assert event_for_tool_result("cancelar", _mcp_content(payload)) is None
+
+
+def test_library_lists_movies_and_series():
+    payload = [
+        {"nombre": "Interstellar.2014.1080p", "tipo": "pelicula", "tamano_gb": 2.4},
+        {"nombre": "The Sopranos (1999)", "tipo": "serie", "tamano_gb": 48.0, "temporadas": [1, 2, 3]},
+    ]
+    event = event_for_tool_result("biblioteca", _mcp_content(payload))
+
+    assert event is not None and event.type == "library_listed"
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [(b["props"]["title"], b["props"]["description"]) for b in blocks] == [
+        ("Interstellar.2014.1080p", "Película · 2,4 GB"),
+        ("The Sopranos (1999)", "Serie · 3 temporadas · 48 GB"),
+    ]
+
+
+def test_library_deletion_shows_what_was_freed():
+    payload = {"eliminado": "The Sopranos (1999)", "tipo": "serie", "temporada": 2, "tamano_gb": 8.1,
+               "descargas_borradas": ["The.Sopranos.S02.1080p"]}
+    event = event_for_tool_result("eliminar", _mcp_content(payload))
+
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["description"] == "Temporada 2 · Eliminada de Jellyfin"
+    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
+        ("8,1 GB", "Liberado de la biblioteca"),
+        ("The.Sopranos.S02.1080p", "Descarga borrada"),
+    ]
+
+
+def test_aborted_deletion_produces_no_card():
+    payload = {"success": False, "message": "No se borró nada: falta confirmación explícita del usuario."}
+    assert event_for_tool_result("eliminar", _mcp_content(payload)) is None

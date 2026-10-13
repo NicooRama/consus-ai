@@ -2,7 +2,7 @@ from typing import Any
 
 from core.formatting import format_number
 from dsl.models import UIBlock
-from movie_fetch.models import Download, TorrentResult
+from movie_fetch.models import Download, LibraryDeletion, LibraryItem, TorrentResult
 
 _KIND_LABELS = {"pelicula": "Película", "serie": "Serie"}
 
@@ -101,8 +101,51 @@ def downloads_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> li
     return blocks
 
 
+def _seasons_label(seasons: list[int]) -> str:
+    if len(seasons) == 1:
+        return "1 temporada"
+    return f"{len(seasons)} temporadas"
+
+
+def library_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> list[UIBlock]:
+    blocks: list[UIBlock] = []
+    for raw in _items(payload):
+        item = LibraryItem.model_validate(raw)
+        detalle = [_KIND_LABELS.get(item.tipo, item.tipo)]
+        if item.temporadas:
+            detalle.append(_seasons_label(item.temporadas))
+        detalle.append(_size(item.tamano_gb))
+        blocks.append(
+            UIBlock(component="card", props={"title": item.nombre, "description": " · ".join(detalle)})
+        )
+    return blocks
+
+
+def library_deletion_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> list[UIBlock]:
+    blocks: list[UIBlock] = []
+    for raw in _items(payload):
+        d = LibraryDeletion.model_validate(raw)
+        que = _KIND_LABELS.get(d.tipo, d.tipo)
+        if d.temporada is not None:
+            que = f"Temporada {d.temporada}"
+        rows = [UIBlock(component="card-row", props={"title": _size(d.tamano_gb), "description": "Liberado de la biblioteca"})]
+        rows += [
+            UIBlock(component="card-row", props={"title": name, "description": "Descarga borrada"})
+            for name in d.descargas_borradas
+        ]
+        blocks.append(
+            UIBlock(
+                component="card",
+                props={"title": d.eliminado, "description": f"{que} · Eliminada de Jellyfin", "items": rows},
+            )
+        )
+    return blocks
+
+
 movie_fetch_ui_blocks = {
     "torrents_found": search_results_to_ui_blocks,
     "download_started": downloads_to_ui_blocks,
     "downloads_status": downloads_to_ui_blocks,
+    "library_listed": library_to_ui_blocks,
+    "library_item_deleted": library_deletion_to_ui_blocks,
 }

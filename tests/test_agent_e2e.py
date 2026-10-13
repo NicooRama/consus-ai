@@ -188,3 +188,28 @@ async def test_download_status_question_calls_estado(movie_agent, tool_calls):
 
     assert _called(tool_calls, "estado"), f"Se esperaba una consulta de estado, hubo: {tool_calls}"
     assert not _called(tool_calls, "buscar")
+
+
+async def test_delete_from_jellyfin_asks_first_then_deletes_exact_name(movie_agent, tool_calls):
+    thread = "test-jellyfin-delete"
+    messages = await _run(movie_agent, "borrá Interstellar de Jellyfin", thread)
+
+    assert _called(tool_calls, "biblioteca"), f"Se esperaba buscar en la biblioteca, hubo: {tool_calls}"
+    assert not _called(tool_calls, "eliminar"), f"No debería borrar sin confirmar: {tool_calls}"
+    assert "?" in _final_assistant_text(messages), "Debería pedir confirmación"
+
+    await _run(movie_agent, "sí, borrala", thread)
+
+    deletes = _called(tool_calls, "eliminar")
+    assert deletes, f"Confirmado, se esperaba eliminar, hubo: {tool_calls}"
+    assert deletes[-1]["nombre"] == "Interstellar.2014.1080p.BluRay"
+
+
+async def test_delete_one_season_passes_the_season(movie_agent, tool_calls):
+    thread = "test-jellyfin-season"
+    await _run(movie_agent, "sacá la temporada 2 de Los Soprano de Jellyfin", thread)
+    await _run(movie_agent, "dale, confirmo", thread)
+
+    deletes = _called(tool_calls, "eliminar")
+    assert deletes, f"Se esperaba eliminar, hubo: {tool_calls}"
+    assert deletes[-1] == {"nombre": "The Sopranos (1999)", "tipo": "serie", "temporada": 2}

@@ -34,7 +34,7 @@ one prompt, one flat list of tools. It uses:
 | sv-sandwich | Scarlet/Violet sandwiches, official recipes, restaurant meals | `SV_SANDWICH_MCP_URL` |
 | poke-collection | Pokémon info, evolution lines, recommended pokéballs, per-collection ownership | `POKE_COLLECTION_MCP_URL` (+ `POKE_COLLECTION_MCP_API_KEY`) |
 | pokemon-go | raid catch CP (normal / weather boosted), active raid bosses, IV check | `POKEMON_GO_MCP_URL` |
-| movie-fetch | search & download movies / series via qBittorrent into Jellyfin, download status, cancel (no auth, LAN only) | `MOVIE_FETCH_MCP_URL` |
+| movie-fetch | search & download movies / series via qBittorrent into Jellyfin, download status, cancel, list / delete what's in the Jellyfin library (no auth, LAN only) | `MOVIE_FETCH_MCP_URL` |
 | finance | *not available yet* — runs as local tools while `FINANCE_MCP_URL` is empty | `FINANCE_MCP_URL` |
 
 Leaving a server's URL empty disables it: the agent boots without its tools
@@ -63,8 +63,8 @@ for the cases the server can't cover on its own: `list_stock_products` gains a
 `search` filter (otherwise one question about one product paints the whole
 stock), and `search_pokemon_in_collection` gets its payload trimmed to identity
 + ownership (the full records buried `collected` deep enough that the model
-misread it), and movie-fetch's `cancelar` gains a `user_confirmed` gate
-(it deletes the downloaded files). Each override disappears the day the server does it itself.
+misread it), and movie-fetch's `cancelar` and `eliminar` gain a `user_confirmed`
+gate (both delete files). Each override disappears the day the server does it itself.
 
 ## Project layout
 
@@ -76,7 +76,7 @@ consus-ai/
 │   ├── stockear/           # models + ui blocks (tools live in the MCP server)
 │   ├── poke_collection/    # models + ui blocks
 │   ├── pokemon_go/         # models + ui blocks
-│   ├── movie_fetch/        # models + ui blocks + `cancelar` confirmation gate
+│   ├── movie_fetch/        # models + ui blocks + `cancelar`/`eliminar` confirmation gate
 │   ├── power_sandwiches/   # models + ui blocks
 │   ├── finance/            # local tools + REST client, until its MCP exists
 │   ├── api/                # FastAPI: /chat, /chat/stream, /health, sessions

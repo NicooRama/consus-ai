@@ -3,7 +3,7 @@
 Sólo se modela lo que necesitan los UI blocks; el resto de los campos que
 devuelven las tools se ignoran (`extra: "allow"`).
 """
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 
 from pydantic import BaseModel
 
@@ -17,6 +17,27 @@ class TorrentResult(BaseModel):
     tamano_gb: float
     seeders: int
     fuente: Optional[str] = None
+
+
+class LibraryItem(BaseModel):
+    """Una película o serie de la biblioteca de Jellyfin (`biblioteca`)."""
+
+    model_config = {"extra": "allow"}
+    nombre: str
+    tipo: Literal["pelicula", "serie"] = "pelicula"
+    tamano_gb: float
+    temporadas: List[int] = []
+
+
+class LibraryDeletion(BaseModel):
+    """Resultado de `eliminar`."""
+
+    model_config = {"extra": "allow"}
+    eliminado: str
+    tipo: Literal["pelicula", "serie"] = "pelicula"
+    temporada: Optional[int] = None
+    tamano_gb: float
+    descargas_borradas: List[str] = []
 
 
 class Download(BaseModel):

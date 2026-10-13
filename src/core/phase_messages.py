@@ -48,6 +48,8 @@ _TOOL_PHRASES: dict[str, str] = {
     "descargar": "Arrancando la descarga…",
     "estado": "Revisando tus descargas…",
     "cancelar": "Cancelando la descarga…",
+    "biblioteca": "Revisando tu biblioteca de Jellyfin…",
+    "eliminar": "Eliminando de Jellyfin…",
     # finance (tools locales hasta que exista su MCP)
     "prepare_money_request": "Armando tu pedido de plata…",
     "submit_money_request": "Enviando pedido a VELC…",

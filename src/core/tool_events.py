@@ -76,6 +76,13 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     "buscar": ToolEventSpec("movie_fetch", "torrents_found"),
     "descargar": ToolEventSpec("movie_fetch", "download_started"),
     "estado": ToolEventSpec("movie_fetch", "downloads_status"),
+    "biblioteca": ToolEventSpec("movie_fetch", "library_listed"),
+    # Si el gate de confirmación abortó no hay `eliminado`: nada que mostrar
+    "eliminar": ToolEventSpec(
+        "movie_fetch",
+        "library_item_deleted",
+        lambda data: [d for d in _as_list(data) if "eliminado" in d],
+    ),
     # finance — tools locales hasta que exista su MCP
     "prepare_money_request": ToolEventSpec("finance", "money_request_pending_confirmation"),
     "submit_money_request": ToolEventSpec("finance", "money_request_submitted"),
