@@ -10,6 +10,7 @@ from typing import Optional
 from fastapi import FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.auth import is_valid_api_key
 from api.routes import router as chat_router
 from assistant.agent import build_agent
 from core import mcp
@@ -86,6 +87,18 @@ app.add_middleware(
     expose_headers=["*"],
 )
 
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    """Headers de seguridad: es una API JSON, nada de lo que devuelve se ejecuta ni se embebe."""
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    return response
+
+
 app.include_router(chat_router)
 
 
@@ -94,16 +107,6 @@ async def health(
     request: Request,
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
 ) -> dict:
-    # Request API key (informational — /health does not require auth)
-    if not config.api["key"]:
-        request_api_key = "server_not_configured"
-    elif x_api_key is None:
-        request_api_key = "missing"
-    elif x_api_key == config.api["key"]:
-        request_api_key = "valid"
-    else:
-        request_api_key = "invalid"
-
     # MCP servers reachability
     mcp_status = await mcp.ping()
 
@@ -135,10 +138,16 @@ async def health(
         and all(mcp_status.values())
     )
 
+    overall = "ok" if critical_ok else "degraded"
+    # /health es público (lo usa el healthcheck de Docker). Antes decía si la key
+    # que mandaste era válida: servía para adivinarla probando. Ahora, sin una key
+    # válida solo se ve el estado; el detalle de la infraestructura, con la key.
+    if not is_valid_api_key(x_api_key):
+        return {"status": overall}
+
     return {
-        "status": "ok" if critical_ok else "degraded",
+        "status": overall,
         "checks": {
-            "request_api_key": request_api_key,
             "server_api_key_configured": server_api_key_configured,
             "openai_api_key_configured": openai_configured,
             "agent_loaded": agent_loaded,
