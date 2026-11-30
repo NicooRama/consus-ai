@@ -42,6 +42,12 @@ class Config:
         ),
         # Sin auth: sólo escucha en la LAN del servidor de medios
         "movie_fetch": _mcp_server(os.getenv("MOVIE_FETCH_MCP_URL", "")),
+        # Gastos de portfolio. La api key es de la colección apiKeys de portfolio
+        # (se crea en la pantalla API keys de portfolio): actúa como el dueño.
+        "portfolio": _mcp_server(
+            os.getenv("PORTFOLIO_MCP_URL", ""),
+            {"x-api-key": os.getenv("PORTFOLIO_MCP_API_KEY", "")},
+        ),
         "finance": _mcp_server(
             os.getenv("FINANCE_MCP_URL", ""),
             {"x-api-key": os.getenv("FINANCE_MCP_API_KEY", "")},
