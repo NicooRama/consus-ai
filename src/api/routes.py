@@ -16,6 +16,7 @@ from api.schemas import (
     SessionSummary,
     TTSRequest,
 )
+from api.thumbs import MAX_SIZE, MIN_SIZE, ThumbError, thumbnail, valid_source_url
 from api.tts import MAX_TTS_CHARS, markdown_to_speech, pcm24k_to_wav
 from core.chat_history import delete_session, get_history, list_sessions
 from core.config import config
@@ -257,4 +258,23 @@ async def remove_session(request: Request, session_id: str):
         session_id=session_id,
         deleted_messages=deleted,
         checkpoint_cleared=checkpoint_cleared,
+    )
+
+
+@router.get("/thumb")
+async def chat_thumb(url: str, size: int = 56):
+    """Icon of a UI block as raw RGB565A8 pixels, for clients that can't decode images."""
+    if not valid_source_url(url):
+        raise HTTPException(status_code=400, detail="url must be http(s)")
+    if not MIN_SIZE <= size <= MAX_SIZE:
+        raise HTTPException(status_code=400, detail=f"size must be {MIN_SIZE}..{MAX_SIZE}")
+    try:
+        data = await thumbnail(url, size)
+    except ThumbError as e:
+        logger.info("thumb failed for %s: %s", url, e)
+        raise HTTPException(status_code=502, detail="Could not load the image")
+    return Response(
+        content=data,
+        media_type="application/octet-stream",
+        headers={"X-Width": str(size), "X-Height": str(size), "Cache-Control": "max-age=86400"},
     )
