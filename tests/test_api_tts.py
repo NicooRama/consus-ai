@@ -56,3 +56,14 @@ def test_pcm_is_wrapped_as_mono_wav(rate, frames):
 def test_unsupported_rate_is_rejected():
     with pytest.raises(ValueError):
         pcm24k_to_wav(b"\x00\x00", 8000)
+
+
+def test_tts_request_speed_bounds():
+    from pydantic import ValidationError
+
+    from src.api.schemas import TTSRequest
+
+    assert TTSRequest(text="hola").speed is None
+    assert TTSRequest(text="hola", speed=1.3).speed == 1.3
+    with pytest.raises(ValidationError):
+        TTSRequest(text="hola", speed=3.0)

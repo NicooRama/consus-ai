@@ -14,6 +14,7 @@ class TTSRequest(BaseModel):
     # 16000 matches the ESP32 panel's mic/speaker I2S bus; 24000 is OpenAI's native rate.
     sample_rate: Literal[16000, 24000] = 16000
     voice: Optional[str] = None
+    speed: Optional[float] = Field(None, ge=0.5, le=2.0)
 
 
 class ChatMessage(BaseModel):

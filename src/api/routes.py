@@ -204,6 +204,7 @@ async def text_to_speech(body: TTSRequest):
             voice=body.voice or tts["voice"],
             input=speech,
             response_format="pcm",
+            speed=body.speed or tts["speed"],
             **extra,
         )
     except OpenAIError as e:

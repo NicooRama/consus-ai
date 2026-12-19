@@ -86,8 +86,10 @@ class Config:
         "voice": os.getenv("API_TTS_VOICE", "nova"),
         "instructions": os.getenv(
             "API_TTS_INSTRUCTIONS",
-            "Hablá en español rioplatense, con tono cálido y natural, a ritmo ágil.",
+            "Hablá en español rioplatense, con tono cálido y natural. "
+            "Hablá rápido, con ritmo enérgico y sin pausas largas entre frases.",
         ),
+        "speed": float(os.getenv("API_TTS_SPEED", "1.25")),
     }
 
     agent = {
