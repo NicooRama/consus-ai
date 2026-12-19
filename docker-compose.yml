@@ -5,6 +5,7 @@ services:
     # Exposes on 8010 to match the existing nginx upstream (nginx/consus.conf)
     ports:
       - "127.0.0.1:8010:8000"
+      - "192.168.1.38:8010:8000"   # LAN
     env_file:
       - .env
     environment:
