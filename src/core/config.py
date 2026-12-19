@@ -79,6 +79,17 @@ class Config:
         "base_path": os.getenv("API_BASE_PATH", "").rstrip("/"),
     }
 
+    # TTS que expone la API (POST /chat/tts) para clientes sin voz propia, como el
+    # panel ESP32. Es independiente de TTS_PROVIDER, que es del modo voz local.
+    api_tts = {
+        "model": os.getenv("API_TTS_MODEL", "gpt-4o-mini-tts"),
+        "voice": os.getenv("API_TTS_VOICE", "nova"),
+        "instructions": os.getenv(
+            "API_TTS_INSTRUCTIONS",
+            "Hablá en español rioplatense, con tono cálido y natural, a ritmo ágil.",
+        ),
+    }
+
     agent = {
         "recursion_limit": int(os.getenv("AGENT_RECURSION_LIMIT", "10")),
     }

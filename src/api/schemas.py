@@ -1,12 +1,19 @@
 from datetime import datetime
-from typing import List, Optional
+from typing import List, Literal, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ChatResponse(BaseModel):
     response: str
     session_id: str
+
+
+class TTSRequest(BaseModel):
+    text: str = Field(..., min_length=1)
+    # 16000 matches the ESP32 panel's mic/speaker I2S bus; 24000 is OpenAI's native rate.
+    sample_rate: Literal[16000, 24000] = 16000
+    voice: Optional[str] = None
 
 
 class ChatMessage(BaseModel):

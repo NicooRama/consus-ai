@@ -4,8 +4,8 @@ import logging
 from typing import AsyncIterator, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import StreamingResponse
-from openai import AsyncOpenAI
+from fastapi.responses import Response, StreamingResponse
+from openai import AsyncOpenAI, OpenAIError
 
 from api.auth import verify_api_key
 from api.schemas import (
@@ -14,7 +14,9 @@ from api.schemas import (
     SessionDetailResponse,
     SessionListResponse,
     SessionSummary,
+    TTSRequest,
 )
+from api.tts import MAX_TTS_CHARS, markdown_to_speech, pcm24k_to_wav
 from core.chat_history import delete_session, get_history, list_sessions
 from core.config import config
 from core.agent_run import run_agent, stream_agent_events
@@ -170,6 +172,47 @@ async def chat_stream(
             "Connection": "keep-alive",
             "X-Accel-Buffering": "no",
         },
+    )
+
+
+@router.post(
+    "/tts",
+    response_class=Response,
+    responses={200: {"content": {"audio/wav": {}}}},
+)
+async def text_to_speech(body: TTSRequest):
+    """Speaks a reply for clients without their own TTS (the ESP32 panel).
+
+    Takes the agent's markdown as-is and returns a mono 16-bit WAV.
+    """
+    speech = markdown_to_speech(body.text)
+    if not speech:
+        raise HTTPException(status_code=400, detail="Nothing to speak in 'text'")
+    if len(speech) > MAX_TTS_CHARS:
+        # Cut at the last sentence that fits rather than mid-word.
+        cut = speech[:MAX_TTS_CHARS]
+        speech = cut[: max(cut.rfind(". "), cut.rfind(" ")) + 1] or cut
+
+    tts = config.api_tts
+    extra = {}
+    # Only the gpt-4o TTS models take speaking instructions; tts-1/tts-1-hd reject them.
+    if tts["instructions"] and tts["model"].startswith("gpt-4o"):
+        extra["instructions"] = tts["instructions"]
+    try:
+        response = await _client().audio.speech.create(
+            model=tts["model"],
+            voice=body.voice or tts["voice"],
+            input=speech,
+            response_format="pcm",
+            **extra,
+        )
+    except OpenAIError as e:
+        logger.warning("API TTS failed: %s", e)
+        raise HTTPException(status_code=502, detail="TTS provider failed")
+
+    return Response(
+        content=pcm24k_to_wav(response.content, body.sample_rate),
+        media_type="audio/wav",
     )
 
 
