@@ -112,3 +112,48 @@ class ProductPriceComparison(BaseModel):
     image: Optional[str] = None
     cheapest: Optional[CheapestPrice] = None
     shops: List[ShopPrice] = []
+
+
+class ShoppingListItem(BaseModel):
+    """Renglón de la lista de compras: texto libre + cantidad."""
+
+    model_config = {"populate_by_name": True, "extra": "allow"}
+    id: Optional[str] = Field(default=None, alias="_id")
+    name: str
+    quantity: float = 1
+
+
+class ShoppingListShopTotal(BaseModel):
+    model_config = {"extra": "allow"}
+    shopId: str
+    total: float = 0
+    found: int = 0
+    missing: List[str] = []
+
+
+class ShoppingListItemShop(BaseModel):
+    model_config = {"extra": "allow"}
+    shopId: str
+    product: Optional[str] = None
+    price: Optional[float] = None
+    url: Optional[str] = None
+
+
+class ShoppingListItemResult(BaseModel):
+    model_config = {"populate_by_name": True, "extra": "allow"}
+    id: Optional[str] = Field(default=None, alias="_id")
+    name: str
+    quantity: float = 1
+    found: bool = False
+    image: Optional[str] = None
+    byShop: List[ShoppingListItemShop] = []
+
+
+class ShoppingListSearch(BaseModel):
+    """Resultado de `search_shopping_list_in_shops`."""
+
+    model_config = {"extra": "allow"}
+    shops: List[str] = []
+    recommendedShop: Optional[ShoppingListShopTotal] = None
+    totals: List[ShoppingListShopTotal] = []
+    items: List[ShoppingListItemResult] = []

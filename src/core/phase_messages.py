@@ -22,6 +22,11 @@ _TOOL_PHRASES: dict[str, str] = {
     "create_missing_stock_list": "Armando la lista de faltantes…",
     "search_discounts": "Buscando descuentos…",
     "compare_product_prices": "Comparando precios entre supermercados…",
+    "list_shopping_list": "Revisando tu lista de compras…",
+    "add_to_shopping_list": "Anotando en la lista de compras…",
+    "remove_from_shopping_list": "Tachando de la lista de compras…",
+    "clear_shopping_list": "Vaciando la lista de compras…",
+    "search_shopping_list_in_shops": "Buscando tu lista en los supermercados…",
     # poke-collection
     "search_best_pokeball_for_pokemon": "Buscando pokébolas…",
     "search_best_pokeballs_for_evolution_line": "Buscando pokébolas de la línea evolutiva…",

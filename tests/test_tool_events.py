@@ -730,3 +730,77 @@ def test_library_deletion_shows_what_was_freed():
 def test_aborted_deletion_produces_no_card():
     payload = {"success": False, "message": "No se borró nada: falta confirmación explícita del usuario."}
     assert event_for_tool_result("eliminar", _mcp_content(payload)) is None
+
+
+# ---------- stockear: lista de compras ----------
+
+def test_shopping_list_renders_as_a_single_card():
+    payload = [
+        {"_id": "1", "name": "Leche", "quantity": 1},
+        {"_id": "2", "name": "Huevos", "quantity": 24},
+    ]
+    event = event_for_tool_result("list_shopping_list", _mcp_content(payload))
+
+    assert event is not None and event.type == "shopping_list_listed"
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert len(blocks) == 1
+    props = blocks[0]["props"]
+    assert props["description"] == "2 productos"
+    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
+        ("Leche", "1 unidad"),
+        ("Huevos", "24 unidades"),
+    ]
+
+
+def test_adding_to_shopping_list_shows_the_updated_list():
+    payload = {"message": "ok", "added": ["pan"], "list": [{"_id": "1", "name": "Pan", "quantity": 2}]}
+    event = event_for_tool_result("add_to_shopping_list", _mcp_content(payload))
+
+    assert event is not None and event.type == "shopping_list_updated"
+    props = _semantic_to_ui(event)["blocks"][0]["props"]
+    assert props["items"][0]["props"] == {"title": "Pan", "description": "2 unidades"}
+
+
+def test_emptying_the_shopping_list_produces_no_cards():
+    payload = {"removed": ["Pan"], "notFound": [], "ambiguous": [], "list": []}
+    assert event_for_tool_result("remove_from_shopping_list", _mcp_content(payload)) is None
+
+
+def test_shopping_list_search_shows_totals_and_one_card_per_item():
+    payload = {
+        "shops": ["coto", "carrefour"],
+        "itemCount": 2,
+        "recommendedShop": {"shopId": "coto", "total": 45300, "found": 2, "missing": []},
+        "totals": [
+            {"shopId": "coto", "total": 45300, "found": 2, "missing": []},
+            {"shopId": "carrefour", "total": 41200, "found": 1, "missing": ["Yerba"]},
+        ],
+        "items": [
+            {
+                "_id": "1",
+                "name": "Leche",
+                "quantity": 2,
+                "found": True,
+                "image": "leche.jpg",
+                "cheapest": {"shopId": "carrefour", "product": "Leche Carrefour", "price": 1200},
+                "byShop": [
+                    {"shopId": "carrefour", "product": "Leche Carrefour", "price": 1200},
+                    {"shopId": "coto", "product": "Leche Serenísima", "price": 1500},
+                ],
+            },
+            {"_id": "2", "name": "Yerba", "quantity": 1, "found": False, "byShop": []},
+        ],
+    }
+    event = event_for_tool_result("search_shopping_list_in_shops", _mcp_content(payload))
+
+    assert event is not None and event.type == "shopping_list_searched"
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert len(blocks) == 3
+    summary = blocks[0]["props"]
+    assert summary["title"] == "Conviene Coto: $45.300"
+    assert [r["props"]["description"] for r in summary["items"]] == ["$45.300, tiene todo", "$41.200, falta Yerba"]
+    leche = blocks[1]["props"]
+    assert leche["title"] == "Leche x2"
+    assert leche["description"] == "Más barato en Carrefour: $1.200"
+    assert leche["items"][0]["props"] == {"title": "Carrefour", "description": "$1.200 · Leche Carrefour"}
+    assert blocks[2]["props"]["description"] == "No se encontró en ningún súper"

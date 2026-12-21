@@ -55,6 +55,10 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     "update_quantity_to_product_stock": ToolEventSpec("stockear", "stock_updated"),
     "search_discounts": ToolEventSpec("stockear", "discounts_found"),
     "compare_product_prices": ToolEventSpec("stockear", "prices_compared"),
+    "list_shopping_list": ToolEventSpec("stockear", "shopping_list_listed"),
+    "add_to_shopping_list": ToolEventSpec("stockear", "shopping_list_updated", _field("list")),
+    "remove_from_shopping_list": ToolEventSpec("stockear", "shopping_list_updated", _field("list")),
+    "search_shopping_list_in_shops": ToolEventSpec("stockear", "shopping_list_searched"),
     # poke-collection
     "search_best_pokeball_for_pokemon": ToolEventSpec("poke_collection", "pokemon_pokeballs_found"),
     "search_best_pokeballs_for_evolution_line": ToolEventSpec(
