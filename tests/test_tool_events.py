@@ -734,21 +734,19 @@ def test_aborted_deletion_produces_no_card():
 
 # ---------- stockear: lista de compras ----------
 
-def test_shopping_list_renders_as_a_single_card():
+def test_shopping_list_renders_one_card_per_item_with_its_photo():
     payload = [
-        {"_id": "1", "name": "Leche", "quantity": 1},
+        {"_id": "1", "name": "Leche", "quantity": 1, "image": "leche.jpg"},
         {"_id": "2", "name": "Huevos", "quantity": 24},
     ]
     event = event_for_tool_result("list_shopping_list", _mcp_content(payload))
 
     assert event is not None and event.type == "shopping_list_listed"
     blocks = _semantic_to_ui(event)["blocks"]
-    assert len(blocks) == 1
-    props = blocks[0]["props"]
-    assert props["description"] == "2 productos"
-    assert [(r["props"]["title"], r["props"]["description"]) for r in props["items"]] == [
-        ("Leche", "1 unidad"),
-        ("Huevos", "24 unidades"),
+    assert [b["props"] for b in blocks] == [
+        {"title": "Leche", "description": "1 unidad", "icon": "leche.jpg"},
+        # La foto se busca en segundo plano: recién agregado puede no tenerla.
+        {"title": "Huevos", "description": "24 unidades", "icon": ""},
     ]
 
 
@@ -758,7 +756,7 @@ def test_adding_to_shopping_list_shows_the_updated_list():
 
     assert event is not None and event.type == "shopping_list_updated"
     props = _semantic_to_ui(event)["blocks"][0]["props"]
-    assert props["items"][0]["props"] == {"title": "Pan", "description": "2 unidades"}
+    assert props == {"title": "Pan", "description": "2 unidades", "icon": ""}
 
 
 def test_emptying_the_shopping_list_produces_no_cards():

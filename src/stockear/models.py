@@ -121,6 +121,8 @@ class ShoppingListItem(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
     name: str
     quantity: float = 1
+    # Foto de referencia; la completa el server en segundo plano, puede faltar.
+    image: Optional[str] = None
 
 
 class ShoppingListShopTotal(BaseModel):

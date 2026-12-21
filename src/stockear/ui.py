@@ -166,21 +166,21 @@ def _units(quantity: float) -> str:
 
 
 def shopping_list_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> list[UIBlock]:
-    """La lista entera en una sola tarjeta: es una lista, no un catálogo."""
-    items = [ShoppingListItem.model_validate(raw) for raw in _items(payload)]
-    return [
-        UIBlock(
-            component="card",
-            props={
-                "title": "Lista de compras",
-                "description": f"{len(items)} {'producto' if len(items) == 1 else 'productos'}",
-                "items": [
-                    UIBlock(component="card-row", props={"title": item.name, "description": _units(item.quantity)})
-                    for item in items
-                ],
-            },
+    """Una tarjeta por renglón, con su foto, igual que el listado del stock.
+
+    La foto la busca el server después de agregar, así que justo al anotar
+    puede no estar todavía: la tarjeta sale igual, sin ícono.
+    """
+    blocks: list[UIBlock] = []
+    for raw in _items(payload):
+        item = ShoppingListItem.model_validate(raw)
+        blocks.append(
+            UIBlock(
+                component="card",
+                props={"title": item.name, "description": _units(item.quantity), "icon": item.image or ""},
+            )
         )
-    ]
+    return blocks
 
 
 def _missing_label(missing: list[str]) -> str:
