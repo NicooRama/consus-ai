@@ -802,3 +802,84 @@ def test_shopping_list_search_shows_totals_and_one_card_per_item():
     assert leche["description"] == "Más barato en Carrefour: $1.200"
     assert leche["items"][0]["props"] == {"title": "Carrefour", "description": "$1.200 · Leche Carrefour"}
     assert blocks[2]["props"]["description"] == "No se encontró en ningún súper"
+
+
+# ---------- poke-collection: 100% de la colección de GO ----------
+
+def _hundo_envelope(**extra) -> dict:
+    return {
+        **extra,
+        "anchor": {"key": "CHARMANDER", "name": "Charmander", "nameEs": "Charmander"},
+        "pokemons": [
+            {"key": "CHARMANDER", "name": "Charmander", "dexNr": 4, "kind": "base",
+             "image": "https://go/4.png", "hundo": "owned"},
+            {"key": "CHARMELEON", "name": "Charmeleon", "dexNr": 5, "kind": "base",
+             "image": "https://go/5.png", "hundo": "transfer"},
+            {"key": "CHARIZARD", "name": "Charizard", "dexNr": 6, "kind": "base",
+             "image": "https://go/6.png", "hundo": None},
+        ],
+        "summary": {"total": 3, "owned": 1, "transfer": 1, "missing": 1},
+    }
+
+
+def test_go_hundos_map_each_family_member_to_a_card():
+    event = event_for_tool_result("search_go_hundos", _mcp_content(_hundo_envelope()))
+
+    assert event is not None
+    assert event.source == "poke_collection"
+    assert event.type == "go_hundos_found"
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [b["props"]["title"] for b in blocks] == ["Charmander", "Charmeleon", "Charizard"]
+    assert [b["props"]["description"] for b in blocks] == [
+        "100% · Lo tenés",
+        "100% · En camino",
+        "100% · Te falta",
+    ]
+    assert blocks[0]["props"]["icon"] == "https://go/4.png"
+
+
+def test_go_hundos_prefer_the_spanish_name():
+    envelope = {
+        "pokemons": [
+            {"key": "VULPIX_ALOLA", "name": "Vulpix (Alola)", "nameEs": "Vulpix (Alola) ES",
+             "hundo": None},
+        ]
+    }
+    event = event_for_tool_result("search_go_hundos", _mcp_content(envelope))
+    assert _semantic_to_ui(event)["blocks"][0]["props"]["title"] == "Vulpix (Alola) ES"
+
+
+def test_go_hundos_not_found_produces_no_card():
+    envelope = {"anchor": None, "pokemons": [], "summary": {"total": 0}}
+    assert event_for_tool_result("search_go_hundos", _mcp_content(envelope)) is None
+
+
+def test_update_go_hundo_status_renders_the_updated_family():
+    envelope = _hundo_envelope(updated=["CHARMANDER"], status="owned")
+    event = event_for_tool_result("update_go_hundo_status", _mcp_content(envelope))
+
+    assert event is not None and event.type == "go_hundos_updated"
+    assert len(_semantic_to_ui(event)["blocks"]) == 3
+
+
+def test_update_go_hundo_status_error_produces_no_card():
+    content = [{"type": "text", "text": "No se pudo marcar el 100%: PATCH ... -> 404"}]
+    assert event_for_tool_result("update_go_hundo_status", content) is None
+
+
+def test_go_hundos_female_gets_its_own_card():
+    envelope = {
+        "pokemons": [
+            {"key": "PIKACHU", "name": "Pikachu", "kind": "base", "hundo": "owned"},
+            {"key": "PIKACHU_FEMALE", "name": "Pikachu ♀", "nameEs": "Pikachu ♀",
+             "kind": "female", "gender": "female", "hundo": None},
+        ]
+    }
+    event = event_for_tool_result("search_go_hundos", _mcp_content(envelope))
+
+    blocks = _semantic_to_ui(event)["blocks"]
+    assert [(b["props"]["title"], b["props"]["description"]) for b in blocks] == [
+        ("Pikachu", "100% · Lo tenés"),
+        ("Pikachu ♀", "100% · Te falta"),
+    ]

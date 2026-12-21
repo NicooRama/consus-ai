@@ -3,6 +3,7 @@ from typing import Any
 from dsl.models import UIBlock
 from poke_collection.models import (
     CollectionPokemon,
+    GoHundoPokemon,
     Pokemon,
     PokemonPokeballsResponse,
     UserCollection,
@@ -144,10 +145,38 @@ def user_collections_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]
     ]
 
 
+# Estado del 100% en la colección de GO. Sin valor = le falta.
+_HUNDO_LABELS = {
+    "owned": "Lo tenés",
+    "transfer": "En camino",
+}
+
+
+def go_hundos_to_ui_blocks(payload: list[dict[str, Any]] | dict[str, Any]) -> list[UIBlock]:
+    """Los 100% de una familia en la colección de GO: una tarjeta por miembro."""
+    items = payload if isinstance(payload, list) else [payload]
+    blocks: list[UIBlock] = []
+    for raw in items:
+        pokemon = GoHundoPokemon.model_validate(raw)
+        blocks.append(
+            UIBlock(
+                component="card",
+                props={
+                    "title": pokemon.nameEs or pokemon.name,
+                    "description": f"100% · {_HUNDO_LABELS.get(pokemon.hundo or '', 'Te falta')}",
+                    "icon": pokemon.image,
+                },
+            )
+        )
+    return blocks
+
+
 poke_collection_ui_blocks = {
     "pokemon_pokeballs_found": pokemon_pokeballs_to_ui_blocks,
     "pokemon_evolution_pokeballs_found": pokemon_pokeballs_to_ui_blocks,
     "pokemon_info_found": pokemons_to_ui_blocks,
     "collection_line_found": collection_line_to_ui_blocks,
     "user_collections_listed": user_collections_to_ui_blocks,
+    "go_hundos_found": go_hundos_to_ui_blocks,
+    "go_hundos_updated": go_hundos_to_ui_blocks,
 }

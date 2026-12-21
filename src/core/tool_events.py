@@ -70,6 +70,10 @@ TOOL_EVENTS: dict[str, ToolEventSpec] = {
     "search_pokemon_in_collection": ToolEventSpec(
         "poke_collection", "collection_line_found", _field("pokemons")
     ),
+    "search_go_hundos": ToolEventSpec("poke_collection", "go_hundos_found", _field("pokemons")),
+    "update_go_hundo_status": ToolEventSpec(
+        "poke_collection", "go_hundos_updated", _field("pokemons")
+    ),
     # pokemon-go
     "get_raid_catch_cp": ToolEventSpec("pokemon_go", "raid_catch_cp_found"),
     "get_current_raid_bosses": ToolEventSpec("pokemon_go", "raid_bosses_found", _field("bosses")),

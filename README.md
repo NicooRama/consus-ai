@@ -32,7 +32,7 @@ one prompt, one flat list of tools. It uses:
 |---|---|---|
 | stockear | stock, shopping list, supermarket discounts, price comparison | `STOCKEAR_MCP_URL` (+ `STOCKEAR_MCP_API_KEY`) |
 | sv-sandwich | Scarlet/Violet sandwiches, official recipes, restaurant meals | `SV_SANDWICH_MCP_URL` |
-| poke-collection | Pokémon info, evolution lines, recommended pokéballs, per-collection ownership | `POKE_COLLECTION_MCP_URL` (+ `POKE_COLLECTION_MCP_API_KEY`) |
+| poke-collection | Pokémon info, evolution lines, recommended pokéballs, per-collection ownership, Pokémon GO hundos (query by family + mark owned / in transit) | `POKE_COLLECTION_MCP_URL` (+ `POKE_COLLECTION_MCP_API_KEY`) |
 | pokemon-go | raid catch CP (normal / weather boosted), active raid bosses, IV check | `POKEMON_GO_MCP_URL` |
 | movie-fetch | search & download movies / series via qBittorrent into Jellyfin, download status, cancel, list / delete what's in the Jellyfin library (no auth, LAN only) | `MOVIE_FETCH_MCP_URL` |
 | finance | *not available yet* — runs as local tools while `FINANCE_MCP_URL` is empty | `FINANCE_MCP_URL` |

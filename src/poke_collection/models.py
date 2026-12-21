@@ -107,3 +107,19 @@ class UserCollection(BaseModel):
     model_config = {"populate_by_name": True, "extra": "allow"}
     id: Optional[str] = Field(default=None, alias="_id")
     name: str
+
+
+class GoHundoPokemon(BaseModel):
+    """Un miembro de la familia con el estado de su 100% en la colección de GO.
+
+    Lo devuelven `search_go_hundos` y `update_go_hundo_status`. `hundo` es
+    `owned`, `transfer` (en camino) o `None` (le falta).
+    """
+
+    model_config = {"extra": "allow"}
+    key: str
+    name: str
+    nameEs: Optional[str] = None
+    dexNr: Optional[int] = None
+    image: Optional[str] = None
+    hundo: Optional[str] = None
